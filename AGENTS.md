@@ -4,17 +4,17 @@
 
 本仓库研究三块十进制拼接 Exact Lift。首要产物是可审计、连续的数学证明稿。主不存在性命题仍为待证；A2、DD、A1 三个完整分支未全部关闭。
 
-依次读取 README.md、PROOF.md 的公共系统、相关分支及 RESEARCH.md 对应路线。CHECKS.md 说明计算覆盖。历史原文仅用来查来源，不承担现行导航或新的编辑位置。
+依次读取 README.md、PROOF.md 指向的公共系统、相关分支及 RESEARCH.md 对应路线。CHECKS.md 说明计算覆盖。历史原文仅用来查来源，不承担现行导航或新的编辑位置。
 
 ## 唯一位置
 
-- PROOF.md 是现行定义、引理、定理和证明的唯一正文。用稳定命题 ID，直接写完整假设和推导。
+- PROOF.md 是证明目录，`proof/` 按公共论证、各分支与证书拆分。每个定义、引理、定理和证明在正文中有唯一位置。用稳定命题 ID，直接写完整假设和推导。
 - RESEARCH.md 是未完成路线、允许见证、撤回论证和剩余系统的唯一记录。用稳定 route ID，不以日期命名新的数学笔记。
 - registry/claims.json 登记命题的四种状态、依赖、scope、checks、来源范围。registry/checks.json 登记稳定核对入口。
 - checks/common、checks/a2、checks/dd、checks/a1 保存现行核对代码。添加计算必须链接到具体命题或路线，解释是否覆盖无界参数。
 - history/2026-10-01-sources.zip 原样保全迁移前 621 个文件；history/sources.json 保留每个文件及 ledger 记录的哈希。后续不得改写这份快照；历史错误在 RESEARCH.md 注明。
 
-2026-10-01 的用户要求是整体重写和统一组织；旧分支 README、日期专题及巨型 ledger 路径已退出现行结构。不得重新生成它们。
+2026-10-01 的用户要求是整体重写和统一组织；旧分支 README、日期专题及巨型 ledger 路径已退出现行结构。不恢复旧的平行证明稿和日期专题。
 
 ## 状态与证明
 

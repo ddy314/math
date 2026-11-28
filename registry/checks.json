@@ -897,6 +897,72 @@
       "dependencies": []
     },
     {
+      "id": "a2-decimal-ray-lattice",
+      "path": "checks/a2/decimal_ray_lattice.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "r=24，E=13..1000 的高次同余、八条仿射格及完整矩形枚举；保留原整数 gap。",
+      "claims": [
+        "A2-F10"
+      ],
+      "source": "new",
+      "sha256": "59200a95332c5e1840510e212bf1548244dd792eed4c7bc67672c85a5b58020c"
+    },
+    {
+      "id": "a2-short-significands",
+      "path": "checks/a2/short_significands.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "完整 A2 三、四位有效数字第二分母，任意尾零个数及尾长。尾长归约到 18，再验全部分母、精确 CRT 分子恢复；零解。",
+      "claims": [
+        "A2-F11"
+      ],
+      "source": "new",
+      "sha256": "635166bc1abee05271d0487ed1fd0875ce8b16f1ae40428c49d71e549d96d8a7"
+    },
+    {
+      "id": "a2-odd-high-five",
+      "path": "checks/a2/odd_high_five.cpp",
+      "args": [],
+      "kind": "cpp",
+      "group": "quick",
+      "purpose": "深五进奇尾完整余类证书；57 个加 gap 行及 3,327,533 个减 gap 标签；因式 reader。",
+      "claims": [
+        "A2-F12"
+      ],
+      "source": null,
+      "sha256": "b346740cecae8dab143e1f1a4f057f9d0439c720d85edaf91dd9461f2bc66bbf",
+      "dependencies": [
+        {
+          "path": "checks/a2/periodic_recovery.hpp",
+          "sha256": "69ad8f0268218e5b3abf7a07595361540ade9b8d630e10d11d0bdf7c4c0598a2"
+        }
+      ]
+    },
+    {
+      "id": "a2-odd-high-five-expanded",
+      "path": "checks/a2/odd_high_five.cpp",
+      "args": [
+        "--expanded"
+      ],
+      "kind": "cpp",
+      "group": "full",
+      "purpose": "深五进奇尾完整余类证书；57 个加 gap 行及 3,327,533 个减 gap 标签；展开式 reader。",
+      "claims": [
+        "A2-F12"
+      ],
+      "source": null,
+      "sha256": "b346740cecae8dab143e1f1a4f057f9d0439c720d85edaf91dd9461f2bc66bbf",
+      "dependencies": [
+        {
+          "path": "checks/a2/periodic_recovery.hpp",
+          "sha256": "69ad8f0268218e5b3abf7a07595361540ade9b8d630e10d11d0bdf7c4c0598a2"
+        }
+      ]
+    },
+    {
       "id": "a2-three-odd-coprime",
       "path": "checks/a2/three_digit_odd.py",
       "args": [],

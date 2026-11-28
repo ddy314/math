@@ -18,6 +18,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STATES = {"已严格完成", "有限证书", "待证", "失效/降级"}
 BRANCHES = {"common", "a2", "dd", "a1"}
+PROOF_FILES = (
+    "PROOF.md",
+    "proof/common.md",
+    "proof/a2-reduction.md",
+    "proof/a2-special-denominators.md",
+    "proof/a2-certificates.md",
+    "proof/a2-local.md",
+    "proof/a2-prime-lifts.md",
+    "proof/dd-model.md",
+    "proof/dd-canonical.md",
+    "proof/dd-results.md",
+    "proof/dd-asymptotics.md",
+    "proof/a1-contact.md",
+    "proof/a1-highest-layer.md",
+    "proof/a1-balanced.md",
+    "proof/remaining.md",
+)
 
 
 def read_json(path: Path):
@@ -38,6 +55,10 @@ def load(root: Path = ROOT):
 
 def anchors(text: str) -> set[str]:
     return set(re.findall(r'<a id="([^"]+)"></a>', text))
+
+
+def read_proof(root: Path = ROOT) -> str:
+    return "\n".join((root / path).read_text(encoding="utf-8") for path in PROOF_FILES)
 
 
 def validate_check_sources(checks, root: Path) -> list[str]:
@@ -196,8 +217,8 @@ def validate_model(
 def validate(root: Path = ROOT) -> list[str]:
     errors = []
     for path in (
+        *PROOF_FILES,
         "README.md",
-        "PROOF.md",
         "RESEARCH.md",
         "CHECKS.md",
         "AGENTS.md",
@@ -209,8 +230,14 @@ def validate(root: Path = ROOT) -> list[str]:
             errors.append("missing " + path)
     if errors:
         return errors
+    declared_proof = set(PROOF_FILES) - {"PROOF.md"}
+    actual_proof = {
+        path.relative_to(root).as_posix() for path in (root / "proof").rglob("*.md")
+    }
+    if actual_proof != declared_proof:
+        errors.append("proof files differ from the declared canonical corpus")
     cd, kd, hd = load(root)
-    proof = (root / "PROOF.md").read_text()
+    proof = read_proof(root)
     research = (root / "RESEARCH.md").read_text()
     errors.extend(validate_model(cd, kd, hd, proof, research))
     # Check every visible Markdown link, including explicit fragments in local targets.
@@ -395,7 +422,7 @@ def run_checks(ids, group, report, ubsan=False, root=ROOT):
             break
     payload = {
         "archive_sha256": hd["archive_sha256"],
-        "proof_sha256": digest((root / "PROOF.md").read_bytes()),
+        "proof_sha256": digest(read_proof(root).encode("utf-8")),
         "registry_sha256": digest((root / "registry/checks.json").read_bytes()),
         "checks": rows,
     }
