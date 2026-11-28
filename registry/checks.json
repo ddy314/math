@@ -897,6 +897,146 @@
       "dependencies": []
     },
     {
+      "id": "a2-decimal-ray-lattice",
+      "path": "checks/a2/decimal_ray_lattice.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "r=24，E=13..1000 的高次同余、八条仿射格及完整矩形枚举；保留原整数 gap。",
+      "claims": [
+        "A2-F10"
+      ],
+      "source": "new",
+      "sha256": "59200a95332c5e1840510e212bf1548244dd792eed4c7bc67672c85a5b58020c"
+    },
+    {
+      "id": "a2-ray24-contact-subspace",
+      "path": "checks/a2/ray24_contact_subspace.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "A2-G23 双支接触多边形与 R_{<=W} 滤过（W=1..8）；A2-G24 19D 三次曲面过滤、删除权边界、度 d 节省与同余短向量单指数重数界。",
+      "claims": [
+        "A2-G23",
+        "A2-G24"
+      ],
+      "source": "new",
+      "sha256": "de552e4603a5d0fc09304817671086a4ae49404ee9fd42deb762e8f5be7ec226",
+      "dependencies": []
+    },
+    {
+      "id": "a2-ray24-quaternion-lifts",
+      "path": "checks/a2/ray24_quaternion_lifts.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "A2-G25：E=13 高斯 genus 排除、B_377/B_6 除环提升恒等式、480->240 常数模板、432 周期四次互反律、E=3 局部与全局无界见证、Gram 矩阵（E=3..100）及 B_377 LLL 逐次极小。",
+      "claims": [
+        "A2-G25"
+      ],
+      "source": "new",
+      "sha256": "a11926527e997febacad6c2a0360e82636d12d9fc58531a0fcc941e51cafc630",
+      "dependencies": [
+        {
+          "path": "checks/a2/ray24_lift_constants.csv",
+          "sha256": "c2eba6449e09b1ecd89de6c561aa3a237851d236107872715ba681ce562afbea"
+        }
+      ]
+    },
+    {
+      "id": "a2-ray24-scan",
+      "path": "checks/a2/decimal_ray_scan.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "A2-F13 公开 GMP 截断格点扫描快速核对：UBSan + VERIFY_SLOPE 覆盖 E=13..2000，验证 E=1285 模 z^3 边界及自认证范数筛。",
+      "claims": [
+        "A2-F13"
+      ],
+      "source": "new",
+      "sha256": "006e9670de61e19b1e042c1daa9f8ef1c4932efe6d6418c086dcac8f0c1da843",
+      "dependencies": [
+        {
+          "path": "checks/a2/decimal_ray_scan.cpp",
+          "sha256": "0b3a23efe87d2f3cdb50f642787222b1a2fca34ec5a378903a5762c94a3d379f"
+        }
+      ]
+    },
+    {
+      "id": "a2-ray24-scan-full",
+      "path": "checks/a2/decimal_ray_scan.py",
+      "args": [
+        "--full"
+      ],
+      "kind": "python",
+      "group": "full",
+      "purpose": "A2-F13 公开 GMP 截断格点扫描完整证书：配合 p<=300000 自认证范数筛覆盖 E=13..200000，零原整数解。",
+      "claims": [
+        "A2-F13"
+      ],
+      "source": "new",
+      "sha256": "006e9670de61e19b1e042c1daa9f8ef1c4932efe6d6418c086dcac8f0c1da843",
+      "dependencies": [
+        {
+          "path": "checks/a2/decimal_ray_scan.cpp",
+          "sha256": "0b3a23efe87d2f3cdb50f642787222b1a2fca34ec5a378903a5762c94a3d379f"
+        }
+      ]
+    },
+    {
+      "id": "a2-short-significands",
+      "path": "checks/a2/short_significands.py",
+      "args": [],
+      "kind": "python",
+      "group": "quick",
+      "purpose": "完整 A2 三、四位有效数字第二分母，任意尾零个数及尾长。尾长归约到 18，再验全部分母、精确 CRT 分子恢复；零解。",
+      "claims": [
+        "A2-F11"
+      ],
+      "source": "new",
+      "sha256": "635166bc1abee05271d0487ed1fd0875ce8b16f1ae40428c49d71e549d96d8a7"
+    },
+    {
+      "id": "a2-odd-high-five",
+      "path": "checks/a2/odd_high_five.cpp",
+      "args": [],
+      "kind": "cpp",
+      "group": "quick",
+      "purpose": "深五进奇尾完整余类证书；57 个加 gap 行及 3,327,533 个减 gap 标签；因式 reader。",
+      "claims": [
+        "A2-F12"
+      ],
+      "source": null,
+      "sha256": "b346740cecae8dab143e1f1a4f057f9d0439c720d85edaf91dd9461f2bc66bbf",
+      "dependencies": [
+        {
+          "path": "checks/a2/periodic_recovery.hpp",
+          "sha256": "69ad8f0268218e5b3abf7a07595361540ade9b8d630e10d11d0bdf7c4c0598a2"
+        }
+      ]
+    },
+    {
+      "id": "a2-odd-high-five-expanded",
+      "path": "checks/a2/odd_high_five.cpp",
+      "args": [
+        "--expanded"
+      ],
+      "kind": "cpp",
+      "group": "full",
+      "purpose": "深五进奇尾完整余类证书；57 个加 gap 行及 3,327,533 个减 gap 标签；展开式 reader。",
+      "claims": [
+        "A2-F12"
+      ],
+      "source": null,
+      "sha256": "b346740cecae8dab143e1f1a4f057f9d0439c720d85edaf91dd9461f2bc66bbf",
+      "dependencies": [
+        {
+          "path": "checks/a2/periodic_recovery.hpp",
+          "sha256": "69ad8f0268218e5b3abf7a07595361540ade9b8d630e10d11d0bdf7c4c0598a2"
+        }
+      ]
+    },
+    {
       "id": "a2-three-odd-coprime",
       "path": "checks/a2/three_digit_odd.py",
       "args": [],

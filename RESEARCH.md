@@ -1,6 +1,6 @@
 # 研究路线与审计记录
 
-本文件按数学目标组织研究，不按实验日期排列。现行已采纳的命题只在 [PROOF.md](PROOF.md) 中证明。下面区分严格归约、尚待证明的联合系统、失败推断和历史证据；所有历史文件均能通过路线 ID 检索。
+本文件按数学目标组织研究，不按实验日期排列。现行证明见 [PROOF.md](PROOF.md) 指向的各个正文文件。下面区分严格归约、尚待证明的联合系统、失败推断和历史证据；所有历史文件均能通过路线 ID 检索。
 
 主不存在性命题、A2、DD、A1 完整空性均为 **待证**。任何候选计数、局部 Hensel lift、norm 允许点或固定前缀有限性都不改变这一事实。
 
@@ -13,7 +13,7 @@
 
 Gaussian flip / Vieta root 的旧 descent 企图没有证明真实十进制 cut、尺度、正性与逐块既约的同时保持，不能继续作为主不存在性的依赖。
 
-现行命题：[C01](PROOF.md#c01)、[C02](PROOF.md#c02)、[C03](PROOF.md#c03)、[C04](PROOF.md#c04)、[C05](PROOF.md#c05)、[C06](PROOF.md#c06)、[C07](PROOF.md#c07)、[C08](PROOF.md#c08)
+现行命题：[C01](proof/common.md#c01)、[C02](proof/common.md#c02)、[C03](proof/common.md#c03)、[C04](proof/common.md#c04)、[C05](proof/common.md#c05)、[C06](proof/common.md#c06)、[C07](proof/common.md#c07)、[C08](proof/common.md#c08)、[C11](proof/common.md#c11)
 
 历史证据：`uv run python main.py list sources --route common-model`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -26,7 +26,7 @@ Gaussian flip / Vieta root 的旧 descent 企图没有证明真实十进制 cut�
 
 这类证书闭合完整明示子域；三个一位分母的独立 26,836,101 行证书是校核，不是新增无界参数上界。一般多位分母仍保留。
 
-现行命题：[C09](PROOF.md#c09)、[C10](PROOF.md#c10)
+现行命题：[C09](proof/common.md#c09)、[C10](proof/common.md#c10)
 
 历史证据：`uv run python main.py list sources --route common-certificates`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -40,35 +40,58 @@ Gaussian flip / Vieta root 的旧 descent 企图没有证明真实十进制 cut�
 - 第一块是 G01 的 13 种，`b1=1,a1=1..8` 或 `b1=2,a1∈{5,7,9,11,13}`。
 - `m2≥5,m3≥3`：F01/F02 关闭整个一、两位尾；F05/F06 关闭整个两至四位第二分母。
 - `b2∤b1·10^m2`：G12 关闭相反条件下的完整无界子域，包含所有第二分母为十进制幂的情形。
-- 第二分母不能只有一位有效数字；若只有两位有效数字，则必须是 G14/F09 的唯一必要族 `b1=1,a1=2,b2=24·10^(2E−1),b3=8·10^(3E−1),E≥13`，从而 `m2≥27,m3≥39`。
-- `m3≤10m2`。后两分母不含 5 时还有 `m3≤v5(S)≤3m2`，`S=(a1·b2)²+(b1·a2)²`；G10 给每个固定原前两块的可计算尾长界。
+- 第二分母不能只有一位有效数字；若只有两位有效数字，则必须是 G14 的唯一必要族 `b1=1,a1=2,b2=24·10^(2E−1),b3=8·10^(3E−1)`。[F10](proof/a2-certificates.md#a2-f10) 与 [F13](proof/a2-certificates.md#a2-f13) 后须 `E≥200001`，从而 `m2≥400003,m3≥600003`。
+- [C03](proof/common.md#c03) 给 `m3≤6m2`。后两分母不含 5 时还有 `m3≤v5(S)≤3m2`，`S=(a1·b2)²+(b1·a2)²`；G10 给每个固定原前两块的可计算尾长界。
 - 三位尾须 `5∤b2b3`、`125|S`。若三位尾为奇尾，还须 `c=gcd(b2,b3)>1`；这是 F04/F07/F08 的完整范围，没有排除其它原候选。
 
-奇尾由 G02/G06 限为 `b1=1,a1=4,m3=3,4` 或 `b1=1,a1=8,m3=3..6`，保留主稿分类表中的分子赋值条件。G03 证明整个奇尾原候选集合有限，G09 证明任意固定尾长的全 A2 原候选集合有限；两者均不给有效前缀界，有限例外尚未排除。全 A2 若有无限候选，其无限部分只能在越来越长的偶尾中；不能把固定系列的有限并集外推到无限多个系列。
+[F12](proof/a2-certificates.md#a2-f12) 已排除五进深度超过尾长的奇尾，以及深度等于尾长且第二分母不含五的奇尾。奇尾由 G02/G06 限为 `b1=1,a1=4,m3=3,4` 或 `b1=1,a1=8,m3=3..6`，保留主稿分类表中的分子赋值条件。[G17](proof/a2-reduction.md#a2-g17) 将 G09 的固定标签判别式转成无重根的三次方程，给出 `m2<10^(100000+32400m3)`。奇尾全部进入 `m2<10^294400`，尚未穷尽。实际求解可优先采用分母标签的完整周期筛及三次曲线的整数点计算。若全 A2 有无限候选，其尾长在偶尾部分必无界。
 
 偶尾的二进分类见 G04，五进尾主导与 source 桥梁见 G05。F03 排除三至六位偶尾的两个完整有界类：第二分母二进主导，或尾主导且 `v2(b2)≥v2(b1)+m2`。这些尾长的余核只在 ordinary 二进类；七位及更长尾仍保留上述主导类。ordinary 的明示二进/五进减 gap 冲突类已由 G08 排除，二进加 gap、五进单位及五进等深加 gap 仍保留。五进两个单位相加不必进位，不能套用二进论证。
 
 G11 给完整非十进制支持：共同素幂必须同深，共同素数均为 `1 mod4`；尾剩余非十进制部分整除 `k+cU`。固定前缀的支持唯一分解为 `C=CM·CQ`，其中 `CM` 为 `M0` 的完整 unitary 因子，`CQ|Q0`，两者互素。三位奇尾五进单位时，`c` 因此是 `b3` 的 unitary divisor。完全共同支持 `c=b3` 仍允许；真因子类的周期试算尚未形成完整证书。原半径还给 `H=b3·alpha/(k+cU)` 为整数，奇尾五进单位时 `ell=(k+cU)/(b3/c)` 整除原 `alpha`，并恰为 `gcd(alpha,beta)`；半径既约分母为 `b2·b3/c²`。这个精确 height 接口仍只约束原候选，第二分子须满足相应剩余类与既约恢复。
 
-`a2-three-odd-inventory` 独立清点三位奇尾五进单位的完整必要标签：`1<c<b3` 为 78 个分母支持、5,782,874 个 `(b3,c,k)` 标签、2,559,479,281 个带尾分子的标签；`c=b3` 为 44 个分母支持、117,120,640 个标签、77,670,247,200 个带尾分子的标签。它们都是允许投影计数，不是原候选数；非互素周期试算在本轮时间上限内未完成并已停止，阶段日志不承担完整证书。
+[G21](proof/a2-reduction.md#a2-g21) 由原二进 gap 单位排除 `b2` 只含 2、5、尾非十进制部分为 `1 mod4` 的全部原候选。二进过深的剩余情况须有尾奇核 `3 mod4`，五进过深的偶尾则须由两个后分母的非十进制部分给出相反的模四符号。
 
 G12 将 `b2∣b1·10^m2` 归约为六种分母形状，用 `q=b3` 的整数半径大小排除五进加 gap，再由原 word 的二进加 gap 排除所有剩余。唯一指数末端 `v2(7·25^E+1)=3E` 先由 Bugeaud (2002) Theorem 2 得到有效绝对界 `E<10^6`，再由完整模 `2^27` 余类和七个小指数排除。这一子域已关闭；外部定理的适用参数写在主稿，不能把同一界用于系数随前缀变化的普通系统。
 
 G13 完整排除一位有效数字的第二分母。G14 将两位有效数字的第二分母归约为唯一必要族；二进加 gap 的 16 个固定系数都有明示 `E<10^6` 和完整周期证书，双减 gap 的两个 `r=12` 中间族分别被模 5 非平方和模 8 单位矛盾排除。不能只核对赋值而跳过这些单位约束。固定系数上界仍不能直接用于任意多位首部。
 
-G14 剩余族的原整数恢复、消元二次式及其完整推导现在统一在 [G15](PROOF.md#a2-g15)。写 `z=10^E`，原解须有 `24z²/25<N<z²`、`z³≤a<21z³/20`、`5z<k<174z/31`，并保留逐块既约性；`k` 的素因子全部是 `1 mod4`。消元二次式必须恢复原整数 `a`，不能只找有理点或平方判别式就当成原解。
+G14 剩余族的原整数恢复、消元二次式及其完整推导现在统一在 [G15](proof/a2-special-denominators.md#a2-g15)。写 `z=10^E`，原解须有 `24z²/25<N<z²`、`z³≤a<21z³/20`、`5z<k<174z/31`，并保留逐块既约性；`k` 的素因子全部是 `1 mod4`。消元二次式必须恢复原整数 `a`，不能只找有理点或平方判别式就当成原解。
 
 G15 的平方和商恒等式进一步要求 `S_E=816·100^E−31` 的每个 `3 mod4` 素因子偶深。模 `p,p²` 的四个完整周期给无界排除；例如 `E=6 mod9` 必须进一步满足 `E=96 mod171`。进入更深类仍可能有奇数赋值，不能当成通过全部范数约束。这里没有声称对所有模数都局部可解。
 
-[F09](PROOF.md#a2-f09) 已完整排除 `E=3..12`：`E=4..12` 各有经完整试除验证的奇深素因子；`E=3` 通过平方和障碍，但在 612 个 gap 整数与独立 39,999 个原第二分子的两个完整窗口中均无平方判别式。该范围归约来自 G14/G15，不把有限计算外推到无界为空。
+[F09](proof/a2-certificates.md#a2-f09) 已完整排除 `E=3..12`：`E=4..12` 各有经完整试除验证的奇深素因子；`E=3` 通过平方和障碍，但在 612 个 gap 整数与独立 39,999 个原第二分子的两个完整窗口中均无平方判别式。该范围归约来自 G14/G15，不把有限计算外推到无界为空。
 
-当前第一个保留指数是 `E=13`。它有精确允许投影 `816·100^13−31=83674539967313²+273127390353400²`。G16 证明在这一族的严格实数窗口内，分母 norm 条件已经是有理松弛可行性的充要条件，并实际恢复出一个 `E=13` 的有理非整数 word/sphere 点；因此继续只在有理数域强化同一消元/范数路线不能排除这一允许类。G16 同时把原解精确等价为两个整数未知量 `(N,k)` 的系统，第三分子及其既约性自动恢复。下一步应直接证明该整数系统对全部保留 `E≥13` 无点，或从整数局部条件得到新的全参数有效界。
+`E=13` 通过分母范数筛，G16 还给出了严格实数窗口内的精确有理见证。F10 利用 G15 的原整数判别式，按 `z^4/25` 的八条仿射格穷尽 `E=13..1000`，排除全部原整数候选。[G20](proof/a2-special-denominators.md#a2-g20) 证明分母范数已经等价于全部有限素点的整数及单位条件。后续证明须联用原整数窗或其它全局算术。模数随 `E` 增长，单次格枚举无法控制所有指数。
 
-全 A2 现在有两个清晰的整数前沿：两位有效数字的 `E≥13` 族须排除 G16 的双变量整数系统；至少三位有效数字的普通第二分母仍需联合原整数性、真实位数与逐块既约性。G07 的既约素数锁、G10 的 gap 高度及 G11 的支持锁都来自同一个 word/sphere 系统。G12 继续排除其中整除十进制权重的部分。仅合并同源局部模数、枚举有限个指数或证明渐近稀疏都不能关闭无界余核。
+[G18](proof/a2-special-denominators.md#a2-g18) 将固定首部的方法推广到任意 `r`。在 `max(t,m3)>2·10^8(1+digits(r))²` 时，只余双减单指数形状，且 `C_M d=7 mod8`、`C_M d=1 或 4 mod5`。因此长尾零部分的后续工作可直接进入双减族的原整数恢复。[F11](proof/a2-certificates.md#a2-f11) 已穷尽两个加 gap 与双减两处单位条件，将三位和四位有效数字的任意尾零范围先压至 `m3≤18`，再排除全部原整数候选。
+
+[G19](proof/a2-special-denominators.md#a2-g19) 已把所有固定首部的双减族降至有限性。消去原第三分子后，实处与两素点使用同一三次关系的不同单项式基，得到严格子空间界；再用 Siegel 定理处理固定曲线。要穷尽 `r=24`，还缺可计算的例外曲线或有效指数上界。
+
+<a id="a2-ray24-effective"></a>
+### \(r=24\) 的有效指数界
+
+[G22](proof/a2-special-denominators.md#a2-g22)、[G23](proof/a2-special-denominators.md#a2-g23)、[G24](proof/a2-special-denominators.md#a2-g24) 与 [G25](proof/a2-special-denominators.md#a2-g25) 系统建立了 \(r=24\) 射线的有效工具集与结构性障碍边界：
+
+1. **有限范围证书**：[F09](proof/a2-certificates.md#a2-f09) 排除 \(E=3..12\)，[F10](proof/a2-certificates.md#a2-f10) 排除 \(E=13..1000\)，[F13](proof/a2-certificates.md#a2-f13) 通过固定截断平方根递推、商余格降维与自认证范数筛（\(p\le300000\)）排除全部 \(13\le E\le200000\)。当前余核推进至 \(E\ge200001\)。
+2. **已攻克的有效子域与不变量**：
+   - Calegari–Dimitrov–Tang 定理 1.1 将 G22 的移动陪集界加强为 \(E\le C(1+h(\rho))\)，有效关闭全部大公因数子域 \(q=\gcd(X,(62-a_0z^2)k-3720z^3)\ge z^{1-\varepsilon}\)（G24）。
+   - 齐次格的初等短向量下界（\(d\equiv8\pmod{13}\) 非平方）给出每个给定 \(E\) 仅有 \(O(1)\) 个解（G24）。
+   - 19 维三次商空间中建立不依赖 Siegel 定理的五步子空间过滤，且任何显式给出的 \(F_6\) 三次关系或 \(F_7\) 圆锥关系（包括其退化仿射线）均已完全有效解决（G24）。
+   - 固定双二次域 \(L=\mathbf Q(\sqrt{-31},\sqrt{51})\) 同步范数提升将全部候选送入判别式 377 的固定除环 \(B_{377}\)（格 \(\Lambda_E\) 四逐次极小皆 \(\asymp\sqrt{z}\)）与判别式 6 的固定除环 \(B_6\)（恒定约化范数），并有效排除了任意固定有理提升公式 \(P(\Theta,\bar\Theta)\) 及 \(B_6\) 任意固定循环单位轨道 \(q_0\varepsilon^j\)（G25）。
+3. **六项已证明的方法障碍（解释为何 \(E\ge200001\) 仍卡在有效子空间定理前沿）**：
+   - **单辅助接触多边形与高维 Runge 障碍（G23）**：所有加权次数 \(W\) 的曲面函数满足 \(3v_++v_-\le4W\)、\(v_++3v_-\le4W\)（等号仅由 \(cz^a e^b\) 及其共轭达到），故 \(v_++v_-\le2W\)（等号仅 \(cz^W\)）。局部 2、5 深度与实窗范数大小恰好相抵，单辅助多项式、Padé 与高维 Runge 方法均不能产出严格指数节省。
+   - **小 \(q\) 鸽巢障碍（G24）**：\(\mathcal O_K\) 中大小为 \(O(z)\) 的格点仅靠圆周分布就有约 \(z\) 个伪点满足 \(|\gamma(\xi/\bar\xi)-1|\le z^{-1}\) 与 \(q=O(1)\)，阻断脱离 \(X^2=F\) 的单纯线性型/移动陪集论证。
+   - **局部-整体与四次互反律阻塞失败（G20、G25）**：经对 480 个模板筛选得到的 240 个局部允许模板，即便固定同一个全局高斯余因子 \(\sigma_G\) 与同一常数模板，\(3,17,31\) 三处的联立二次特征仍由 \(\mathbf Q(i)\) 的四次互反律自动满足；整条射线的局部可解性退化为 \(p\mid d\) 的秩一 genus 条件。虽然该判据在 \(E=13\)（\(p=1069\)）成功关闭了所有 16 个 \(\sigma_G\)，但在 \(E=18,21,23\) 等指数仍有全局 \(\sigma_G\) 通过全部 \(p\mid d\) 测试。
+   - **\(E=3\) 全局无界正既约整数见证（G25）**：在 \(E=3,\sigma_G=7712+27505i\) 的第 2 条轨道上直接构造出正且逐块既约的精确整数解（\(\log_{10}k=1440\)），严格满足原 word/sphere、全部互素性及双四元数系统，唯独违反阿基米德上窗 \(k<174z/31\)。故一切不调用阿基米德窗口的纯代数、局部、互反律或 Brauer–Manin 阻塞都不可能关闭 \(r=24\)。
+   - **定量与扭曲子空间定理的缺口（G24）**：Evertse–Ferretti 扭曲高度定理只有效控制最大斜率异常空间，不能枚举首个含低高度点（\(E\sim\log H\)）的异常曲面 \(F_6/F_7\)；且由 \(B_{377}\) 与 \(\Lambda_E\) 的局部约束可见共体积 \(\asymp z^2\) 恰好与实四维窗体积平衡，二次余项尚缺独立节省。
+   - **三项 \(abc\) 障碍**：在 \(\mathbf Q,K,F,H\) 的自然三项加法关系（如 \(X^2+C^2=k(dk+2hC)\)、\(\delta-\bar\delta=-2sk\)、\(L_+-L_-=2C_r r z\) 与 \(D u^\tau=V+(\ell_-/b_0)k\)）中，三项根基 \(\operatorname{rad}\) 均与高度 \(H\asymp z^4\)（或 \(z^2\)）同阶乃至更大，因此即便假设经典三项 \(abc\) 猜想也无法直接压出指数上界。
+
+全 A2 现在有两个清晰的整数前沿：两位有效数字的 `E≥200001` 族须排除 G16 的双变量整数系统；至少五位有效数字的普通第二分母仍需联合原整数性、真实位数与逐块既约性。G07 的既约素数锁、G10 的 gap 高度及 G11 的支持锁都来自同一个 word/sphere 系统。G12 继续排除其中整除十进制权重的部分。仅合并同源局部模数、枚举有限个指数或证明渐近稀疏都不能关闭无界余核。
 
 历史记录曾称 `b1=1` 已排除并把所有候选送入 deep-even，但仍缺连续证据；当前不采用这个结论。严格实数 prefix 窗本身允许 `(4/1,8/11,10/9)`，其原拼接比值 `4810/1119` 不等于欧氏长度，所以只是允许投影。G05 现已补齐第二分母二进主导时的初始 source 桥梁；`b1=2` 的此类进入 A2-01 chart，尾分母二进主导仍须独立处理。deep-even 的 `m2≥11` 联合整数系统尚未排除。
 
-现行命题：[A2-G01](PROOF.md#a2-g01)、[A2-G02](PROOF.md#a2-g02)、[A2-G03](PROOF.md#a2-g03)、[A2-G04](PROOF.md#a2-g04)、[A2-G05](PROOF.md#a2-g05)、[A2-G06](PROOF.md#a2-g06)、[A2-G07](PROOF.md#a2-g07)、[A2-G08](PROOF.md#a2-g08)、[A2-G09](PROOF.md#a2-g09)、[A2-G10](PROOF.md#a2-g10)、[A2-G11](PROOF.md#a2-g11)、[A2-G12](PROOF.md#a2-g12)、[A2-G13](PROOF.md#a2-g13)、[A2-G14](PROOF.md#a2-g14)、[A2-G15](PROOF.md#a2-g15)、[A2-G16](PROOF.md#a2-g16)、[A2-F01](PROOF.md#a2-f01)、[A2-F02](PROOF.md#a2-f02)、[A2-F03](PROOF.md#a2-f03)、[A2-F04](PROOF.md#a2-f04)、[A2-F05](PROOF.md#a2-f05)、[A2-F06](PROOF.md#a2-f06)、[A2-F07](PROOF.md#a2-f07)、[A2-F08](PROOF.md#a2-f08)、[A2-F09](PROOF.md#a2-f09)、[A2-01](PROOF.md#a2-01)
+现行命题：[A2-G01](proof/a2-reduction.md#a2-g01)、[A2-G02](proof/a2-reduction.md#a2-g02)、[A2-G03](proof/a2-reduction.md#a2-g03)、[A2-G04](proof/a2-reduction.md#a2-g04)、[A2-G05](proof/a2-reduction.md#a2-g05)、[A2-G06](proof/a2-reduction.md#a2-g06)、[A2-G07](proof/a2-reduction.md#a2-g07)、[A2-G08](proof/a2-reduction.md#a2-g08)、[A2-G09](proof/a2-reduction.md#a2-g09)、[A2-G10](proof/a2-reduction.md#a2-g10)、[A2-G11](proof/a2-reduction.md#a2-g11)、[A2-G17](proof/a2-reduction.md#a2-g17)、[A2-G21](proof/a2-reduction.md#a2-g21)、[A2-G12](proof/a2-special-denominators.md#a2-g12)、[A2-G13](proof/a2-special-denominators.md#a2-g13)、[A2-G14](proof/a2-special-denominators.md#a2-g14)、[A2-G15](proof/a2-special-denominators.md#a2-g15)、[A2-G16](proof/a2-special-denominators.md#a2-g16)、[A2-G18](proof/a2-special-denominators.md#a2-g18)、[A2-G19](proof/a2-special-denominators.md#a2-g19)、[A2-G20](proof/a2-special-denominators.md#a2-g20)、[A2-G22](proof/a2-special-denominators.md#a2-g22)、[A2-G23](proof/a2-special-denominators.md#a2-g23)、[A2-G24](proof/a2-special-denominators.md#a2-g24)、[A2-G25](proof/a2-special-denominators.md#a2-g25)、[A2-F01](proof/a2-certificates.md#a2-f01)、[A2-F02](proof/a2-certificates.md#a2-f02)、[A2-F03](proof/a2-certificates.md#a2-f03)、[A2-F04](proof/a2-certificates.md#a2-f04)、[A2-F05](proof/a2-certificates.md#a2-f05)、[A2-F06](proof/a2-certificates.md#a2-f06)、[A2-F07](proof/a2-certificates.md#a2-f07)、[A2-F08](proof/a2-certificates.md#a2-f08)、[A2-F09](proof/a2-certificates.md#a2-f09)、[A2-F10](proof/a2-certificates.md#a2-f10)、[A2-F11](proof/a2-certificates.md#a2-f11)、[A2-F12](proof/a2-certificates.md#a2-f12)、[A2-F13](proof/a2-certificates.md#a2-f13)、[A2-01](proof/a2-local.md#a2-01)
 
 历史证据：`uv run python main.py list sources --route a2-core`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -81,7 +104,7 @@ G15 的平方和商恒等式进一步要求 `S_E=816·100^E−31` 的每个 `3 m
 
 下一结果必须控制真实长度、numerator remainder 和原既约恢复，或给出可审计的新绝对参数界；一个固定 prime 的刚性轨道不足。
 
-现行命题：[A2-02](PROOF.md#a2-02)、[A2-03](PROOF.md#a2-03)
+现行命题：[A2-02](proof/a2-local.md#a2-02)、[A2-03](proof/a2-local.md#a2-03)
 
 历史证据：`uv run python main.py list sources --route a2-endpoint`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -94,7 +117,7 @@ A2-05 采用 `F=U(J0−J),L=(R0−R)/K²` 的实际减向。四阶 `H4=26[27(X+Y
 
 `pC=24303427940647` 的 H2/H3/H4 units、character 与第二层 lift 把四对象共同深度压到 1；进一步 recycling 只允许 exact triple saturation。该边界没有排除所有 deeper recycling。
 
-现行命题：[A2-05](PROOF.md#a2-05)、[A2-06](PROOF.md#a2-06)
+现行命题：[A2-05](proof/a2-prime-lifts.md#a2-05)、[A2-06](proof/a2-prime-lifts.md#a2-06)
 
 历史证据：`uv run python main.py list sources --route a2-transport`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -112,7 +135,7 @@ A2-05 采用 `F=U(J0−J),L=(R0−R)/K²` 的实际减向。四阶 `H4=26[27(X+Y
 
 这张表不是全十进制候选集。更深 zero sheet 的 parity 仍需原 source 限制。
 
-现行命题：[A2-07](PROOF.md#a2-07)、[A2-08](PROOF.md#a2-08)
+现行命题：[A2-07](proof/a2-prime-lifts.md#a2-07)、[A2-08](proof/a2-prime-lifts.md#a2-08)
 
 历史证据：`uv run python main.py list sources --route a2-fixed3`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -127,7 +150,7 @@ source/height/descendant/outer 联立，eta=2 shared-7 剩 (31,51)、(527,3)，m
 
 两型整数核有 `g|5^(3m−3)+cQ cu`。设 `B=5cQ,L=Bω+10cuT,E=ωg²kh/2−9cuT10^M`，则 `E−La2=cu a3`，`L>30cuT`，`1<a3/T<251/250`。因此 a2 是唯一 floor 代表，余数 `0<R<cuT/250,cu|R,a3=T+R/cu`。即使 `v2(g)=2` 分别给 m≥68/80，下界仍不成为绝对上界；divisor/remainder/sphere 兼容待证。
 
-现行命题：[A2-04](PROOF.md#a2-04)、[A2-09](PROOF.md#a2-09)
+现行命题：[A2-04](proof/a2-local.md#a2-04)、[A2-09](proof/a2-prime-lifts.md#a2-09)
 
 历史证据：`uv run python main.py list sources --route a2-shared-primes`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -168,7 +191,7 @@ DD-05 的 exact `v|H_sph` 与两个互素 d0/v readers 是真实原 parents。a<
 
 一位第三分母有 v=1 和 b3|10Q，仍没有关闭一般前缀的 ordinary 兼容族。
 
-现行命题：[DD-01](PROOF.md#dd-01)、[DD-B02](PROOF.md#dd-b02)、[DD-05](PROOF.md#dd-05)
+现行命题：[DD-01](proof/dd-model.md#dd-01)、[DD-B02](proof/dd-canonical.md#dd-b02)、[DD-05](proof/dd-results.md#dd-05)
 
 历史证据：`uv run python main.py list sources --route dd-model`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -181,7 +204,7 @@ C09 排除后两分母一位的整个 DD 层。DD-04 另外排除 m2=2,b3=8 和 
 
 DD-03 关闭一位偶尾 third-two-dominant；DD-07 关闭 unique-five-tail 且 m2≤2。未覆盖其它多位尾、prefix-two-dominant、五进 prefix 及 m2≥3；这些都不能由子层证书外推。
 
-现行命题：[DD-02](PROOF.md#dd-02)、[DD-03](PROOF.md#dd-03)、[DD-04](PROOF.md#dd-04)、[DD-07](PROOF.md#dd-07)
+现行命题：[DD-02](proof/dd-results.md#dd-02)、[DD-03](proof/dd-results.md#dd-03)、[DD-04](proof/dd-results.md#dd-04)、[DD-07](proof/dd-asymptotics.md#dd-07)
 
 历史证据：`uv run python main.py list sources --route dd-tail`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -194,7 +217,7 @@ canonical t2=1,delta≤1/2 的无界序列最终 a<d0v，Z=3 mod4 的无界序�
 
 真正余核是 Z=1 mod4 的 ordinary small-gap、joint suffix/gap/moving orientation/scale-free source。需要原 full-concat 的第二个独立 parent 或真正 oriented deterministic location。
 
-现行命题：[DD-B01](PROOF.md#dd-b01)、[DD-06](PROOF.md#dd-06)、[DD-10](PROOF.md#dd-10)
+现行命题：[DD-B01](proof/dd-canonical.md#dd-b01)、[DD-06](proof/dd-asymptotics.md#dd-06)、[DD-10](proof/dd-asymptotics.md#dd-10)
 
 历史证据：`uv run python main.py list sources --route dd-terminal`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -212,7 +235,7 @@ N_{\rm term}(S;\delta_0)\le10^{(\delta_0/\lambda)S+o(S)},
 
 这是已采纳的 sparse bound。指数正、参数无界，计数稀疏不推出空。
 
-现行命题：[DD-08](PROOF.md#dd-08)
+现行命题：[DD-08](proof/dd-asymptotics.md#dd-08)
 
 历史证据：`uv run python main.py list sources --route dd-entropy`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -225,7 +248,7 @@ N_{\rm term}(S;\delta_0)\le10^{(\delta_0/\lambda)S+o(S)},
 
 norm 只在指定 cyclotomic overlap 上有非零投影；其它 target primes 两 sheets 都为 units。W-free rationalization 有 JV>qV,KV>qV 的结构 no-go，删掉 orientation 不成为 second parent。
 
-现行命题：[DD-09](PROOF.md#dd-09)
+现行命题：[DD-09](proof/dd-asymptotics.md#dd-09)
 
 历史证据：`uv run python main.py list sources --route dd-orientation`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -266,7 +289,7 @@ A1 原系统为 `R=(P+theta r3)/(1+theta)`，其中 `P=C/(10^gQ)`，`1/(10Q)≤t
 
 四层 d=s1−g∈{−1,0,1,2} 已建立。P 的正确式是 `(1−lambda)10^k r1+lambda 10^(−g)r2`；低层不能套最高层 endpoint 半 gap。
 
-现行命题：[A1-01](PROOF.md#a1-01)、[A1-02](PROOF.md#a1-02)
+现行命题：[A1-01](proof/a1-contact.md#a1-01)、[A1-02](proof/a1-contact.md#a1-02)
 
 历史证据：`uv run python main.py list sources --route a1-contact`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -279,7 +302,7 @@ A1-04 的统一稳定区 N≤min(4g,2k) 由原 JS 整数 0<K<1 关闭，不是�
 
 contact endpoint 经真实 word/sphere 给 2/5 深度三分裂和相对盒，例如 m3<9g 或 m3<18g；这些依赖假设的相对界不提供 g 的全局上界。原投影兼容点和允许模九类应作为边界见证保留。
 
-现行命题：[A1-03](PROOF.md#a1-03)、[A1-04](PROOF.md#a1-04)、[A1-05](PROOF.md#a1-05)
+现行命题：[A1-03](proof/a1-highest-layer.md#a1-03)、[A1-04](proof/a1-highest-layer.md#a1-04)、[A1-05](proof/a1-highest-layer.md#a1-05)
 
 历史证据：`uv run python main.py list sources --route a1-top`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -294,7 +317,7 @@ balanced 指 v2(bi)=v5(bi)，unit 因子无界。g=0/1 的 unequal-prefix-depth 
 
 原 gap recovery 保留 `a3=M[jZa1−(C+j)J]+F0V`。分母 (100,100,110000) 的 norm 是二平方和，但没有分子；该投影点被 e=2 真实 recovery 证书排除。
 
-现行命题：[A1-K01](PROOF.md#a1-k01)、[A1-K02](PROOF.md#a1-k02)、[A1-K03](PROOF.md#a1-k03)、[A1-K04](PROOF.md#a1-k04)、[A1-K05](PROOF.md#a1-k05)、[A1-K06](PROOF.md#a1-k06)、[A1-K07](PROOF.md#a1-k07)、[A1-K08](PROOF.md#a1-k08)、[A1-K09](PROOF.md#a1-k09)
+现行命题：[A1-K01](proof/a1-balanced.md#a1-k01)、[A1-K02](proof/a1-balanced.md#a1-k02)、[A1-K03](proof/a1-balanced.md#a1-k03)、[A1-K04](proof/a1-balanced.md#a1-k04)、[A1-K05](proof/a1-balanced.md#a1-k05)、[A1-K06](proof/a1-balanced.md#a1-k06)、[A1-K07](proof/a1-balanced.md#a1-k07)、[A1-K08](proof/a1-balanced.md#a1-k08)、[A1-K09](proof/a1-balanced.md#a1-k09)
 
 历史证据：`uv run python main.py list sources --route a1-denominators`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 
@@ -309,7 +332,7 @@ g=1,delta=2 的正确范围是 d=0,k≤7；d=1,k≤9。2566 prefix、30923 J 中
 
 其它历史 fixed-layer 证书仅按原假设保全；没有重新把这些 bounded slices 组合成一个无界定理。
 
-现行命题：[A1-F02](PROOF.md#a1-f02)、[A1-F04](PROOF.md#a1-f04)、[A1-F12](PROOF.md#a1-f12)
+现行命题：[A1-F02](proof/a1-balanced.md#a1-f02)、[A1-F04](proof/a1-balanced.md#a1-f04)、[A1-F12](proof/a1-balanced.md#a1-f12)
 
 历史证据：`uv run python main.py list sources --route a1-finite`。记录按来源文件或 ledger 源条目检索，原状态与哈希保留。
 

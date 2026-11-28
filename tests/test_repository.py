@@ -17,7 +17,7 @@ class RegistryContract(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cd, cls.kd, cls.hd = repo.load()
-        cls.proof = (repo.ROOT / "PROOF.md").read_text()
+        cls.proof = repo.read_proof()
         cls.research = (repo.ROOT / "RESEARCH.md").read_text()
 
     def model(self, cd=None, kd=None, hd=None, proof=None):
@@ -165,7 +165,7 @@ class ArithmeticPreservation(unittest.TestCase):
     def test_selected_display_formulas_preserved(self):
         cd, _, hd = repo.load()
         fm = {f["id"]: f for f in hd["files"]}
-        current = (repo.ROOT / "PROOF.md").read_text()
+        current = repo.read_proof()
 
         def compact(text):
             # Malformed \frac tokens in old files are the catalogued typographic fix.

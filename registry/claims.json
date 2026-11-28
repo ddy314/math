@@ -45,9 +45,11 @@
       "branch": "common",
       "title": "公共 prefix、gap 与 tail 必要系统",
       "status": "已严格完成",
-      "scope": "只在相应 primitive-tail recovery 定义域使用；相对高度界不提供绝对上界。",
+      "scope": "全部三个异常分支；尾权整除 10^ell | kappa²(kappa+2G)，公共相对尾长锥；A2 的专用界 m3≤6m2。",
       "depends_on": [
-        "C02"
+        "C02",
+        "C04",
+        "A2-G01"
       ],
       "checks": [],
       "sources": [
@@ -236,6 +238,21 @@
       "route": "common-certificates"
     },
     {
+      "id": "C11",
+      "branch": "common",
+      "title": "固定后两分母的统一有效高度界",
+      "status": "已严格完成",
+      "scope": "全部原解满足 n_i≤6max(m1,m2,m3)+4。给定 m2,m3 时，m1≤2(m2+m3)，三个分子均不超过 12(m2+m3)+4 位。",
+      "depends_on": [
+        "C01",
+        "C02",
+        "C04"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "common-model"
+    },
+    {
       "id": "A2-G01",
       "branch": "a2",
       "title": "全部 A2 的第一块绝对界与第三比值窗",
@@ -273,9 +290,9 @@
     {
       "id": "A2-G03",
       "branch": "a2",
-      "title": "整个奇尾 A2 的非有效有限性",
+      "title": "整个奇尾 A2 的定性有限性",
       "status": "已严格完成",
-      "scope": "所有 A2 且 b3 为奇数的原候选总数有限；引用 p-adic Subspace Theorem，未给有效 m2 cutoff，未排除有限例外。",
+      "scope": "所有 A2 且 b3 为奇数的原候选总数有限；本节使用定性子空间定理。有效界见 A2-G17。",
       "depends_on": [
         "A2-G02"
       ],
@@ -390,9 +407,9 @@
     {
       "id": "A2-G09",
       "branch": "a2",
-      "title": "任意固定尾长的整个 A2 非有效有限性",
+      "title": "固定尾长的有限标签与平方判别式",
       "status": "已严格完成",
-      "scope": "任意固定 m3 或固定上界 m3≤M 的全部 A2 原候选总数有限；无有效 m2 cutoff，不排除有限例外，不外推所有尾长的无限并集。",
+      "scope": "任意固定 m3 或尾长有上界的全部 A2 原候选总数有限；明示有限标签及非退化平方判别式，有效界见 A2-G17。",
       "depends_on": [
         "A2-G01",
         "A2-G02",
@@ -449,6 +466,46 @@
       "sources": [],
       "route": "a2-core",
       "origin": "完整素幂denominator complement与整数球面，原标签整除恒等式。"
+    },
+    {
+      "id": "A2-G17",
+      "branch": "a2",
+      "title": "固定尾长的有效前缀界",
+      "status": "已严格完成",
+      "scope": "全部 A2 有 m2<10^(100000+32400m3)；整个奇尾有 m2<10^294400。固定尾长可有效穷尽，尚无全部枚举。",
+      "depends_on": [
+        "A2-G01",
+        "A2-G06",
+        "A2-G09",
+        "C11"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G21",
+      "branch": "a2",
+      "title": "尾二进单位锁与光滑第二分母的完整子域",
+      "status": "已严格完成",
+      "scope": "完整排除 A2 中 b2 仅含 2、5，且 b3 非十进制部分为 1 mod4 的子域。另给第二分母二进或五进过深的全体候选约束。",
+      "depends_on": [
+        "A2-G01",
+        "A2-G02",
+        "A2-G04",
+        "A2-G05",
+        "A2-G10",
+        "C02",
+        "A2-G12",
+        "A2-G14",
+        "A2-F05",
+        "A2-F06",
+        "A2-F01",
+        "A2-F02"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "a2-core"
     },
     {
       "id": "A2-G12",
@@ -562,6 +619,123 @@
       "sources": [],
       "route": "a2-core",
       "origin": "原coefficient plane的立体投影有理圆、G14/G15分母族的统一严格实数弧、E=13精确有理恢复，以及模3/31/10自动恢复第三分子的双向整数接口。"
+    },
+    {
+      "id": "A2-G18",
+      "branch": "a2",
+      "title": "任意第二分母首部的有效界与双减分支",
+      "status": "已严格完成",
+      "scope": "任意 b2=r*10^t、10∤r。若 max(t,m3)>2·10^8(1+digits(r))²，只余显式双减单指数族及两处单位平方条件。保留原整数恢复问题。",
+      "depends_on": [
+        "A2-G01",
+        "A2-G04",
+        "A2-G05",
+        "A2-G11",
+        "A2-G12",
+        "C02",
+        "C03",
+        "C05"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G19",
+      "branch": "a2",
+      "title": "固定有效首部的全部 A2 原解有限",
+      "status": "已严格完成",
+      "scope": "任意固定 r 且 10∤r，b2=r·10^t 的原解集有限，包括 r=24 整个双减族。使用三次曲面、p 进子空间定理及 Siegel 定理，暂无有效指数界。",
+      "depends_on": [
+        "A2-G18",
+        "C11"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G20",
+      "branch": "a2",
+      "title": "`r=24` 原整数恢复的有限素点可行性",
+      "status": "已严格完成",
+      "scope": "全部 r=24、E≥3。G16 原双变量整数式及既约单位条件在每个 Z_p 分别可解，当且仅当 S=816·100^E−31 是两个有理平方之和。",
+      "depends_on": [
+        "A2-G15",
+        "A2-G16"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G22",
+      "branch": "a2",
+      "title": "r=24 的有效方法约束",
+      "status": "已严格完成",
+      "scope": "全 r=24 整数窗。给定实二次域列表只覆盖有效有界指数；固定虚二次域分解给出原候选的有效残余高度不等式；单个固定 A+√(-31)XB 的形式接触阶与全窗范数次数不能提供严格指数节省。没有绝对指数上界。",
+      "depends_on": [
+        "A2-G15",
+        "A2-G16",
+        "A2-G20"
+      ],
+      "checks": [],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G23",
+      "branch": "a2",
+      "title": "r=24 单辅助多项式的精确双支接触多边形与高维 Runge 障碍",
+      "status": "已严格完成",
+      "scope": "r=24 正规代数环 R=Qbar[z,k,X]/(X^2-F)，权重 (1,1,2)。全体非零元素满足 3v_+ + v_- <= 4W 且 v_+ + 3v_- <= 4W，从而 v_+ + v_- <= 2W（取等 iff f=cz^W）。单辅助函数、Padé 与曲面高维 Runge 方法均无严格指数节省。",
+      "depends_on": [
+        "A2-G16",
+        "A2-G22"
+      ],
+      "checks": [
+        "a2-ray24-contact-subspace"
+      ],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G24",
+      "branch": "a2",
+      "title": "r=24 的有效子域、一致单指数重数界与无 Siegel 三次子空间过滤",
+      "status": "已严格完成",
+      "scope": "全 r=24 射线。Calegari-Dimitrov-Tang 定理 1.1 有效排除 gcd(X,T) >= z^(1-eps) 子域；同余短向量界给每指数 O(1) 重数；19D 三次商空间五步无 Siegel 过滤且全部显式 F6/F7 异常子空间可有效求解。小 gcd 鸽巢计数仍阻断无条件闭合。",
+      "depends_on": [
+        "A2-G15",
+        "A2-G16",
+        "A2-G19",
+        "A2-G20",
+        "A2-G22",
+        "A2-G23"
+      ],
+      "checks": [
+        "a2-ray24-contact-subspace"
+      ],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-G25",
+      "branch": "a2",
+      "title": "r=24 的高斯下降、双四元数除环提升与局部-整体边界",
+      "status": "已严格完成",
+      "scope": "全 r=24 射线。高斯下降与 p|d 秩一 genus 排除 E=13；B_377 与 B_6 双四元数除环同步提升、固定有理公式与循环单位子族有效排除；480->240 模板、四次互反律与 E=3 全局无界正既约整数反例证明无实上窗的纯代数/局部论证不可闭合。",
+      "depends_on": [
+        "A2-G15",
+        "A2-G16",
+        "A2-G20",
+        "A2-F09"
+      ],
+      "checks": [
+        "a2-ray24-quaternion-lifts"
+      ],
+      "sources": [],
+      "route": "a2-core"
     },
     {
       "id": "A2-F01",
@@ -757,6 +931,92 @@
       "sources": [],
       "route": "a2-core",
       "origin": "G15完整窗口后的精确有限证书；任意精度Python分别在gap整数与原第二分子两套系数上全行判平方。素因子由完整试除及精确模幂验证。"
+    },
+    {
+      "id": "A2-F10",
+      "branch": "a2",
+      "title": "两位有效数字第二分母的高次同余与格点证书",
+      "status": "有限证书",
+      "scope": "A2-G14 的 r=24 族，13≤E≤1000；988 个指数、7904 个格，零既约 gap。范围外未穷尽。",
+      "depends_on": [
+        "A2-G14",
+        "A2-G15"
+      ],
+      "checks": [
+        "a2-decimal-ray-lattice"
+      ],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-F11",
+      "branch": "a2",
+      "title": "三位或四位有效数字第二分母的整个子域为空",
+      "status": "有限证书",
+      "scope": "A2 且 b2=r·10^t，100≤r≤9999，10∤r，t≥0。先证 m3≤18，再穷尽所有原分母和原分子；零解。",
+      "depends_on": [
+        "A2-G01",
+        "A2-G04",
+        "A2-G05",
+        "A2-G11",
+        "A2-G18",
+        "C05",
+        "A2-F01",
+        "A2-F02",
+        "A2-F03",
+        "A2-F06"
+      ],
+      "checks": [
+        "a2-short-significands"
+      ],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-F12",
+      "branch": "a2",
+      "title": "五进深奇尾的完整排除",
+      "status": "有限证书",
+      "scope": "全部奇尾 A2 且 v5(b3)>m3，或 v5(b3)=m3 且 5∤b2。任意第二分母位数；57 个加 gap 余类行，3,327,533 个减 gap 完整周期标签，零解。包含纯五次幂尾的完整子域。",
+      "depends_on": [
+        "A2-G01",
+        "A2-G02",
+        "A2-G05",
+        "A2-G06",
+        "A2-G10",
+        "A2-G11",
+        "C05",
+        "A2-F01",
+        "A2-F02",
+        "A2-F05",
+        "A2-F06",
+        "A2-F07"
+      ],
+      "checks": [
+        "a2-odd-high-five",
+        "a2-odd-high-five-expanded"
+      ],
+      "sources": [],
+      "route": "a2-core"
+    },
+    {
+      "id": "A2-F13",
+      "branch": "a2",
+      "title": "r=24 射线至 E=200000 的固定平方根截断格点证书",
+      "status": "有限证书",
+      "scope": "A2-G14 的 r=24 族，13<=E<=200000（199,988 个指数）；联合 A2-F09 排除全部 3<=E<=200000。固定截断平方根递推、商余格降维与自认证范数筛（p<=300000）；零原整数解，余核为 E>=200001。",
+      "depends_on": [
+        "A2-G14",
+        "A2-G15",
+        "A2-G16",
+        "A2-F10"
+      ],
+      "checks": [
+        "a2-ray24-scan",
+        "a2-ray24-scan-full"
+      ],
+      "sources": [],
+      "route": "a2-core"
     },
     {
       "id": "A2-01",
@@ -1788,7 +2048,20 @@
         "A2-G14",
         "A2-G15",
         "A2-G16",
-        "A2-F09"
+        "A2-F09",
+        "A2-G17",
+        "A2-F10",
+        "A2-G18",
+        "A2-F11",
+        "A2-G19",
+        "A2-G21",
+        "A2-G20",
+        "A2-G22",
+        "A2-G23",
+        "A2-G24",
+        "A2-G25",
+        "A2-F12",
+        "A2-F13"
       ],
       "checks": [],
       "sources": [],
