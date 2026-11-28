@@ -267,7 +267,7 @@ def validate(root: Path = ROOT) -> list[str]:
     actual = {
         p.relative_to(root).as_posix()
         for p in (root / "checks").rglob("*")
-        if p.suffix in {".py", ".cpp", ".hpp"}
+        if p.suffix in {".py", ".cpp", ".hpp", ".csv"}
     }
     if declared != actual:
         errors.append("check source files differ from the registered active set")

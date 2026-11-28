@@ -32,9 +32,9 @@ A2 的第一块已限为 13 种。[G17](proof/a2-reduction.md#a2-g17) 给每个�
 | `b2=r·10^t,100≤r≤9999,10∤r` | 三至四位有效数字，任意尾零个数与尾长 | [F11](proof/a2-certificates.md#a2-f11) |
 | 偶尾 `m3=3,4,5,6`；第二分母二进主导，或尾主导且 `v2(b2)≥v2(b1)+m2` | 明示两个有界类，覆盖任意前缀 | [F03](proof/a2-certificates.md#a2-f03) |
 
-两位有效数字的第二分母由 G14 归约到 `b1=1,a1=2,b2=24·10^(2E−1),b3=8·10^(3E−1)`。[F09](proof/a2-certificates.md#a2-f09) 与 [F10](proof/a2-certificates.md#a2-f10) 将余核收紧为 `E≥1001`。[G15](proof/a2-special-denominators.md#a2-g15) 还要求 `816·100^E−31` 的每个 `3 mod4` 素因子出现偶数次，并排除四组无限指数余类。[G16](proof/a2-special-denominators.md#a2-g16) 证明该族在严格实数窗口内的有理松弛恰由这一 norm 条件控制，并把原整数解等价为两个整数未知量 `(N,k)` 的系统。`E=13` 的有理松弛有点，而 F10 已排除同一指数的原整数解。
+两位有效数字的第二分母由 G14 归约到 `b1=1,a1=2,b2=24·10^(2E−1),b3=8·10^(3E−1)`。[F09](proof/a2-certificates.md#a2-f09)、[F10](proof/a2-certificates.md#a2-f10) 与 [F13](proof/a2-certificates.md#a2-f13) 已完整排除 `3≤E≤200000`，将余核收紧为 `E≥200001`。[G15](proof/a2-special-denominators.md#a2-g15) 要求 `816·100^E−31` 的每个 `3 mod4` 素因子出现偶数次，并排除四组无限指数余类。[G16](proof/a2-special-denominators.md#a2-g16) 证明该族在严格实数窗口内的有理松弛恰由这一 norm 条件控制，并把原整数解等价为两个整数未知量 `(N,k)` 的系统。`E=13` 的有理松弛有点，而 F10 与 [G25](proof/a2-special-denominators.md#a2-g25)（模 1069 秩一 genus）均独立排除同一指数的原整数解。
 
-[G19](proof/a2-special-denominators.md#a2-g19) 证明每个固定有效首部的全部 A2 原解有限，其中包括 `r=24` 的所有保留指数。尚无该族的有效绝对指数界。
+[G19](proof/a2-special-denominators.md#a2-g19) 与 [G24](proof/a2-special-denominators.md#a2-g24) 证明每个固定有效首部的全部 A2 原解有限，其中包括 `r=24` 的所有保留指数；[G23](proof/a2-special-denominators.md#a2-g23)、G24 与 G25 还有效关闭了大公因数子域、所有显式 `F6/F7` 异常子空间与固定有理/循环单位提升，同时通过双支接触多边形、`E=3` 全局无界正既约整数反例（仅违反实上窗）与四次互反律刻画了全射线的有效障碍边界。尚无该族的有效绝对指数界。
 
 [C03](proof/common.md#c03) 给 A2 统一相对界 `m3≤6m2`。[G10](proof/a2-reduction.md#a2-g10) 给每个固定原前两块的可计算尾长界，后两分母不含 5 时还有 `m3≤3m2`。前缀界和尾长界都随各自固定参数增长。
 

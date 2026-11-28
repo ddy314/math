@@ -33,6 +33,10 @@ uv run python main.py verify --group full
 | `a2-decimal-ray-residual` | quick | 原恢复、消元与平方和商恒等式；有效整数窗口，四个完整指数周期。`E=4..12` 的九个奇深素因子；`E=3` 的 612 个 gap 行和独立 39,999 个原分子行。保留 `E=13` 的平方和允许投影。 | [A2-G15](proof/a2-special-denominators.md#a2-g15)、[A2-F09](proof/a2-certificates.md#a2-f09) |
 | `a2-rational-recovery` | quick | G16 的有理圆恒等式、`r=24` 严格实数弧、`E=13` 精确非整数见证、denominator norm 因式分解及双变量整数恢复同余；不证明整数系统为空。 | [A2-G16](proof/a2-special-denominators.md#a2-g16) |
 | `a2-decimal-ray-lattice` | quick | `r=24`、`E=13..1000`。7,904 个二维格的完整有界枚举，无满足原 gap 既约性的点。 | [A2-F10](proof/a2-certificates.md#a2-f10) |
+| `a2-ray24-contact-subspace` | quick | `r=24` 单函数双支接触多边形与 `R_{<=W}` 滤过（`W=1..8`）；19 维三次曲面两支接触滤过、全部删除权边界、度 `d` 节省 `-\binom{d}{3}` 及同余短向量单指数 `O(1)` 重数界。 | [A2-G23](proof/a2-special-denominators.md#a2-g23)、[A2-G24](proof/a2-special-denominators.md#a2-g24) |
+| `a2-ray24-quaternion-lifts` | quick | `E=13` 高斯 genus 排除（`p=1069`）；`B_377`/`B_6` 符号及 Groebner 恒等式；480→240 常数模板核对；432 周期四次互反律与 `E=3` 局部/全局无界正既约见证；独立正定 Gram 矩阵（`E=3..100`）与 `B_377` LLL 逐次极小核对。 | [A2-G25](proof/a2-special-denominators.md#a2-g25) |
+| `a2-ray24-scan` | quick | 公开 GMP C++ 固定截断平方根格扫描：UBSan + `VERIFY_SLOPE` 覆盖 `E=13..2000`，验证 `E=1285` 模 `z^3` 粗网格点在深精度归零，并校验自认证范数筛。 | [A2-F13](proof/a2-certificates.md#a2-f13) |
+| `a2-ray24-scan-full` | full | 同一公开 GMP 格点扫描器配合 `p<=300000` 自认证范数筛，完整覆盖 `E=13..200000`（199,988 个指数），零原整数解。 | [A2-F13](proof/a2-certificates.md#a2-f13) |
 | `a2-short-significands` | quick | 三、四位有效数字第二分母，先穷尽指数并将尾长压到 18，再查 110 个几何分母行及 2,024,303 个精确第二分子行。 | [A2-F11](proof/a2-certificates.md#a2-f11) |
 | `a2-odd-high-five` | quick | 深五进奇尾。57 个加 gap 余类行和 3,327,533 个减 gap 完整周期标签。 | [A2-F12](proof/a2-certificates.md#a2-f12) |
 | `a2-odd-high-five-expanded` | full | 同一覆盖，用展开多项式核对各模数平方条件。 | [A2-F12](proof/a2-certificates.md#a2-f12) |
@@ -106,4 +110,4 @@ A1 e4 的 262,115,848 个合法 J 经精确余类 sieve 留 1377 个投影，Pyt
 
 命令和模式的机器来源是 [checks.json](registry/checks.json)。每个入口链接到具体现行命题；原文件 ID 与迁移后源码哈希同表保留。共享头文件和本地 reader 依赖也须登记 `dependencies`；结构检查及运行报告核对它们的哈希。添加新核对应先写清主稿或研究目标，再登记入口，禁止重建层层 research-checks/日期脚本树。
 
-本次新增 `a2-rational-recovery` 已以精确有理算术和 SymPy 恒等式独立运行通过；它核对 G16 的代数接口，不承担无界整数空性证明。
+本次新增 `a2-rational-recovery`、`a2-ray24-contact-subspace`、`a2-ray24-quaternion-lifts` 与 `a2-ray24-scan` 均已以精确有理算术、SymPy 与 UBSan C++ 独立运行通过；它们核对 G16/G23/G24/G25 的代数接口与 `E<=200000` 的有限证书（`a2-ray24-scan-full`），不宣称无界 `E>=200001` 为空。
