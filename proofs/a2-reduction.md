@@ -1,1546 +1,1002 @@
-# A2 分支的全域归约
+# Global A2 Reductions
 
-A2 分支满足 $s_3 > 0$ 与 $s_2+s_3 \le 0$，由第二坐标承担 carrier。本文件证明第一块仅限 13 种取值，建立奇尾 $m_3 \le 6$ 绝对界、固定 $m_3$ 的有效前缀界 $m_2 < 10^{100000+32400m_3}$、偶尾的二进与五进主导分类、一致相对尾长界 $m_3 \le 6m_2$，以及 $\{2,5\}$-光滑且 $C \equiv 1 \pmod 4$ 第二分母的完整关闭。
+The $A_2$ branch satisfies $s_3 > 0$ and $s_2 + s_3 \le 0$, with the second coordinate acting as the carrier. This document restricts the first block unconditionally to $13$ possibilities, proves the absolute odd-tail bound $m_3 \le 6$ and qualitative finiteness of all odd-tail $A_2$ candidates, establishes the effective prefix bound $m_2 < 10^{100000 + 32400 m_3}$ at fixed tail length $m_3$, derives the $2$-adic and $5$-adic classifications of even tails together with the uniform relative tail bound $m_3 \le 10 m_2$ ($m_3 \le 3 m_2$ when $5 \nmid b_2 b_3$), and closes all $\lbrace 2, 5 \rbrace$-smooth second denominators whose tail non-decimal part satisfies $C \equiv 1 \pmod{4}$.
 
 ---
 
 <a id="a2-g01"></a>
-### A2-G01　全部 A2 的第一块绝对界与第三比值窗
+## A2-G01. Absolute Bounds on the First Block and Third-Ratio Windows
 
-**状态：已严格完成。** 全部原始正既约 A2 候选，不要求 deep-even、特殊 source 或分母赋值。
+Dependencies: [C01](common.md#c01).
 
-依赖：[C01](common.md#c01)
+### Adjacent Digit-Excess Boundaries
 
-#### 相邻位数边界
+In $A_2$, put $k = s_3 \ge 1$ and $s_2 \le -k$. The decimal digit-length windows give
 
-A2 中令 \(k=s_3\ge1\) 且 \(s_2\le-k\)。位数窗给出
+$$
+r_2 < 10^{s_2+1} \le 10^{1-k}, \qquad r_3 > 10^{k-1}.
+$$
 
-```math
-r_2<10^{s_2+1}\le10^{1-k},\qquad r_3>10^{k-1}.
-```
+Because $s_2 + s_3 \le 0$, the first carrier cannot exceed $r_1 < \mathcal{R}$, so the second carrier must satisfy $10^k r_2 > \mathcal{R} > r_3$. The left-hand side is strictly less than $10$, whereas the right-hand side exceeds $10^{k-1}$, ruling out $k \ge 2$. When $k = 1$ and $s_2 \le -2$, the second carrier satisfies $10 r_2 < 1 < r_3$, again impossible. Hence
 
-第一 carrier 不超过 \(r_1<\mathcal R\)，第二 carrier 因而必须严格超过
-\(\mathcal R\)：\(10^k r_2>\mathcal R>r_3\)。左侧小于 10，右侧大于
-\(10^{k-1}\)，所以 \(k\ge2\) 不可能。若 \(k=1,s_2\le-2\)，第二
-carrier 小于 1，而 \(r_3>1\)，也矛盾。因此
+$$
+\boxed{s_3 = 1, \qquad s_2 = -1, \qquad m_2 \ge 2.}
+$$
 
-```math
-\boxed{s_3=1,\qquad s_2=-1,\qquad m_2\ge2.}
-```
+---
 
-#### 原式给出的严格 prefix 不等式
+### Strict Prefix Inequality from the Concatenation Word
 
-本节暂记 \(A=a_1,B=b_1,T=10^{m_2},U=10^{m_3}\)，以及
+Write $A = a_1$, $B = b_1$, $T = 10^{m_2}$, $U = 10^{m_3}$, and set
 
-```math
-x=\frac{b_2}{T},\qquad z=r_2,\qquad w=r_3,\qquad
-\varepsilon=\frac{b_3}{TU}.
-```
+$$
+x = \frac{b_2}{T}, \qquad z = r_2, \qquad w = r_3, \qquad \varepsilon = \frac{b_3}{T U}.
+$$
 
-位数窗是 \(1/10\le x<1\)、\(xz=a_2/T<1/10\)、\(w>1\)，从而
-\(0<z<1\)。把原拼接等式除以 \(TU\) 得到
+The digit-length bounds translate into $1/10 \le x < 1$, $x z = a_2 / T < 1/10$, and $w > 1$, forcing $0 < z < 1$. Dividing the concatenation word equation by $T U$ yields
 
-```math
-(B+x+\varepsilon)\mathcal R=A+10xz+\varepsilon w,
-\qquad \mathcal R=\sqrt{(A/B)^2+z^2+w^2}.
-```
+$$
+(B + x + \varepsilon) \mathcal{R} = A + 10 x z + \varepsilon w, \qquad \mathcal{R} = \sqrt{(A/B)^2 + z^2 + w^2}.
+$$
 
-由于 \(\mathcal R>w\)，这里保留了一个严格余量：
+Because $\mathcal{R} > w$, a strict margin remains:
 
-```math
-\boxed{(B+x)\mathcal R=A+10xz-\varepsilon(\mathcal R-w)<A+10xz.}
+$$
+\boxed{(B + x)\mathcal{R} = A + 10 x z - \varepsilon(\mathcal{R} - w) < A + 10 x z.}
 \tag{A2-prefix-strict}
-```
+$$
 
-#### 第一分母只能为 1 或 2
+---
 
-Cauchy 不等式作用于 \((A/B,\sqrt{z^2+w^2})\) 和
-\((B,\sqrt{x(2B+x)})\)，给出
+### First Denominator Restricted to $1$ or $2$
 
-```math
-A+\sqrt{x(2B+x)}\sqrt{z^2+w^2}\le(B+x)\mathcal R<A+10xz.
-```
+Applying Cauchy–Schwarz to the pairs $\bigl(A/B,\; \sqrt{z^2 + w^2}\bigr)$ and $\bigl(B,\; \sqrt{x(2B + x)}\bigr)$ gives
 
-平方并除以 \(xz^2>0\)，再用 \(w/z>10x\)，得到
+$$
+A + \sqrt{x(2B + x)}\sqrt{z^2 + w^2} \le (B + x)\mathcal{R} < A + 10 x z.
+$$
 
-```math
-(2B+x)(1+100x^2)<100x,
-\qquad 2B+x<\frac{100x}{1+100x^2}\le5.
-```
+Subtracting $A$, squaring both sides, dividing by $x z^2 > 0$, and using $w/z > 10x$ yields
 
-最后一步等价于 \((10x-1)^2\ge0\)。由于 \(x\ge1/10\)，
-\(B<49/20\)，故正整数 \(B\) 只能为 1 或 2。
+$$
+(2B + x)(1 + 100 x^2) < 100 x, \qquad 2B + x < \frac{100 x}{1 + 100 x^2} \le 5,
+$$
 
-#### 第一分子的上界
+where the last inequality is equivalent to $(10x - 1)^2 \ge 0$. Because $x \ge 1/10$, we get $B < 49/20$, so the positive integer $B = b_1$ is restricted to $\lbrace 1, 2 \rbrace$.
 
-由 (A2-prefix-strict) 有 \(B\mathcal R-A<x(10z-\mathcal R)\)。左侧正，
-所以 \(10z-\mathcal R>0\)。再用 \(x<1/(10z)\)，得到
+---
 
-```math
-\left(B+\frac1{10z}\right)\sqrt{A^2/B^2+1+z^2}
-<\left(B+\frac1{10z}\right)\mathcal R<A+1.
+### Upper Bound on the First Numerator
+
+Rearranging [(A2-prefix-strict)](#a2-g01) gives $B\mathcal{R} - A < x(10 z - \mathcal{R})$. Since the left-hand side is positive, $10 z - \mathcal{R} > 0$, so $x < 1/(10 z)$ implies
+
+$$
+\left(B + \frac{1}{10 z}\right)\sqrt{\frac{A^2}{B^2} + 1 + z^2} < \left(B + \frac{1}{10 z}\right)\mathcal{R} < A + 1.
 \tag{A2-numerator-cap}
-```
+$$
 
-令 \(c_0=A^2/B^2+1\)。左侧作为 \(z\) 的函数，其导数为
+Let $c_0 = A^2/B^2 + 1$. Differentiating the left-hand side with respect to $z$ gives
 
-```math
-\frac{Bz-c_0/(10z^2)}{\sqrt{c_0+z^2}}.
-```
+$$
+\frac{B z - c_0/(10 z^2)}{\sqrt{c_0 + z^2}}.
+$$
 
-若 \(c_0\ge10B\)，此函数在 \(0<z\le1\) 上递减，因而必要条件为
+Whenever $c_0 \ge 10 B$, this function decreases strictly on $0 < z \le 1$, so evaluating at $z = 1$ gives the necessary inequality
 
-```math
-(B+1/10)^2(A^2/B^2+2)<(A+1)^2.
-```
+$$
+\left(B + \frac{1}{10}\right)^2\left(\frac{A^2}{B^2} + 2\right) < (A + 1)^2.
+$$
 
-对 \(B=1,A\ge9\)，这要求 \(21A^2-200A+142<0\)，但该多项式在
-\(A=9\) 等于 43，且其后严格递增，矛盾。对 \(B=2,A\ge15\)，
-这要求 \(41A^2-800A+3128<0\)，但在 \(A=15\) 等于 353，且其后
-严格递增，也矛盾。两段所用的 \(c_0\ge10B\) 均已满足。
-因此 \(B=1\) 时 \(1\le A\le8\)，\(B=2\) 时 \(A\le14\)；
-后者由既约性只允许奇数 \(A\le13\)。
+- For $B = 1$ and $A \ge 9$, this simplifies to $21 A^2 - 200 A + 142 < 0$, which equals $43$ at $A = 9$ and increases strictly thereafter.
+- For $B = 2$ and $A \ge 15$, this simplifies to $41 A^2 - 800 A + 3128 < 0$, which equals $353$ at $A = 15$ and increases strictly thereafter.
 
-#### 排除 \(B=2,A=1,3\)
+In both regimes $c_0 \ge 10 B$ holds. Hence $1 \le A \le 8$ when $B = 1$, and by coprimality $\gcd(A, 2) = 1$, $A$ is odd with $A \le 13$ when $B = 2$.
 
-若 \(A=1\)，(A2-prefix-strict) 给出
-\(\mathcal R<(1+10xz)/(2+x)<20/21<1\)，与 \(w>1\) 矛盾。
+---
 
-若 \(A=3\)，(A2-numerator-cap) 要求
-\((2+1/(10z))\mathcal R<4\)。另一方面
+### Elimination of $(B, A) = (2, 1)$ and $(2, 3)$
 
-```math
-\mathcal R^2>13/4+z^2>(7/4+z/5)^2,
-```
+When $B = 2$ and $A = 1$, [(A2-prefix-strict)](#a2-g01) gives $\mathcal{R} < (1 + 10 x z)/(2 + x) < 20/21 < 1$, contradicting $w > 1$.
 
-因为两个平方之差为 \((384z^2-280z+75)/400\)，首项正、判别式负。
-此外 \((16z^2-20z+7)/(40z)>0\)，所以
+When $B = 2$ and $A = 3$, [(A2-numerator-cap)](#a2-g01) requires $(2 + 1/(10 z))\mathcal{R} < 4$. On the other hand,
 
-```math
-\left(2+\frac1{10z}\right)\mathcal R
->\frac72+\frac1{50}+\frac{2z}{5}+\frac7{40z}
->\frac72+\frac1{50}+\frac12=\frac{201}{50}>4,
-```
+$$
+\mathcal{R}^2 > \frac{13}{4} + z^2 > \left(\frac{7}{4} + \frac{z}{5}\right)^2,
+$$
 
-矛盾。至此得到全部 A2 的无条件第一块分类：
+because the difference between the right-hand side and left-hand side cancels to $(384 z^2 - 280 z + 75)/400$, which has positive leading term and negative discriminant. Moreover $(16 z^2 - 20 z + 7)/(40 z) > 0$ for all $z > 0$, giving
 
-```math
-\boxed{(b_1,a_1)\in
-\{(1,1),(1,2),\ldots,(1,8)\}
-\ \cup\ \{(2,5),(2,7),(2,9),(2,11),(2,13)\}.}
+$$
+\left(2 + \frac{1}{10 z}\right)\mathcal{R} > \frac{7}{2} + \frac{1}{50} + \frac{2 z}{5} + \frac{7}{40 z} > \frac{7}{2} + \frac{1}{50} + \frac{1}{2} = \frac{201}{50} > 4,
+$$
+
+a contradiction. Therefore all $A_2$ candidates satisfy the unconditional first-block classification:
+
+$$
+\boxed{
+(b_1, a_1) \in \lbrace (1, 1), (1, 2), \dots, (1, 8) \rbrace \cup \lbrace (2, 5), (2, 7), (2, 9), (2, 11), (2, 13) \rbrace.
+}
 \tag{A2-first-block}
-```
+$$
 
-#### 第三比值与尾分母窗
+---
 
-令 \(y=10xz\in(0,1)\)。由 (A2-prefix-strict)，
-\(w^2<F=(A+y)^2/(B+x)^2-A^2/B^2-y^2/(100x^2)\)。完整配方为
+### Third-Ratio and Tail-Denominator Windows
 
-```math
-F=-\frac{x(2B+x)}{B^2(B+x)^2}
-\left(A-\frac{B^2y}{x(2B+x)}\right)^2
-+y^2 f_B(x),\qquad
-f_B(x)=\frac1{x(2B+x)}-\frac1{100x^2}.
-```
+Put $y = 10 x z \in (0, 1)$. From [(A2-prefix-strict)](#a2-g01), $w^2 < F := (A + y)^2/(B + x)^2 - A^2/B^2 - y^2/(100 x^2)$. Completing the square in $A$ gives
 
-因此 \(f_B(x)>0\)，且 \(w^2<F\le y^2 f_B(x)<f_B(x)\)。对
-\(B=1,2\)，
+$$
+F = -\frac{x(2B + x)}{B^2(B + x)^2}\left(A - \frac{B^2 y}{x(2B + x)}\right)^2 + y^2 f_B(x), \qquad f_B(x) = \frac{1}{x(2B + x)} - \frac{1}{100 x^2}.
+$$
 
-```math
-f_B'(x)=-\frac{-4B^2+96Bx+99x^2}{50x^3(2B+x)^2}<0
-\qquad(x\ge1/10).
-```
+Hence $f_B(x) > 0$ and $w^2 < F \le y^2 f_B(x) < f_B(x)$. For $B \in \lbrace 1, 2 \rbrace$ and $x \ge 1/10$,
 
-分子在此区间递增，并在 \(x=1/10\) 为正。于是
+$$
+f_B'(x) = -\frac{-4 B^2 + 96 B x + 99 x^2}{50 x^3 (2B + x)^2} < 0,
+$$
 
-```math
-\boxed{
-b_1=1:\quad 1<r_3<\sqrt{79/21}<2,\quad b_3>10^{m_3}/2;
-}
-```
+because the numerator polynomial in brackets increases with $x$ and is already positive at $x = 1/10$. Evaluating $f_B(1/10)$ and combining with $a_3 \ge 10^{m_3}$ gives the uniform tail windows:
 
-```math
-\boxed{
-b_1=2:\quad 1<r_3<\sqrt{59/41}<6/5,\quad b_3>5\cdot10^{m_3}/6.
-}
-```
+$$
+\boxed{b_1 = 1: \quad 1 < r_3 < \sqrt{\frac{79}{21}} < 2, \quad b_3 > \frac{10^{m_3}}{2};}
+$$
 
-#### 保留第一分子的更窄实数窗
+$$
+\boxed{b_1 = 2: \quad 1 < r_3 < \sqrt{\frac{59}{41}} < \frac{6}{5}, \quad b_3 > \frac{5 \cdot 10^{m_3}}{6}.}
+$$
 
-上述配方对所有第一分子统一取界。若保留 \(A\)，还能直接使用
-\(0<y<1\)。对允许的 13 个第一块，\(100(A+1)>(10B+1)^2\)。
-若 \(1/(B+x)^2-1/(100x^2)\ge0\)，则 \(\partial F/\partial y>0\)；
-若此系数为负，在 \(y\le1\) 上其最小导数仍满足
+---
 
-```math
-\frac{\partial F}{\partial y}\ge
-\frac{2(A+1)}{(B+x)^2}-\frac1{50x^2}>0,
-```
+### Sharper Real Windows Retaining the First Numerator
 
-最后一步使用 \((B+x)/x\le10B+1\)。因而
+Instead of eliminating $A$, we can maximize directly at $y < 1$. Across all $13$ first blocks in [(A2-first-block)](#a2-g01), $100(A + 1) > (10 B + 1)^2$. Whenever $1/(B + x)^2 - 1/(100 x^2) \ge 0$, we have $\partial F / \partial y > 0$; when this difference is negative, the minimum of $\partial F / \partial y$ on $0 < y \le 1$ satisfies
 
-```math
-\boxed{w^2<F(A,x,1)=\frac{(A+1)^2}{(B+x)^2}-\frac{A^2}{B^2}-\frac1{100x^2}.}
-```
+$$
+\frac{\partial F}{\partial y} \ge \frac{2(A + 1)}{(B + x)^2} - \frac{1}{50 x^2} > 0,
+$$
 
-关于 \(x>0\) 的导数只有一个零点
-\(x_*=B/\{[100(A+1)^2]^{1/3}-1\}\)，左侧为正、右侧为负。
-故全正轴上的最大值是
+since $(B + x)/x \le 10 B + 1$. Thus for every allowed $(B, A)$,
 
-```math
-\frac{\bigl((A+1)^{2/3}-100^{-1/3}\bigr)^3-A^2}{B^2}.
-```
+$$
+\boxed{w^2 < F(A, x, 1) = \frac{(A + 1)^2}{(B + x)^2} - \frac{A^2}{B^2} - \frac{1}{100 x^2}.}
+$$
 
-若 \(100(A+1)^2>(10B+1)^3\)，则 \(x_*<1/10\)，在合法区间
-\(x\ge1/10\) 上函数严格递减。此条件覆盖 \(B=1,A\ge3\) 和
-\(B=2,A\ge9\)。特别地，四个奇尾第一分子给出
+The derivative with respect to $x > 0$ vanishes at the single point $x\sb* = B / \bigl((100(A + 1)^2)^{1/3} - 1\bigr)$, being positive for $x < x\sb*$ and negative for $x > x\sb*$. The unconstrained maximum over $x > 0$ is therefore
 
-```math
-\boxed{
-A=2:\quad w^2<5/2;\qquad
-A=4:\quad w^2<443/121;\qquad
-A=6:\quad w^2<423/121;\qquad
-A=8:\quad w^2<235/121.
-}
-```
+$$
+\frac{\bigl((A + 1)^{2/3} - 100^{-1/3}\bigr)^3 - A^2}{B^2}.
+$$
 
-\(A=2\) 的有理界来自最大值式：
-\(9^{1/3}<2081/1000\)、\(100^{-1/3}>215/1000\)，因此两者差小于
-\(933/500\)，且 \((933/500)^3<13/2\)。其余三项直接代入
-\(x=1/10\)。同样有
+Whenever $100(A + 1)^2 > (10 B + 1)^3$, we have $x\sb* < 1/10$, so $F(A, x, 1)$ decreases strictly throughout $x \ge 1/10$. This applies to $B = 1, A \ge 3$ and $B = 2, A \ge 9$. Evaluating the four even first numerators for $B = 1$ (noting $9^{1/3} < 2081/1000$, $100^{-1/3} > 215/1000$, hence their difference is below $933/500$ whose cube is below $13/2$, while $A = 4, 6, 8$ evaluate at $x = 1/10$) yields
 
-```math
-\boxed{
-(B,A)=(1,1):\ w^2<8/5;\qquad
-(B,A)=(2,5):\ w^2<9/8;\qquad
-(B,A)=(2,7):\ w^2<4/3.
-}
-```
+$$
+\boxed{A = 2: \quad w^2 < \frac{5}{2}; \qquad A = 4: \quad w^2 < \frac{443}{121}; \qquad A = 6: \quad w^2 < \frac{423}{121}; \qquad A = 8: \quad w^2 < \frac{235}{121}.}
+$$
 
-具体地，\(4^{1/3}<1588/1000\)，两根差小于 \(1373/1000\)，其立方
-小于 \(13/5\)；\(36^{1/3}<3302/1000\)，两根差小于 \(3087/1000\)，
-其立方小于 \(59/2\)；\(64^{1/3}=4\)，两根差小于 \(757/200\)，
-其立方小于 \(163/3\)。分别代入上面的最大值式即得三项有理界。
-这些是严格必要界，固定尾标签也可据此作全指数排除。
+Similarly, for the remaining small $A$ blocks: $4^{1/3} < 1588/1000$ gives difference below $1373/1000$ with cube below $13/5$, $36^{1/3} < 3302/1000$ gives difference below $3087/1000$ with cube below $59/2$, and $64^{1/3} = 4$ gives difference below $757/200$ with cube below $163/3$, establishing
 
-若固定标签使 \(x(T)=x_0+\rho/T\)、\(x_0,\rho>0\)，则对
-\(B=1,A\ge3\) 可用
-\(L=\max(1/10,x_0)\) 得 \(w^2<F(A,L,1)\)。对 \(A=2\)，若
-\(x_0\ge3/25\)，同样可用 \(w^2<F(2,x_0,1)\)，因为
-\((28/3)^3<900\) 使导数在 \(x\ge3/25\) 上为负；其它标签保留
-上面的 \(5/2\) 界。\(A=1,B=1\) 在 \(x_0\ge1/5\) 上也可直接使用
-\(F(1,x_0,1)\)，因为 \(6^3<400\)；其它标签保留 \(8/5\) 界。
-不满足这些必要界的标签在任意 \(m_2\) 下均无解。
+$$
+\boxed{(B, A) = (1, 1): \quad w^2 < \frac{8}{5}; \qquad (B, A) = (2, 5): \quad w^2 < \frac{9}{8}; \qquad (B, A) = (2, 7): \quad w^2 < \frac{4}{3}.}
+$$
 
-尾分母窗使用 \(a_3\ge10^{m_3}\)。分母 $B=1,2$ 的后续细分分别由奇尾、偶尾与特殊第二分母支处理。
+For fixed tail tags parametrizing $x(T) = x_0 + \rho / T$ with $x_0, \rho > 0$, one has $w^2 < F(A, L, 1)$ with $L = \max(1/10, x_0)$ whenever $B = 1, A \ge 3$; for $(B, A) = (1, 2)$ and $x_0 \ge 3/25$, $(28/3)^3 < 900$ places $x\sb* < 3/25$ so $w^2 < F(2, x_0, 1)$ (while smaller $x_0$ keep $w^2 < 5/2$); for $(B, A) = (1, 1)$ and $x_0 \ge 1/5$, $6^3 < 400$ gives $w^2 < F(1, x_0, 1)$ (while smaller $x_0$ keep $w^2 < 8/5$). Tags violating these windows have zero solutions for all $m_2$.
+
+---
 
 <a id="a2-g02"></a>
-### A2-G02　奇尾分母的绝对尾长界与有限系列恢复
+## A2-G02. Absolute Tail-Length Bound and Finite Series Recovery for Odd Tails
 
-**状态：已严格完成。** 全部 A2 且 \(b_3\) 为奇数；本项给有限系列标签，不提供 \(m_2\) 上界。
+Dependencies: [A2-G01](#a2-g01), [C02](common.md#c02), [C04](common.md#c04), [C05](common.md#c05).
 
-依赖：[A2-G01](#a2-g01)、[C02](common.md#c02)、[C04](common.md#c04)、[C05](common.md#c05)
+### Odd Tails Force Even Prefix Numerators and $m_3 \le 6$
 
-#### 奇尾强迫偶分子与至多六位尾
+By [C05](common.md#c05), an odd tail denominator $b_3$ forces all three denominators odd. By [A2-G01](#a2-g01), $b_1 = 1$ and $1 \le A = a_1 \le 8$. Hence $q = \operatorname{lcm}(1, b_2, b_3)$ is odd, and $(y_1, y_2, y_3) = (q A, q a_2/b_2, q a_3/b_3)$. Modulo $2$, the word equation $q \alpha = H \beta$ gives $H \equiv y_3 \pmod{2}$, so on the integer sphere
 
-由 C05，奇数 \(b_3\) 强迫三个分母全奇。由 A2-G01，\(b_1=1\)，
-\(1\le A=a_1\le8\)。C02 的 \(q\) 亦为奇数，记
-\(y_1=qA,y_2=qa_2/b_2,y_3=qa_3/b_3\)。原 word 模二给
-\(H\equiv y_3\pmod2\)，故
+$$
+y_1^2 + y_2^2 = H^2 - y_3^2 \equiv 0 \pmod{4}.
+$$
 
-```math
-y_1^2+y_2^2=H^2-y_3^2\equiv0\pmod4.
-```
+Two integer squares sum to $0 \pmod{4}$ only if both are even. Hence $A$ and $a_2$ are both even, restricting $A \in \lbrace 2, 4, 6, 8 \rbrace$. Put $v = v_2(A) \in \lbrace 1, 2, 3 \rbrace$ and $t = v_2(a_2) \ge 1$. Then
 
-两个平方只有同时为偶数才能和为零模四。因此 \(A,a_2\) 都为偶数，
-\(A\in\{2,4,6,8\}\)。令 \(v=v_2(A)\in\{1,2,3\}\)，
-\(t=v_2(a_2)\ge1\)。两个偶平方的赋值为
-
-```math
-v_2(y_1^2+y_2^2)=
-\begin{cases}2\min(v,t),&v\ne t,\\2v+1,&v=t,
+$$
+v_2(y_1^2 + y_2^2) =
+\begin{cases}
+2\min(v, t), & v \neq t, \\
+2v + 1, & v = t,
 \end{cases}
-\qquad\le2v+1.
-```
+\qquad \le 2v + 1.
+$$
 
-令 \(T=10^{m_2},U=10^{m_3},Q=T+b_2\)。原式还精确给出
+Put $T = 10^{m_2}$, $U = 10^{m_3}$, and $Q = T + b_2$. Rewriting $q \alpha - \beta y_3$ gives the exact gap identity
 
-```math
-\beta(H-y_3)=U\{q(AT+10a_2)-Qy_3\}.
-```
+$$
+\beta(H - y_3) = U \bigl(q(A T + 10 a_2) - Q y_3\bigr).
+$$
 
-右侧括号是整数，\(\beta\) 为奇数，所以 \(v_2(H-y_3)\ge m_3\)。
-且 \(H+y_3\) 为偶数，从而
+Since $\beta$ is odd and the bracketed factor is an integer, $v_2(H - y_3) \ge m_3$. Moreover $H + y_3$ is even, so $v_2(H + y_3) \ge 1$. Combining with $(H - y_3)(H + y_3) = y_1^2 + y_2^2$ yields
 
-```math
-m_3+1\le v_2((H-y_3)(H+y_3))\le2v+1,
-\qquad\boxed{m_3\le2v_2(A)\le6.}
-```
+$$
+m_3 + 1 \le v_2\bigl((H - y_3)(H + y_3)\bigr) \le 2v + 1, \qquad \boxed{m_3 \le 2 v_2(A) \le 6.}
+$$
 
-具体为 \(A=2,6\) 时 \(m_3\le2\)，\(A=4\) 时 \(m_3\le4\)，
-\(A=8\) 时 \(m_3\le6\)。这覆盖任意 \(m_2\)，无需先固定前缀。
+Specifically, $m_3 \le 2$ when $A \in \lbrace 2, 6 \rbrace$, $m_3 \le 4$ when $A = 4$, and $m_3 \le 6$ when $A = 8$, uniformly for every $m_2 \ge 2$.
 
-#### 所有尾块与分母线性系列只有有限个标签
+---
 
-现在 \(U\le10^6\)，\(U/2<b_3<U\)，且
-\(U\le a_3<2b_3\)、\(\gcd(a_3,b_3)=1\)。故 \((A,m_3,b_3,a_3)\)
-取值确实有限。令 \(c=\gcd(b_2,b_3)\)。C04 给
-\(b_2\mid\operatorname{lcm}(b_3,TU+b_3)\)，所以逐素数有
-\(b_2/c\mid TU+b_3\)。定义正整数
+### Finite Tagging of All Tail Blocks and Denominator Series
 
-```math
-k=\frac{c(TU+b_3)}{b_2},\qquad
-\boxed{b_2=\frac{c(UT+b_3)}{k}}.
-```
+Since $U \le 10^6$, $U/2 < b_3 < U$, $U \le a_3 < 2 b_3$, and $\gcd(a_3, b_3) = 1$, there are only finitely many tuples $(A, m_3, b_3, a_3)$. Set $c = \gcd(b_2, b_3)$. By [C04](common.md#c04), $b_2 \mid \operatorname{lcm}(b_3, T U + b_3)$, so prime-by-prime $b_2 / c \mid T U + b_3$. Define the positive integer
 
-\(c\mid b_3\)，而 \(b_2/T=x\in[1/10,1)\)、\(T\ge100\)、\(b_3<U\)
-给出严格、有效的标签界
+$$
+k = \frac{c(T U + b_3)}{b_2}, \qquad \boxed{b_2 = \frac{c(U T + b_3)}{k}.}
+$$
 
-```math
-\boxed{cU<k<\frac{101}{10}cU.}
-```
+Here $c \mid b_3$, while $b_2 / T \in [1/10, 1)$, $T \ge 100$, and $b_3 < U$ force the strict effective tag bound
 
-因此 \((A,m_3,b_3,a_3,c,k)\) 是一个可穷尽的有限集合；剩余无界
-参数是 \(T=10^{m_2},m_2\ge2\)，不是任意移动的两块分母。
+$$
+\boxed{c U < k < \frac{101}{10} c U.}
+$$
 
-还须保留一个原始奇偶约束：\(c,b_2,b_3\) 都为奇数，\(UT\) 为偶数，
-所以 \(kb_2=c(UT+b_3)\) 强迫 **\(k\) 为奇数**。因此
-\(\Lambda=k+cU\) 为奇数，而 \(10cU\) 为偶数。
+Thus the tag space $(A, m_3, b_3, a_3, c, k)$ is an explicit finite set; the sole remaining unbounded parameter is the prefix scale $T = 10^{m_2}$ ($m_2 \ge 2$). Furthermore, $c, b_2, b_3$ are odd while $U T$ is even, so $k b_2 = c(U T + b_3)$ forces $k$ to be odd, making $\Lambda = k + c U$ odd while $10 c U$ is even.
 
-#### 原 numerator 的完整恢复方程
+---
 
-对固定标签记 \(B(T)=c(UT+b_3)/k\)、\(\Lambda=k+cU\)。由分母恒等式
+### Exact Recovery Equation for the Second Numerator
 
-```math
-\beta=(T+B(T))U+b_3=\frac{B(T)\Lambda}{c}
-```
+For any fixed tag, put $B(T) = c(U T + b_3)/k$ and $\Lambda = k + c U$. The denominator identity $\beta = (T + B(T))U + b_3 = B(T)\Lambda / c$ together with $c \alpha = A k B(T) + 10 c U a_2 + c(a_3 - A b_3)$ transforms $\alpha^2 = \beta^2(A^2 + a_2^2/b_2^2 + a_3^2/b_3^2)$ identically into
 
-和 \(c\alpha=AkB(T)+10cUa_2+c(a_3-Ab_3)\)，原等式等价于
-
-```math
+$$
 \boxed{
-\Lambda^2\{(A^2+a_3^2/b_3^2)B(T)^2+a_2^2\}
-=[AkB(T)+10cUa_2+c(a_3-Ab_3)]^2.
+\Lambda^2 \left(\left(A^2 + \frac{a_3^2}{b_3^2}\right) B(T)^2 + a_2^2\right) = \bigl(A k B(T) + 10 c U a_2 + c(a_3 - A b_3)\bigr)^2.
 }
 \tag{A2-odd-tail-recovery}
-```
+$$
 
-这里保留全部原块：\(B(T)\) 必须为奇整数，满足
-\(T/10\le B(T)<T\)、\(\gcd(B(T),b_3)=c\)；\(a_2\) 必须为偶整数，
-满足 \(T/100\le a_2<T/10\)、\(\gcd(a_2,B(T))=1\)。尾标签仍须满足
-上述位数、既约性和 \(m_3\le2v_2(A)\)。在这些条件下，两边平方
-等式的正根恰给原 \(\alpha/\beta\)，所以恢复是原候选的等价描述，
-没有另换 coefficient plane。
+An exact candidate retains all block integrality, digit-length, and coprimality conditions: $B(T)$ must be an odd integer in $[T/10, T)$ with $\gcd(B(T), b_3) = c$, $a_2$ must be an even integer in $[T/100, T/10)$ with $\gcd(a_2, B(T)) = 1$, and the tail tag must satisfy $m_3 \le 2 v_2(A)$. Under these conditions, positive roots recover the exact original $\alpha/\beta$. Clearing fixed denominators turns [(A2-odd-tail-recovery)](#a2-g02) into a quadratic in $a_2$ whose leading coefficient $\Lambda^2 - 100 c^2 U^2$ is odd, hence nonzero, allowing at most two roots $a_2$ for each tag and each $m_2$.
 
-清除固定分母后，这是系数为 \(T\) 的整数多项式、关于 \(a_2\)
-次数恰为二的方程。二次项 \(\Lambda^2-100c^2U^2\) 是奇数，故非零。
-每个标签和每个 \(m_2\) 至多两个 \(a_2\) 根，不存在自由 numerator 线。
-
-本节给出绝对尾长界与有限系列归约，随后的 [A2-G03](#a2-g03) 证明其总数有限。
+---
 
 <a id="a2-g03"></a>
-### A2-G03　整个奇尾 A2 的定性有限性
+## A2-G03. Qualitative Finiteness of the Entire Odd-Tail $A_2$ Branch
 
-**状态：已严格完成。** 所有 A2 且 \(b_3\) 为奇数的原候选总数有限。
+Dependencies: [A2-G02](#a2-g02) and Schlickewei's $p$-adic Subspace Theorem.
 
-依赖：[A2-G02](#a2-g02)；外部输入是 Schlickewei 的 p-adic Subspace Theorem。
+### External Input and Fixed-Quadratic Lemma
 
-#### 明示的外部定理与一个固定二次式引理
+We invoke the qualitative $p$-adic Subspace Theorem: let $S$ be a finite set of places of $\mathbb{Q}$ containing $\infty$, and at each $v \in S$ let $L_{1,v}, L_{2,v}, L_{3,v}$ be three linearly independent linear forms in three variables with algebraic coefficients. Then for any fixed constants $C > 0$ and $\delta > 0$, all primitive integer triples $\mathbf{x} \in \mathbb{Z}^3$ satisfying $\prod_{v \in S} \prod_{i=1}^3 \lvert L_{i,v}(\mathbf{x}) \rvert_v \le C \Vert \mathbf{x} \Vert^{-\delta}$ lie in finitely many proper rational subspaces of $\mathbb{Q}^3$ ([Evertse, Theorem 1.1, pp. 1–2](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf); [Schlickewei, 1992, §1](https://www.numdam.org/item/CM_1992__82_3_245_0.pdf)).
 
-使用下列形式的 p-adic Subspace Theorem：有限素点集包含无穷点，
-每个点上的三条线性型具有代数系数且线性无关。对任意固定正数
-\(C,\delta\)，使各点线性型绝对值乘积不超过
-\(C\|\mathbf x\|^{-\delta}\) 的本原整数三维向量，落在有限多个
-真有理线性子空间中。准确版本见
-[Evertse, Theorem 1.1, pp. 1–2](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf)；
-原作者的研究文献见
-[Schlickewei, 1992, §1](https://www.numdam.org/item/CM_1992__82_3_245_0.pdf)。
-这里只调用定性有限子空间结论，不使用任何高度或指数有效界。
+**Lemma.** Let $P(X) = p_2 X^2 + p_1 X + p_0 \in \mathbb{Z}[X]$ satisfy $p_2 > 0$ and $p_1^2 - 4 p_2 p_0 \neq 0$. Then there exist only finitely many pairs $(m, Y) \in \mathbb{Z}_{\ge 0} \times \mathbb{Z}$ with $P(10^m) = Y^2$.
 
-**本节引理。** 固定 \(P(X)=p_2X^2+p_1X+p_0\in\mathbf Z[X]\)，
-\(p_2>0\)，且 \(p_1^2-4p_2p_0\ne0\)。那么使
-\(P(10^m)=Y^2\)、\(Y\in\mathbf Z\)、\(m\ge0\) 的指数只有有限个。
+*Proof.* Take $Y \ge 0$ and write $T = 10^m$, $\alpha = \sqrt{p_2} > 0$, and $\gamma = p_1 / (2 \alpha)$. Expanding the square root gives
 
-证明：取非负 \(Y\)，记 \(T=10^m\)、\(\alpha=\sqrt{p_2}>0\)、
-\(\gamma=p_1/(2\alpha)\)。固定系数的展开给
+$$
+Y = \alpha T + \gamma + O(T^{-1}).
+$$
 
-```math
-Y=\alpha T+\gamma+O(T^{-1}).
-```
+On the primitive vectors $\mathbf{x} = (Y, T, 1)$, take at $v = \infty$ the three linearly independent forms $X_1 - \alpha X_2 - \gamma X_3, X_2, X_3$, and at $v \in \lbrace 2, 5 \rbrace$ the coordinate forms $X_1, X_2, X_3$. Then
 
-对本原向量 \(\mathbf x=(Y,T,1)\)，无穷点采用三条线性型
-\(X_1-\alpha X_2-\gamma X_3,X_2,X_3\)；在 2 和 5 两点都采用
-\(X_1,X_2,X_3\)。各组三型均线性无关，且
+$$
+\prod_{v \in \lbrace \infty, 2, 5 \rbrace} \prod_{i=1}^3 \lvert L_{i,v}(\mathbf{x}) \rvert_v = \lvert Y - \alpha T - \gamma \rvert \cdot T \cdot \lvert Y T \rvert_2 \lvert Y T \rvert_5 \le \lvert Y - \alpha T - \gamma \rvert \cdot T \cdot \lvert T \rvert_2 \lvert T \rvert_5 = O(T^{-1}),
+$$
 
-```math
-\begin{aligned}
-\prod_{v\in\{\infty,2,5\}}\prod_{i=1}^3|L_{i,v}(\mathbf x)|_v
-&=|Y-\alpha T-\gamma|\,T\,|YT|_2|YT|_5\\
-&\le |Y-\alpha T-\gamma|\,T\,|T|_2|T|_5
-=O(T^{-1}),
-\end{aligned}
-```
+since $\lvert T \rvert_2 \lvert T \rvert_5 = T^{-1}$ and $\Vert \mathbf{x} \Vert \asymp T$. Taking $\delta = 1/2$, all sufficiently large solutions lie in finitely many proper rational subspaces $u Y + v T + w = 0$ with $(u, v, w) \neq (0, 0, 0)$. Any subspace with $u = 0$ fixes at most one value of $T$. If $u \neq 0$, substituting $Y = -(v T + w)/u$ into $Y^2 = P(T)$ gives
 
-其中 \(|T|_2|T|_5=T^{-1}\)，\(\|\mathbf x\|\asymp T\)。故充分大
-的解满足外部定理（例如取 \(\delta=1/2\)），落在有限个真有理子空间。
-每个子空间有非零有理关系 \(uY+vT+w=0\)。若 \(u=0\)，至多固定
-一个 \(T\)，或无解；若 \(u\ne0\)，代入 \(Y^2=P(T)\) 后得到
+$$
+P(T) - \left(-\frac{v T + w}{u}\right)^2 = 0,
+$$
 
-```math
-P(T)-\left(-\frac{vT+w}{u}\right)^2=0.
-```
+which cannot vanish identically because $p_1^2 - 4 p_2 p_0 \neq 0$. Hence each subspace contains at most two values of $T$, and their finite union yields only finitely many exponents $m$. $\square$
 
-这不是零多项式，否则 \(P\) 是有理线性式的平方，判别式为零，
-违反假设。因此每个子空间至多容纳两个 \(T\)。有限子空间的并集
-只有有限个指数，初始有限指数也不改变结论。引理得证。
+---
 
-#### 固定奇尾系列没有无限退化支
+### Absence of Infinite Degenerate Odd-Tail Branches
 
-使用 A2-G02 的固定标签，暂记 \(B=B(T)\)、\(w=a_3/b_3\)，以及
+Using the notation of [A2-G02](#a2-g02) for a fixed tag, set $B = B(T)$, $w = a_3 / b_3$, $u = 10 c U$, $\Lambda = k + c U$, $h = \Lambda^2 - u^2$, $C = A^2 + w^2 > 0$, and $j = c(a_3 - A b_3)$. Since $A \ge 2$ and $w < 2$, we have $j < 0$. Moreover $\Lambda$ is odd and $u$ is even, so $h$ is odd and hence nonzero. Writing $N = a_2$, equation [(A2-odd-tail-recovery)](#a2-g02) becomes
 
-```math
-u=10cU,\quad \Lambda=k+cU,\quad h=\Lambda^2-u^2,\quad
-C=A^2+w^2>0,\quad j=c(a_3-Ab_3).
-```
+$$
+F(N, B) = \Lambda^2(C B^2 + N^2) - (A k B + u N + j)^2 = 0.
+$$
 
-由于 \(A\ge2\)、\(w<2\)，有 \(j<0\)。又由 A2-G02，\(\Lambda\) 奇、
-\(u\) 偶，因此 **\(h\) 为奇数，特别地非零**。原恢复方程写成
+Its discriminant in $N$ is
 
-```math
-F(N,B)=\Lambda^2(CB^2+N^2)-(AkB+uN+j)^2=0,\qquad N=a_2.
-```
+$$
+\operatorname{disc}_N F = 4 \Lambda^2 P(B), \qquad P(B) = (A k B + j)^2 - h C B^2,
+$$
 
-其 \(N\)-判别式及内部二次式为
+and $P(B)$ has discriminant $\operatorname{disc}_B P = 4 h C j^2 \neq 0$. A rational root $N$ forces $P(B)$ to be a rational square. Since $B(T) = c(U T + b_3)/k$ has nonzero slope, if $P$ is genuinely quadratic then $P(B(T))$ has nonzero discriminant; choosing a fixed integer $D > 0$ clearing denominators makes $D^2 P(B(T)) \in \mathbb{Z}[T]$ take integer square values on any exact candidate. If its leading coefficient is positive, the lemma gives finitely many exponents $m_2$; if negative, $P(B(T)) \ge 0$ holds only for finitely many $T$. Finally, if the quadratic term of $P$ vanishes, then $P(B) = j(2 A k B + j) < 0$ because $j < 0$ while $A k B + j = c(A U T + a_3) > 0$ and $A k B > 0$, leaving no solutions.
 
-```math
-\operatorname{disc}_N F=4\Lambda^2 P(B),\qquad
-P(B)=(AkB+j)^2-hCB^2,
-```
+Because the tag set is finite and each tag admits finitely many exponents $m_2$ and at most two roots $N$ per exponent, the entire odd-tail $A_2$ branch contains only finitely many original candidates. Effective exponent bounds follow independently in [A2-G17](#a2-g17).
 
-```math
-\operatorname{disc}_B P=4hCj^2.
-```
-
-有理根 \(N\) 强迫 \(P(B)\) 是有理平方；
-又 \(B(T)=c(UT+b_3)/k\) 的斜率非零，若 \(P\) 为二次式，则
-\(P(B(T))\) 的判别式也非零。取固定正整数 \(D\) 清除全部系数
-分母，使 \(D^2P(B(T))\in\mathbf Z[T]\)。在原候选上它是整数的
-有理平方，因而是整数平方。若其首项正，本节引理给有限个 \(m_2\)；
-若首项负，实数正性已只允许有限个 \(T\)。
-
-若 \(P\) 的二次项恰为零，则
-\(P(B)=j(2AkB+j)<0\)，因为原分母系列给
-\(AkB+j=c(AUT+a_3)>0\)，又 \(AkB>0\)。此情形没有原候选。
-由于 \(h=0\) 已被奇偶性排除，上述分析穷尽全部原候选标签。
-
-A2-G02 的标签集合实际有限，每个标签的指数及对应 numerator
-根又有限，故**整个奇尾 A2 原候选集合有限**。这是有限个系列的并集，
-没有把任意多个固定前缀的有限性外推到全体前缀。
-
-外部定理未提供所需子空间的可计算位置；本证明因此不给所有系列
-统一的有效指数上界，也未穷尽有限例外。有效界见 [A2-G17](#a2-g17)。
+---
 
 <a id="a2-g04"></a>
-### A2-G04　偶尾的二进主导分类与两个球面 gap 分支
+## A2-G04. Dyadic Classification of Even Tails and the Two Sphere Gap Branches
 
-**状态：已严格完成。** 给出全部偶尾 A2 在无界参数上的精确二进分类。
+Dependencies: [A2-G01](#a2-g01), [C02](common.md#c02), [C05](common.md#c05).
 
-依赖：[A2-G01](#a2-g01)、[C02](common.md#c02)、[C05](common.md#c05)
+### Unique Maximum Dyadic Depth Lies in $b_2$ or $b_3$
 
-#### 唯一最大深度只能来自第二或第三分母
+Write $A = a_1$, $B = b_1 \in \lbrace 1, 2 \rbrace$, $T = 10^{m_2}$, $U = 10^{m_3}$ ($m_2 \ge 2, m_3 \ge 1$), and define
 
-记 \(A=a_1,B=b_1\in\{1,2\}\)、\(T=10^{m_2},U=10^{m_3}\)，其中
-\(m_2\ge2,m_3\ge1\)。定义
+$$
+e = v_2(B) \in \lbrace 0, 1 \rbrace, \qquad f = v_2(b_2), \qquad g = v_2(b_3) \ge 1, \qquad Q = B T + b_2, \qquad d = v_2(Q), \qquad E = \max(e, f, g).
+$$
 
-```math
-e=v_2(B)\in\{0,1\},\quad f=v_2(b_2),\quad g=v_2(b_3)\ge1,
-\quad Q=BT+b_2,\quad d=v_2(Q),\quad E=\max(e,f,g).
-```
+Because $b_3$ is even and $\gcd(a_3, b_3) = 1$, $a_3$ and hence $\alpha$ are odd. By [C05](common.md#c05), $E$ is attained uniquely and $H$ is odd, so $q \alpha = H \beta$ gives $v_2(\beta) = E$. Since $e \le 1 \le g$, the first denominator never achieves $E$ strictly above both others, splitting all even-tail $A_2$ candidates into two exhaustive cases: $f > \max(e, g)$ or $g > \max(e, f)$.
 
-第三块既约且分母为偶，故 \(a_3\) 为奇数，原 \(\alpha\) 也为奇数。
-C05 给 \(E\) 唯一取得且 \(H\) 奇。由 \(q\alpha=H\beta\) 得
-\(v_2(\beta)=E\)。第一分母不能独占最大值：若 \(e=0\)，则
-\(g\ge1>e\)；若 \(e=1\)，则 \(g\ge e\)。因此恰有下面两类。
+---
 
-#### 第二分母主导：原 deep-even 二进形态的严格来源
+### Second-Denominator Dominance: Exact Dyadic Source of Deep-Even
 
-设 \(f>\max(e,g)\)。在 \(\beta=QU+b_3\) 中，若两项赋值不同，
-其和的赋值为较小者，不可能等于 \(f>g\)。故必须
-\(d+m_3=g\)，并在相同赋值层抵消至 \(f\)。
+Suppose $f > \max(e, g)$. In $\beta = Q U + b_3$, unequal $2$-adic valuations cannot sum to $v_2(\beta) = f > g$, so we must have $d + m_3 = g$. If $f < e + m_2$, then $d = f$; if $f = e + m_2$, then $d \ge f + 1$. Both force $d + m_3 > f > g$, a contradiction. Therefore
 
-若 \(f<e+m_2\)，则 \(d=f\)；若 \(f=e+m_2\)，则
-\(d\ge f+1\)。两种情形都给 \(d+m_3>f>g\)，矛盾。因而
+$$
+\boxed{f > e + m_2, \qquad d = e + m_2, \qquad g = e + m_2 + m_3.}
+$$
 
-```math
-\boxed{f>e+m_2,\qquad d=e+m_2,\qquad g=e+m_2+m_3.}
-```
+In particular $g \ge 3$ and $f \ge 4$. Since $e < f - 1$, [C05](common.md#c05) modulo $8$ rules out $g = f - 1$, strengthening this to
 
-这里 \(g\ge3\)，故 \(f\ge4\)，且第一分母深度 \(e<f-1\)。若
-\(g=f-1\)，另外两分母恰有一块深度为 \(E-1\)，违反 C05 的模八条件。
-所以实际上
+$$
+\boxed{f \ge g + 2 = e + m_2 + m_3 + 2.}
+$$
 
-```math
-\boxed{f\ge g+2=e+m_2+m_3+2.}
-```
+Writing $b_2 = 2^f u$ and $b_3 = 2^g v$ with $u, v$ odd gives the exact dyadic table:
 
-写 \(b_2=2^f u,b_3=2^g v\)，其中 \(u,v\) 奇，则
-
-```math
+$$
 \begin{array}{c|c|c}
-B&b_3&b_2\\\hline
-1&2^{m_2+m_3}v&2^{m_2+m_3+t}u,\ t\ge2\\
-2&2^{m_2+m_3+1}v&2^{m_2+m_3+t}u,\ t\ge3.
+B & b_3 & b_2 \\
+\hline
+1 & 2^{m_2+m_3} v & 2^{m_2+m_3+t} u,\quad t \ge 2 \\
+2 & 2^{m_2+m_3+1} v & 2^{m_2+m_3+t} u,\quad t \ge 3
 \end{array}
-```
+$$
 
-第二行即 [deep-even 通道](a2-deep-even.md) 所采用的二进形态，覆盖 \(B=2\) 且第二分母二进主导的全部原候选；\(B=1\) 对应第一行，尾分母主导则对应减 gap 与加 gap 两分支。
+The second row is the exact dyadic shape analyzed in [a2-deep-even.md](a2-deep-even.md) for all $B = 2$ candidates where $b_2$ dominates $2$-adically; the first row gives the corresponding $B = 1$ regime.
 
-#### 第三分母主导：保留减 gap 与加 gap 两个分支
+---
 
-现在设 \(g>\max(e,f)\)。由 \(v_2(QU+b_3)=g\)，必须
+### Tail-Denominator Dominance: Minus-Gap and Plus-Gap Branches
 
-```math
-\boxed{g<d+m_3.}
-```
+Now suppose $g > \max(e, f)$. Requiring $v_2(Q U + b_3) = g$ forces
 
-因为 \(d+m_3<g\) 时和的赋值更小，等于 \(g\) 时两个奇单位相加
-反而至少升一层。C02 给 \(y_3=qa_3/b_3\) 奇，另外两个坐标为偶。
-令
+$$
+\boxed{g < d + m_3,}
+$$
 
-```math
-C_0=AT+10a_2,\qquad
-p_1=g-e+v_2(A),\qquad p_2=g-f+v_2(a_2),
-```
+since $d + m_3 < g$ makes $v_2(\beta) < g$ and $d + m_3 = g$ sums two $2^g$-units to valuation at least $g + 1$. On [C02](common.md#c02), $y_3 = q a_3 / b_3$ is odd while $y_1, y_2$ are even. Put
 
-```math
-\sigma=v_2(y_1^2+y_2^2)=
-\begin{cases}2\min(p_1,p_2),&p_1\ne p_2,\\2p_1+1,&p_1=p_2.
+$$
+C_0 = A T + 10 a_2, \qquad p_1 = g - e + v_2(A), \qquad p_2 = g - f + v_2(a_2),
+$$
+
+so the sphere right-hand side has valuation
+
+$$
+\sigma = v_2(y_1^2 + y_2^2) =
+\begin{cases}
+2\min(p_1, p_2), & p_1 \neq p_2, \\
+2 p_1 + 1, & p_1 = p_2.
 \end{cases}
-```
+$$
 
-最后一式在相等赋值时使用两个奇平方之和恰为 \(2\pmod8\)。
-原 word 精确给
+The exact concatenation gap identity reads
 
-```math
-\boxed{\beta(H-y_3)=U(qC_0-Qy_3).}
-```
+$$
+\boxed{\beta(H - y_3) = U\bigl(q C_0 - Q y_3\bigr).}
+$$
 
-先设 \(d\le g\)。因 \(C_0\) 偶，\(v_2(qC_0)\ge g+1>d\)，而
-\(v_2(Qy_3)=d\)，括号赋值恰为 \(d\)。于是
+First consider $d \le g$. Since $C_0$ is even, $v_2(q C_0) \ge g + 1 > d = v_2(Q y_3)$, so the bracket has exact valuation $d$ and
 
-```math
-\boxed{\delta:=v_2(H-y_3)=m_3+d-g\ge1.}
-```
+$$
+\boxed{\delta := v_2(H - y_3) = m_3 + d - g \ge 1.}
+$$
 
-由球面 \((H-y_3)(H+y_3)=y_1^2+y_2^2\)，分成两个互斥且穷尽的情形：
+Because $H$ and $y_3$ are both odd, $(H - y_3)(H + y_3) = y_1^2 + y_2^2$ partitions into two mutually exclusive cases:
 
-```math
+$$
 \boxed{
 \begin{array}{ll}
-\delta\ge2:&v_2(H+y_3)=1,\quad \sigma=m_3+d-g+1;\\
-\delta=1:&v_2(H+y_3)=\sigma-1\ge2.
-\end{array}}
-```
+\delta \ge 2: & v_2(H + y_3) = 1, \qquad \sigma = m_3 + d - g + 1; \\
+\delta = 1: & v_2(H + y_3) = \sigma - 1 \ge 2.
+\end{array}
+}
+$$
 
-证明这一步只需 \(H,y_3\) 均奇：若其差被 4 整除，其和等于
-\(2y_3\pmod4\)，恰有一层；若其差恰有一层，则其和被 4 整除。
-第二行不能丢弃，也不能把两个 gap 的深度同时按减 gap 计算。
+Indeed, $4 \mid (H - y_3)$ forces $H + y_3 \equiv 2 y_3 \equiv 2 \pmod{4}$, whereas $v_2(H - y_3) = 1$ forces $4 \mid (H + y_3)$.
 
-#### 第三分母主导的 source 抵消层
+---
 
-余下 \(d\ge g+1\)。若 \(f\ne e+m_2\)，则
-\(d=\min(f,e+m_2)\le f<g\)，矛盾。因此
+### Cancellation Layers Under Tail Dominance When $d \ge g + 1$
 
-```math
-\boxed{f=e+m_2.}
-```
+There remains the regime $d \ge g + 1$. If $f \neq e + m_2$, then $d = \min(f, e + m_2) \le f < g$, impossible. Thus $f = e + m_2 \ge 2$, which by $\gcd(a_2, b_2) = 1$ forces $a_2$ odd. Then $4 \mid A T$ while $v_2(10 a_2) = 1$, giving $v_2(C_0) = 1$. Comparing $p_2 = g - f < g - e + v_2(A) = p_1$ gives $\sigma = 2(g - f)$.
 
-此时 \(f\ge2\)，既约性使 \(a_2\) 为奇数。
-\(AT\) 至少含 \(2^2\)，而 \(10a_2\) 恰含一层，所以
-\(v_2(C_0)=1\)。同时
-\(p_2=g-f<p_1=g-e+v_2(A)\)，故 \(\sigma=2(g-f)\)。
+**Case $d > g + 1$.** The bracket $q C_0 - Q y_3$ has exact valuation $g + 1$, giving $v_2(H - y_3) = m_3 + 1 \ge 2$ and $v_2(H + y_3) = 1$, hence
 
-若 \(d>g+1\)，括号 \(qC_0-Qy_3\) 的赋值恰为 \(g+1\)，得到
-\(v_2(H-y_3)=m_3+1\ge2\)。加 gap 恰一层，因而
+$$
+\boxed{d > g + 1 \Longrightarrow m_3 + 2 = 2(g - f).}
+$$
 
-```math
-\boxed{d>g+1\ \Longrightarrow\ m_3+2=2(g-f).}
-```
+**Case $d = g + 1$.** Both terms inside the bracket have valuation $g + 1$ and cancel to at least $g + 2$, forcing $v_2(H - y_3) \ge m_3 + 2$ and $v_2(H + y_3) = 1$, hence
 
-若 \(d=g+1\)，两个括号项赋值相同，抵消后至少为 \(g+2\)，所以
-\(v_2(H-y_3)\ge m_3+2\)，加 gap 仍恰一层，得到
+$$
+\boxed{d = g + 1 \Longrightarrow m_3 + 3 \le 2(g - f).}
+$$
 
-```math
-\boxed{d=g+1\ \Longrightarrow\ m_3+3\le2(g-f).}
-```
-
-上述分类保留原 \(Q,\alpha,\beta,q,H,y_i\)，完整覆盖全部偶尾 A2，为后续五进分类与尾长界提供二进分型。
+---
 
 <a id="a2-g05"></a>
-### A2-G05　五进尾主导与二进前缀主导的完整尾商归约
+## A2-G05. $5$-Adic Tail Dominance and Complete Tail-Quotient Reduction Under $2$-Adic Prefix Dominance
 
-**状态：已严格完成。** 确定全部 A2 的五进主导位置，并在第二分母二进主导类中给出纯五次幂尾商、Hensel 锁与互素 source 分解。
+Dependencies: [A2-G01](#a2-g01), [A2-G04](#a2-g04), [C02](common.md#c02), [C03](common.md#c03), [C04](common.md#c04).
 
-依赖：[A2-G01](#a2-g01)、[A2-G04](#a2-g04)、[C02](common.md#c02)、[C03](common.md#c03)、[C04](common.md#c04)
+### Positive Maximum $5$-Adic Depth Must Occur Uniquely in the Tail Denominator
 
-#### 正五进最大深度必须由尾分母唯一取得
+Let $B = b_1 \in \lbrace 1, 2 \rbrace$ (so $v_5(B) = 0$), $T = 10^{m_2}$, $U = 10^{m_3}$ ($m_2 \ge 2, m_3 \ge 1$), and write $F = v_5(b_2)$ and $J = v_5(b_3)$. We prove
 
-仍记 \(B=b_1\in\{1,2\}\)、\(T=10^{m_2},U=10^{m_3}\)，其中
-\(m_2\ge2,m_3\ge1\)。设 \(F=v_5(b_2),J=v_5(b_3)\)，第一分母为
-五进单位。本节证明
+$$
+\boxed{(F, J) = (0, 0) \qquad \text{or} \qquad J > F.}
+$$
 
-```math
-\boxed{(F,J)=(0,0)\quad\text{或}\quad J>F.}
-```
+*Proof.* Examine all alternatives with $F \ge J$ and $F > 0$:
+1. **$F > 0, J = 0$.** Then $b_2$ uniquely maximizes the $5$-adic depth, so $H$ is a $5$-adic unit. Yet $\beta = Q U + b_3$ is a $5$-adic unit, contradicting $v_5(q \alpha) \ge F > 0 = v_5(H \beta)$.
+2. **$F = J > 0$.** Put $s = m_2 + m_3$. Since $b_2 b_3 < 10^s < 25^s$, we must have $F < s$. Checking $F < m_2$, $F = m_2$, and $F > m_2$ gives $v_5(Q) = F$, $\ge m_2 + 1$, and $m_2$ respectively; in all three cases $v_5(Q U) > F$, so $v_5(\beta) = F$. Because $a_3$ and hence $\alpha$ are $5$-adic units, $q \alpha = H \beta$ forces $5 \nmid H$. On the sphere, $y_1 \equiv 0 \pmod{5}$ while $y_2, y_3$ are $5$-adic units, so $y_1^2 + y_2^2 + y_3^2 \pmod{5}$ sums two nonzero squares into $\lbrace 0, 2, 3 \rbrace$, never matching $H^2 \in \lbrace 1, 4 \rbrace \pmod{5}$.
+3. **$F > J > 0$.** Here $b_2$ uniquely maximizes the $5$-adic depth, so $H$ and $\alpha$ are units and $v_5(\beta) = F$. In $\beta = Q U + b_3$, reaching $v_5(\beta) = F > J$ requires $v_5(Q) + m_3 = J$. Since $v_5(Q) \ge F$ whenever $F \le m_2$, we must have $F > m_2$ and $v_5(Q) = m_2$, forcing $J = m_2 + m_3 = s$ and $F \ge s + 1$. That gives $b_2 b_3 \ge 5^{2s + 1} > 10^s$, violating the digit-length bound. $\square$
 
-若 \(F>0,J=0\)，第二分母唯一最深，球面使 \(H\) 为五进单位，
-但 \(\beta=QU+b_3\) 为五进单位；\(q\alpha=H\beta\) 左端至少有
-\(F\) 层，右端零层，矛盾。
+---
 
-若 \(F=J>0\)，令 \(s=m_2+m_3\)。位数给 \(b_2b_3<10^s\)，故
-不能 \(F\ge s\)，否则 \(b_2b_3\ge25^s>10^s\)。于是 \(F<s\)。
-当 \(F<m_2\) 时 \(v_5(Q)=F\)；等于 \(m_2\) 时
-\(v_5(Q)\ge m_2+1\)；大于 \(m_2\) 时 \(v_5(Q)=m_2\)。三个情形
-都给 \(v_5(QU)>F\)，所以 \(v_5(\beta)=F\)。原 \(a_3\) 及
-\(\alpha\) 为五进单位，word 因而给 \(H\) 为单位。
-然而 \(y_1=0\pmod5\)，\(y_2,y_3\) 均为单位；两个非零平方
-之和模五属于 \(\{0,2,3\}\)，不能等于单位平方 \(\{1,4\}\)。矛盾。
+### Pure Power of $5$ Tail Quotient Under Second-Denominator $2$-Adic Dominance
 
-最后设 \(F>J>0\)。此时第二分母唯一最深，\(H,\alpha\) 都为单位，
-故 \(v_5(\beta)=F\)。与 A2-G04 的二进前缀主导推导同样比较两项：
-要从 \(QU+b_3\) 得到比 \(J\) 更高的赋值，必须
-\(v_5(Q)+m_3=J\)。若 \(F\le m_2\)，则 \(v_5(Q)\ge F\)，
-不可能；因此 \(F>m_2\)，\(v_5(Q)=m_2\)，于是
+Return to the second-denominator $2$-adic dominance class of [A2-G04](#a2-g04), putting $e = v_2(B)$ and
 
-```math
-J=m_2+m_3=s,\qquad F\ge s+1.
-```
+$$
+b_2 = 2^{m_2 + m_3 + t} u, \qquad b_3 = 2^{e + m_2 + m_3} v, \qquad u, v \text{ odd}, \qquad t - e \ge 2.
+$$
 
-但这强迫 \(b_2b_3\ge5^{2s+1}>10^s\)，再次违反位数窗。
-以上穷尽所有 \(F\ge J\) 且 \(F>0\) 的情形，结论得证。
-特别地，奇尾分母不一定为五进单位；此结论没有把奇尾与五进单位混同。
+If $J = v_5(b_3) \ge m_3$, then $b_3 \ge 2^{e + m_2 + m_3} 5^{m_3} = 2^{e + m_2} U > U$, impossible. Thus we may define
 
-#### 第二分母二进主导自动给纯五次幂尾商
+$$
+\lambda = m_3 - J \in \lbrace 1, \dots, m_3 \rbrace, \qquad c = \frac{b_3}{2^{e + m_2 + m_3} 5^J}, \qquad \gcd(c, 10) = 1.
+$$
 
-现在处于 A2-G04 的第二分母二进主导类。记
-\(e=v_2(B)\)，并写
+In the canonical tail normalization of [C03](common.md#c03), this immediately gives
 
-```math
-b_2=2^{m_2+m_3+t}u,\qquad
-b_3=2^{e+m_2+m_3}v,\qquad u,v\text{ 奇},\qquad t-e\ge2.
-```
+$$
+\boxed{\delta_3 = 2^{m_3} 5^J, \qquad L = 5^{\lambda}, \qquad \tau = 2^{e + m_2} c,}
+$$
 
-令 \(J=v_5(b_3)\)。若 \(J\ge m_3\)，则
-\(b_3\ge2^{e+m_2+m_3}5^{m_3}=2^{e+m_2}U>U\)，矛盾。
-因此定义
+so the tail significand is $b_3 / U = 2^{e + m_2} c / 5^{\lambda}$. With $\gamma_1 = 1/2$ and $\gamma_2 = 5/6$ from [A2-G01](#a2-g01),
 
-```math
-\lambda=m_3-J\in\{1,\ldots,m_3\},\qquad
-c=\frac{b_3}{2^{e+m_2+m_3}5^J},\qquad \gcd(c,10)=1.
-```
+$$
+\boxed{\frac{\gamma_B 5^{\lambda}}{2^{e + m_2}} < c < \frac{5^{\lambda}}{2^{e + m_2}}.}
+$$
 
-在 C03 的分母尾规范化 \(\delta_3=\gcd(U,b_3),L=U/\delta_3,
-\tau=b_3/\delta_3\) 中，已直接得到
+---
 
-```math
-\boxed{\delta_3=2^{m_3}5^J,\qquad L=5^\lambda,
-\qquad \tau=2^{e+m_2}c.}
-```
+### Hensel Lock and Coprime Source Factorization
 
-这是原分母 gcd 的计算，没有对尾分子作未经证明的除法。
-第三分母的真实 significand 为
+Put $r = t - e \ge 2$. Then $Q = 2^{e + m_2} Q_0$ with $Q_0 = 5^{m_2} + 2^{m_3 + r} u$ odd, and
 
-```math
-\frac{b_3}{U}=\frac{2^{e+m_2}c}{5^\lambda}.
-```
+$$
+\beta = 2^{e + m_2 + m_3} 5^J \bigl(5^{m_2 + \lambda} + c + 2^{m_3 + r} 5^{\lambda} u\bigr).
+$$
 
-令 \(\gamma_1=1/2,\gamma_2=5/6\)。A2-G01 的更强尾窗给
+By [A2-G04](#a2-g04), $v_2(\beta) = m_2 + m_3 + t$, so the bracketed expression has exact $2$-adic valuation $r$. Since the last term has valuation $m_3 + r > r$, this yields the exact Hensel lock
 
-```math
-\boxed{\frac{\gamma_B5^\lambda}{2^{e+m_2}}<c<
-\frac{5^\lambda}{2^{e+m_2}}.}
-```
+$$
+\boxed{r = v_2(5^{m_2 + \lambda} + c).}
+$$
 
-#### Hensel 锁与互素 source 分配仍来自原 word
+Because $r \ge 2$ and powers of $5$ are $1 \pmod{4}$, we get $c \equiv 3 \pmod{4}$, so in particular $c \ge 3$ and $5^{\lambda} > 3 \cdot 2^{e + m_2}$.
 
-记 \(r=t-e\ge2\)，则
+For any prime $p \mid c$, we have $p \notin \lbrace 2, 5 \rbrace$. By [C04](common.md#c04) applied to $b_3$, $v_p(c) \le \max\bigl(v_p(u), v_p(Q_0)\bigr)$. Since $\gcd(u, Q_0) = \gcd(u, 5^{m_2})$ is a power of $5$, $u$ and $Q_0$ share no prime factor dividing $c$, giving the unique unitary coprime split
 
-```math
-Q=2^{e+m_2}Q_0,\qquad
-Q_0=5^{m_2}+2^{m_3+r}u\quad\text{为奇数},
-```
+$$
+\boxed{c = c_Q c_u, \qquad c_Q \mid Q_0, \quad c_u \mid u, \quad \gcd(c_Q, c_u) = 1,}
+$$
 
-```math
-\beta=2^{e+m_2+m_3}5^J
-\{5^{m_2+\lambda}+c+2^{m_3+r}5^\lambda u\}.
-```
+where $c_u = \gcd(c, u)$ and $c_Q = c / c_u$. When $B = 2$ ($e = 1$, $r = t - 1$), these invariants feed directly into [a2-deep-even.md](a2-deep-even.md); when $B = 1$, they give the parallel $e = 0, r = t$ reduction.
 
-A2-G04 已给 \(v_2(\beta)=m_2+m_3+t\)，故括号的赋值恰为 \(r\)。
-最后一项的赋值为 \(m_3+r>r\)，所以
-
-```math
-\boxed{r=v_2(5^{m_2+\lambda}+c).}
-```
-
-由 \(r\ge2\) 与 \(5^h=1\pmod4\) 得 \(c=3\pmod4\)，特别地
-\(c\ge3\)。上方尾窗立即给
-
-```math
-\boxed{5^\lambda>3\,2^{e+m_2}.}
-```
-
-对任意 \(p\mid c\)，有 \(p\ne2,5\)。C04 的第三分母整除给
-\(v_p(c)\le\max(v_p(u),v_p(Q_0))\)。又
-
-```math
-\gcd(u,Q_0)=\gcd(u,5^{m_2}),
-```
-
-故没有一个 \(p\mid c\) 同时出现在 \(u,Q_0\)。完整素数幂因此唯一分配为
-
-```math
-\boxed{c=c_Qc_u,\qquad c_Q\mid Q_0,\quad c_u\mid u,
-\quad\gcd(c_Q,c_u)=1.}
-```
-
-这里 \(c_u=\gcd(c,u)\)、\(c_Q=c/c_u\) 由同一原因子唯一分解确定。当 \(B=2\) 时 \(e=1,r=t-1\)，所得 \(L,\tau,Q_0,c_Q,c_u\) 与 Hensel 锁直接接通 [a2-deep-even.md](a2-deep-even.md) 的初始参数化；\(B=1\) 时对应 \(e=0,r=t\) 的同等归约。
+---
 
 <a id="a2-g06"></a>
-### A2-G06　奇尾分子的最低二进层与精确尾长分类
+## A2-G06. Lowest Dyadic Layer of Odd-Tail Numerators and Exact Tail-Length Classification
 
-**状态：已严格完成。** 全部奇尾 A2；第三分子严格独占三个分子的最低二进层，并给出 \(m_3\ge2\) 的精确必要分类。
+Dependencies: [A2-G02](#a2-g02), [C02](common.md#c02).
 
-依赖：[A2-G02](#a2-g02)、[C02](common.md#c02)
+In the odd-denominator regime of [A2-G02](#a2-g02), set $v = v_2(A) \in \lbrace 1, 2, 3 \rbrace$, $t = v_2(a_2) \ge 1$, and $j = v_2(a_3)$. We first show that the third numerator strictly attains the unique minimum $2$-adic valuation among $(A, a_2, a_3)$:
 
-在 A2-G02 的三个奇分母情形，记
-\(v=v_2(A)\in\{1,2,3\}\)、\(t=v_2(a_2)\ge1\)、\(j=v_2(a_3)\)。
-本节首先证明
+$$
+\boxed{0 \le j < \min(v, t).}
+$$
 
-```math
-\boxed{0\le j<\min(v,t).}
-```
+*Proof.* Put $d = \min(v, t, j)$. Because $m_2 \ge 2$ and $m_3 \ge 1$, the first two terms of $\alpha = U(A T + 10 a_2) + a_3$ carry valuations at least $d + 3$ and $d + 2$ respectively. Since $q$ and $\beta$ are odd, $v_2(H) = v_2(\alpha)$. If $j > d$, then $2 \mid (H / 2^d)$, whereas $(y_1 / 2^d)^2 + (y_2 / 2^d)^2 + (y_3 / 2^d)^2 \equiv 1 \text{ or } 2 \pmod{4}$, contradiction. Hence $j = d$, making $\alpha / 2^j$ and $H / 2^j$ odd. Dividing the sphere equation by $2^{2j}$ then yields $1 \equiv (H/2^j)^2 \pmod{4}$; if either $v = j$ or $t = j$, at least two summands are odd, giving $2$ or $3 \pmod{4}$, impossible. $\square$
 
-令 \(d=\min(v,t,j)\)。原拼接式 \(\alpha=U(AT+10a_2)+a_3\) 中，
-前两项分别至少含 \(2^{d+3}\)、\(2^{d+2}\)，因为 \(m_2\ge2,m_3\ge1\)。
-\(q,\beta\) 均奇，所以 \(v_2(H)=v_2(\alpha)\)。若 \(j>d\)，
-则 \(H/2^d\) 为偶；而 \(y_1/2^d,y_2/2^d\) 至少一项奇、
-\(y_3/2^d\) 偶。平方和模四为 1 或 2，不可能等于该偶数的平方。
-故 \(j=d\)。此时 \(\alpha/2^j\) 奇，\(H/2^j\) 奇；若 \(v=j\)
-或 \(t=j\)，球面除以 \(2^{2j}\) 后至少两项奇，其平方和为 2 或 3
-模四，再次矛盾。于是最低层只由第三分子取得。
+Dividing each numerator, sphere coordinate, and $H$ by $2^j$ (writing $A' = A/2^j$, $a_2' = a_2/2^j$, $a_3' = a_3/2^j$, $H' = H/2^j$, $y_i' = y_i/2^j$), $A'$ and $a_2'$ remain even while $a_3'$, $H'$, and $y_3'$ are odd. The gap identity
 
-现在为计算赋值记
-\(A'=A/2^j,a_2'=a_2/2^j,a_3'=a_3/2^j,H'=H/2^j,y_i'=y_i/2^j\)，
-沿用原 \(m_2,m_3,T,U,Q,\alpha,\beta\) 的系数。\(A',a_2'\) 偶，\(a_3',H',y_3'\) 奇，原 gap 恒等式给
+$$
+\beta(H' - y_3') = U\bigl(q(A' T + 10 a_2') - Q y_3'\bigr)
+$$
 
-```math
-\beta(H'-y_3')=U\{q(A'T+10a_2')-Qy_3'\}.
-```
+has an odd bracket (even minus odd), giving $v_2(H' - y_3') = m_3$. Whenever $m_3 \ge 2$, the companion factor $H' + y_3'$ satisfies $v_2(H' + y_3') = 1$, forcing an equality:
 
-右侧括号是偶数减奇数，恰为奇数。因此
-\(v_2(H'-y_3')=m_3\)。若 \(m_3\ge2\)，另一个 gap 恰有一层，得到
-
-```math
+$$
 \boxed{
-m_3+1=\begin{cases}
-2\min(v-j,t-j),&v\ne t,\\
-2(v-j)+1,&v=t.
-\end{cases}}
-```
+m_3 + 1 =
+\begin{cases}
+2\min(v - j, t - j), & v \neq t, \\
+2(v - j) + 1, & v = t.
+\end{cases}
+}
+$$
 
-这里的两个平方赋值公式与 A2-G02 相同，但先除去了原分子的共同
-二进层，因此得到等式而非粗上界。代入 \(v=1,2,3\) 给全部允许形态：
+Substituting $v \in \lbrace 1, 2, 3 \rbrace$ yields all admissible odd-tail patterns with $m_3 \ge 2$:
 
-| \(A\) | \(j=v_2(a_3)\) | \(t=v_2(a_2)\) | \(m_3\) |
+| $A$ | $j = v_2(a_3)$ | $t = v_2(a_2)$ | $m_3$ |
 |---|---:|---:|---:|
-| 2、6 | 0 | 1 | 2 |
-| 4 | 0 | 2 | 4 |
-| 4 | 0 | \(t\ge3\) | 3 |
-| 4 | 1 | 2 | 2 |
-| 8 | 0 | 2 | 3 |
-| 8 | 0 | 3 | 6 |
-| 8 | 0 | \(t\ge4\) | 5 |
-| 8 | 1 | 3 | 4 |
-| 8 | 1 | \(t\ge4\) | 3 |
-| 8 | 2 | 3 | 2 |
+| $2, 6$ | $0$ | $1$ | $2$ |
+| $4$ | $0$ | $2$ | $4$ |
+| $4$ | $0$ | $t \ge 3$ | $3$ |
+| $4$ | $1$ | $2$ | $2$ |
+| $8$ | $0$ | $2$ | $3$ |
+| $8$ | $0$ | $3$ | $6$ |
+| $8$ | $0$ | $t \ge 4$ | $5$ |
+| $8$ | $1$ | $3$ | $4$ |
+| $8$ | $1$ | $t \ge 4$ | $3$ |
+| $8$ | $2$ | $3$ | $2$ |
 
-若 \(m_3=1\)，则 \(v_2(H'+y_3')\ge2\)，只有不等式
-\(2\min(v-j,t-j)+[v=t]\ge3\)，不能套用上面的尾长等式。
-该完整一位尾子层由 $m_3=1$ 有限证书排除，上表中的 \(m_3=2\) 各行由 $m_3=2$ 有限证书排除，奇尾实际保留范围集中在 \(m_3\in\{3..6\}\)。
+When $m_3 = 1$, $v_2(H' + y_3') \ge 2$ gives only the inequality $2\min(v - j, t - j) + [v = t] \ge 3$. Together with the exhaustive verification of $m_3 = 1$ and $m_3 = 2$, odd-tail survivors are confined to $m_3 \in \lbrace 3, 4, 5, 6 \rbrace$.
+
+---
 
 <a id="a2-g07"></a>
-### A2-G07　奇尾系列中恢复分子与分母的既约素数排除
+## A2-G07. Coprime-Root Prime Sieve for Odd-Tail Series
 
-**状态：已严格完成。** A2-G02 的任意固定奇尾标签；给出原恢复二次式和逐块既约性共同产生的必要素数过滤。
+Dependencies: [A2-G02](#a2-g02).
 
-依赖：[A2-G02](#a2-g02)
+For any odd-tail tag $(A, b = b_3, a = a_3, c, k)$ with $U = 10^{m_3}$, $\Lambda = k + c U$, $u = 10 c U$, $h = \Lambda^2 - u^2$, $B = b_2 = c(U T + b)/k$, $N = a_2$, and $j = c(a - A b)$, [(A2-odd-tail-recovery)](#a2-g02) reads
 
-沿用 \(A,b=b_3,a=a_3,c,k,U=10^{m_3}\)，令
-\(\Lambda=k+cU,u=10cU,h=\Lambda^2-u^2\)，以及
-\(B=b_2=c(UT+b)/k\)、\(N=a_2\)、\(j=c(a-Ab)\)。原恢复二次式为
+$$
+\Lambda^2\left(\left(A^2 + \frac{a^2}{b^2}\right) B^2 + N^2\right) - (A k B + u N + j)^2 = 0.
+$$
 
-```math
-\Lambda^2\{(A^2+a^2/b^2)B^2+N^2\}-(AkB+uN+j)^2=0.
-```
+Suppose a prime $p$ satisfies $p \nmid 10 k b$, $p \mid (a - A b)$, and $p \nmid h$. Because $c \mid b$, all coefficients reduce validly modulo $p$. If $p \mid (U T + b)$, then $p \mid B$ and $p \mid j$, reducing the recovery equation modulo $p$ to $h N^2 \equiv 0 \pmod{p}$, whence $p \mid N$, violating $\gcd(N, B) = 1$. Thus
 
-设素数 \(p\nmid10kb\)，且 \(p\mid a-Ab\)、\(p\nmid h\)。因为
-\(c\mid b\)，所有分母在模 \(p\) 上可逆。如果 \(p\mid UT+b\)，
-则 \(p\mid B\) 且 \(j=0\pmod p\)。恢复式模 \(p\) 恰成为
-\(hN^2=0\)，于是 \(p\mid N\)，违反 \(\gcd(N,B)=1\)。所以
+$$
+\boxed{p \nmid 10 k b, \quad p \mid (a - A b), \quad p \nmid h \implies U T + b \not\equiv 0 \pmod{p}.}
+$$
 
-```math
-\boxed{p\nmid10kb,\quad p\mid a-Ab,\quad p\nmid h
-\quad\Longrightarrow\quad UT+b\not\equiv0\pmod p.}
-```
+For example, the two-digit odd-tail tag $(A, b, a, c, k) = (4, 89, 134, 89, 85987)$ has $a - A b = -222$ (divisible by $3$), $h \not\equiv 0 \pmod{3}$, and $3 \nmid 10 k b$, whereas $100 T + 89 \equiv 0 \pmod{3}$ for every $T = 10^{m_2}$ with $m_2 \ge 2$, eliminating this tag across all exponents.
 
-这是原分子根的既约恢复约束。仅检查恢复式的判别式为平方，会容许
-\(N\) 与 \(B\) 同时被 \(p\) 整除的根，因此会漏掉此项过滤；两者仍
-来自同一原系统，不能计为两个独立高度预算。
-
-例如两位奇尾标签 \((A,b,a,c,k)=(4,89,134,89,85987)\) 有
-\(a-Ab=-222\)，\(h\ne0\pmod3\)，\(3\nmid10kb\)。但所有
-\(T=10^{m_2},m_2\ge2\) 都使 \(100T+89=0\pmod3\)。该标签因此在全部指数上被原既约性排除。
+---
 
 <a id="a2-g08"></a>
-### A2-G08　固定偶尾长的有效前缀界与 ordinary 联合赋值排除
+## A2-G08. Effective Prefix Bounds at Fixed Even Tail Length and Joint Ordinary Exclusions
 
-**状态：已严格完成。** 全部偶尾 A2 的两个有界二进类，以及明示的
-ordinary 二进/五进联合子类。其余 ordinary 类仍允许无界 \(m_2\)。
+Dependencies: [A2-G04](#a2-g04), [A2-G05](#a2-g05), [C02](common.md#c02).
 
-依赖：[A2-G04](#a2-g04)、[A2-G05](#a2-g05)、[C02](common.md#c02)
+Write $m = m_3$, $U = 10^m$, $e = v_2(B)$, $f = v_2(b_2)$, $g = v_2(b_3)$, and define the integers
 
-记 \(m=m_3,U=10^m,e=v_2(B),f=v_2(b_2),g=v_2(b_3)\)，定义精确整数
+$$
+G(m) = \max\lbrace g \ge 0 : 2^g \le 10^m - 1 \rbrace, \qquad H(m) = \max\lbrace h \ge 0 : 3 \cdot 2^h < 5^m \rbrace.
+$$
 
-```math
-G(m)=\max\{g\ge0:2^g\le10^m-1\},\qquad
-H(m)=\max\{h\ge0:3\cdot2^h<5^m\}.
-```
+**1. Second-denominator $2$-adic dominance ($f > g$).** By [A2-G05](#a2-g05), there exists $1 \le \lambda \le m$ such that $3 \cdot 2^{e + m_2} < 5^{\lambda} \le 5^m$, giving
 
-若第二分母二进主导，A2-G05 给某个 \(1\le\lambda\le m\) 满足
-\(3\cdot2^{e+m_2}<5^\lambda\le5^m\)，故
+$$
+\boxed{f > g \implies m_2 \le H(m) - e.}
+$$
 
-```math
-\boxed{f>g\quad\Longrightarrow\quad m_2\le H(m)-e.}
-```
+**2. Tail dominance with $f \ge e + m_2$.** Here $f \ge 2$ and $e \le 1 < f$. By [C05](common.md#c05) modulo $8$, $g = f + 1$ is impossible because a single block would lie at depth $g - 1$. Hence $g \ge f + 2$, and $2^g \le b_3 \le 10^m - 1$ gives $g \le G(m)$, so
 
-若尾分母二进主导且 \(f\ge e+m_2\)，则 \(f\ge2\)，第一分母的
-深度 \(e\le1<f\)。若 \(g=f+1\)，唯一一个非主导分母在 \(g-1\)
-层，违反 C05 的模八必要条件。因此 \(g\ge f+2\)，位数给
-\(g\le G(m)\)，从而
+$$
+\boxed{g > \max(e, f),\; f \ge e + m_2 \implies m_2 \le G(m) - e - 2.}
+$$
 
-```math
-\boxed{g>\max(e,f),\ f\ge e+m_2
-\quad\Longrightarrow\quad m_2\le G(m)-e-2.}
-```
+Thus at fixed tail length $m$, both bounded classes satisfy explicit prefix bounds leaving finite verification via [A2-G01](#a2-g01).
 
-固定 \(m\) 后这两个类都有可计算的绝对前缀界；A2-G01 再给固定的
-13 个第一块、严格尾窗，故可直接穷尽原方程。没有对余下类外推此界。
+---
 
-#### ordinary 类的二进减 gap 与加 gap
+### Dyadic Minus-Gap and Plus-Gap in the Ordinary Class
 
-上述两类之外，必须 \(g>\max(e,f)\) 且 \(f<e+m_2\)，所以
-\(d=v_2(B10^{m_2}+b_2)=f\)。记 \(D=g-f>0\)。A2-G04 的减 gap
-深度恰为 \(\delta=m-D\ge1\)，保留其两个 sphere 分支。
+Outside those two classes we are in the ordinary class $g > \max(e, f)$ and $f < e + m_2$, so $d = v_2(B \cdot 10^{m_2} + b_2) = f$. Put $D = g - f > 0$. By [A2-G04](#a2-g04), the minus-gap valuation is $\delta = m - D \ge 1$.
 
-若 \(f>e\)，逐块既约使 \(a_2\) 奇；两个非尾坐标的赋值满足
-\(p_2=D<p_1\)，故 \(\sigma=2D\)。于是
+**Case $f > e$.** Coprimality forces $a_2$ odd, so $p_2 = D < p_1$ and $\sigma = 2 D$, yielding
 
-```math
+$$
 \boxed{
 \begin{array}{ll}
-\delta\ge2:&m=3D-1;\\
-\delta=1:&m=D+1,\quad D\ge2.
-\end{array}}
-```
+\delta \ge 2: & m = 3 D - 1; \\
+\delta = 1: & m = D + 1,\quad D \ge 2,
+\end{array}
+}
+$$
 
-第二行的 \(D\ge2\) 来自 \(v_2(H+y_3)=2D-1\ge2\)。若
-\(f=e=1\)，则 \(B=2,A,a_2\) 均奇，\(p_1=p_2=D\)，得到
+where $D \ge 2$ in the second case comes from $v_2(H + y_3) = 2 D - 1 \ge 2$.
 
-```math
-\boxed{
-\delta\ge2\Rightarrow m=3D,\qquad
-\delta=1\Rightarrow m=D+1.}
-```
+**Case $f = e = 1$.** Here $B = 2$ while $A$ and $a_2$ are odd, so $p_1 = p_2 = D$ and $\sigma = 2 D + 1$, giving
 
-\(f=e=0\) 的情形继续保留 A2-G04 中含分子赋值的 \(\sigma\) 公式，
-不能套用上面两式。特别是加 gap 深分支没有被删除。
+$$
+\boxed{\delta \ge 2 \implies m = 3 D, \qquad \delta = 1 \implies m = D + 1.}
+$$
 
-#### 正五进 ordinary 层及一个无界联合空类
+When $f = e = 0$, $\sigma$ continues to retain numerator valuations $v_2(A)$ and $v_2(a_2)$ as in [A2-G04](#a2-g04).
 
-这一段实际上对全部 A2 有效。设 \(F=v_5(b_2)>0\)、
-\(F<m_2\)。A2-G05 给 \(J=v_5(b_3)>F\)，故尾坐标唯一为五进
-单位，其余两坐标被 5 整除，\(H\) 为单位。第三块既约使
-\(a_3,\alpha\) 都为单位，原 word 因此强迫 \(v_5(\beta)=J\)。
-因 \(v_5(Q)=F\)，比较 \(QU+b_3\) 给 \(J\le m+F\)。
-这里等深的两个五进单位相加可以仍为单位；不能照搬二进的必然进位。
+---
 
-若 \(J<m+F\)，把 word 除以 \(5^J\) 后模 5，得
-\(H\equiv y_3\pmod5\)，因此 \(H+y_3\) 为单位。球面中
-\(v_5(y_2)=J-F<v_5(y_1)\)，没有同层抵消，所以
+### Positive $5$-Adic Ordinary Layers and a Joint Empty Subclass
 
-```math
-v_5(H-y_3)=v_5(y_1^2+y_2^2)=2(J-F).
-```
+Assume $0 < F = v_5(b_2) < m_2$. By [A2-G05](#a2-g05), $J = v_5(b_3) > F$, so $y_3$ is uniquely a $5$-adic unit, $5 \mid y_1, y_2$, hence $5 \nmid H$, and $v_5(\beta) = J$. Because $v_5(Q) = F$, $\beta = Q U + b_3$ forces $J \le m + F$.
 
-原减 gap 的括号 \(q(AT+10a_2)-Qy_3\) 的赋值恰为 \(F\)：
-\(a_2\) 为五进单位，第一项至少 \(J+1\) 层，第二项恰 \(F\) 层。
-因而 \(v_5(H-y_3)=m+F-J\)，联立得到
+**Case $J < m + F$.** Reducing $q \alpha = H \beta$ modulo $5^{J+1}$ gives $H \equiv y_3 \pmod{5}$, so $5 \nmid (H + y_3)$. Meanwhile $v_5(y_2) = J - F < v_5(y_1) = J$ gives $v_5(H - y_3) = v_5(y_1^2 + y_2^2) = 2(J - F)$. On the other hand, the bracket $q(A T + 10 a_2) - Q y_3$ has exact valuation $F$ (the first term has valuation $\ge J + 1 > F$ since $5 \nmid a_2$, the second has valuation $F$), so $v_5(H - y_3) = m + F - J$. Equating both expressions yields
 
-```math
-\boxed{0<F<m_2,\ J<m+F\quad\Longrightarrow\quad m=3(J-F).}
-```
+$$
+\boxed{0 < F < m_2,\; J < m + F \implies m = 3(J - F).}
+$$
 
-若 \(J=m+F\)，同一 gap 给 \(v_5(H-y_3)=0\)。球面仍给
-\(v_5(y_1^2+y_2^2)=2(J-F)=2m\)，故完整保留另一分支：
+**Case $J = m + F$.** The minus-gap has $v_5(H - y_3) = 0$ and the sphere forces the deep $5$-adic plus-gap:
 
-```math
-\boxed{J=m+F\quad\Longrightarrow\quad
-v_5(H+y_3)=2m,\quad H\equiv-y_3\pmod5,\quad5^F<2^m.}
-```
+$$
+\boxed{J = m + F \implies v_5(H + y_3) = 2m, \quad H \equiv -y_3 \pmod{5}, \quad 5^F < 2^m.}
+$$
 
-最后的不等式直接来自 \(5^{m+F}\le b_3<10^m\)。这不是合法原解的
-构造，也没有把这一五进加 gap 分支排除。
+Combining $m = 3(J - F)$ with the $f > e$ dyadic minus-gap law $m = 3 D - 1$ yields the immediate contradiction $m \equiv 0 \pmod{3}$ and $m \equiv 2 \pmod{3}$, ruling out the entire unbounded subclass
 
-与二进 ordinary 减 gap 联立，立即排除以下完整无界子类：
+$$
+\boxed{f > e,\; f < e + m_2,\; 0 < F < m_2,\; J < m + F,\; \delta \ge 2 \implies \varnothing.}
+$$
 
-```math
-\boxed{f>e,\ f<e+m_2,\ 0<F<m_2,\ J<m+F,\ \delta\ge2
-\quad\Longrightarrow\quad\text{无原候选}.}
-```
+---
 
-因为它同时要求 \(m\equiv2\pmod3\) 和 \(m\equiv0\pmod3\)。
-两条结论均来自同一原 word/sphere，只用于联合必要条件，不记为
-独立预算。若 \(F\ge m_2\)，也只有必要界
-\(m_2\le F<J\le\max\{j:5^j\le U-1\}\)，没有自动排除。
+### Tail Depth Bound When $b_2$ is a $5$-Adic Unit ($F = 0$)
 
-#### 第二分母五进单位时的尾深度界
+If $F = 0$ and $J > 0$, then $Q$ is a $5$-adic unit, $H, y_3, \alpha$ are units, and $v_5(\beta) = J \le m$. When $J < m$, the bracket has valuation $0$, so $v_5(H - y_3) = m - J > 0$, forcing $5 \nmid (H + y_3)$, whereas $5^J \mid y_1, y_2$ gives $v_5(y_1^2 + y_2^2) \ge 2J$, yielding
 
-若 \(F=0,J>0\)，则 \(Q\) 为五进单位，尾坐标唯一为单位。
-与上段相同，\(H,\alpha\) 为单位，原 word 给 \(v_5(\beta)=J\)，
-所以 \(J\le m\)。原减 gap 的括号赋值为零，故
-\(v_5(H-y_3)=m-J\)。若 \(J<m\)，\(H\equiv y_3\pmod5\)，加
- gap 为单位，而另两个 sphere 坐标均至少含 \(J\) 层，得到
+$$
+\boxed{F = 0,\; 0 < J < m \implies m \ge 3 J,}
+$$
 
-```math
-\boxed{F=0,\ 0<J<m\quad\Longrightarrow\quad m\ge3J.}
-```
+and more precisely $v_5(A^2 b_2^2 + B^2 a_2^2) = m - 3 J \ge 0$. (When $J = m$, $5 \mid (H + y_3)$ keeps the deep plus-gap active.) Combined with [A2-G04](#a2-g04), three-digit tails ($m = 3$) with $F = 0$ allow only $J \in \lbrace 0, 1, 3 \rbrace$, excluding $J \in \lbrace 2, 4 \rbrace$.
 
-更准确地，此时
-\(v_5(A^2b_2^2+B^2a_2^2)=m-3J\ge0\)。若 \(J=m\)，减 gap
-为单位，必须保留深的加 gap，不能沿用 \(m\ge3J\)。所以三位尾在
-\(F=0\) 时仅允许 \(J\in\{0,1,3\}\)；\(J=2,4\) 全部排除。
-结合 F04 后，三位尾的全部原候选都必须满足这个条件。
+---
 
 <a id="a2-g09"></a>
-### A2-G09　固定尾长的有限标签与平方判别式
+## A2-G09. Finite Tagging and Discriminant Squares at Any Fixed Tail Length
 
-**状态：已严格完成。** 对每个固定正整数 \(m_3\)，A2 的原候选总数有限；同样，对每个固定界 \(M\)，\(m_3\le M\) 的原候选总数有限。
+Dependencies: [A2-G01](#a2-g01), [A2-G02](#a2-g02), [A2-G03](#a2-g03), [C04](common.md#c04).
 
-依赖：[A2-G01](#a2-g01)、[A2-G02](#a2-g02)、[A2-G03](#a2-g03)、[C04](common.md#c04)。
+For every fixed positive integer $m_3$, and hence for every bounded tail length $m_3 \le M$, the set of original $A_2$ candidates is finite.
 
-固定 \(m=m_3,U=10^m\)。G01 给全部 13 个第一块 \((A,B)\)，以及
-\(U/2<b=b_3<U\)、\(U\le a=a_3<2b\)（\(B=2\) 时用更强的窗口）。
-所以 \((A,B,b,a)\) 有限。\(B=1\) 时显然 \(B\mid b\)；\(B=2\)
-时 G02 排除了奇尾，故同样 \(B\mid b\)。C04 于是给
-\(b_2\mid\operatorname{lcm}(b,B10^{m_2}U+b)\)。令
-\(c=\gcd(b_2,b)\)，逐素数得 \(b_2/c\mid B10^{m_2}U+b\)。因此
+*Proof.* Fix $m = m_3$ and $U = 10^m$. By [A2-G01](#a2-g01), there are $13$ first blocks $(A, B)$ and finitely many $(b, a) = (b_3, a_3)$ with $U/2 < b < U$ and $U \le a < 2 b$. Since [A2-G02](#a2-g02) eliminates odd tails when $B = 2$, we always have $B \mid b$. By [C04](common.md#c04), $b_2 \mid \operatorname{lcm}(b, B \cdot 10^{m_2} U + b)$. Setting $c = \gcd(b_2, b)$ and $T = 10^{m_2}$,
 
-```math
-T=10^{m_2},\quad k=\frac{c(BUT+b)}{b_2}\in\mathbf Z_{>0},\quad
-M(T)=b_2=\frac{c(BUT+b)}k,\quad
-BcU<k<(10B+1/10)cU.
-```
+$$
+k = \frac{c(B U T + b)}{b_2} \in \mathbb{Z}_{>0}, \qquad M(T) = b_2 = \frac{c(B U T + b)}{k}, \qquad B c U < k < \left(10 B + \frac{1}{10}\right) c U.
+$$
 
-\(c\mid b\)，标签 \((A,B,b,a,c,k)\) 的集合确实有限。仍保留全部
-原整数性、位数、既约性和 \(c\) 的实际含义，没有放宽后再声称等价。
+Because $c \mid b$, there are only finitely many tags $(A, B, b, a, c, k)$. Using $\Lambda = k + c U$, $u = 10 c U$, $h = \Lambda^2 - u^2$, $C = A^2 + B^2 a^2 / b^2 > 0$, and $j = c(B a - A b)$, the identity of [A2-G02](#a2-g02) generalizes verbatim to
 
-记
+$$
+\Lambda^2 \bigl(C M(T)^2 + B^2 N^2\bigr) = \bigl(A k M(T) + u B N + j\bigr)^2, \qquad N = a_2.
+$$
 
-```math
-\Lambda=k+cU,\quad u=10cU,\quad h=\Lambda^2-u^2,\quad
-C=A^2+B^2a^2/b^2>0,\quad j=c(Ba-Ab).
-```
+Two degeneracies are excluded without odd-tail parity:
+1. **$h \neq 0$.** Since $\Lambda, u > 0$, $h = 0$ gives $k = 9 c U$, forcing $9 U b_2 = B T U + b$, whence $U \mid b$, impossible since $0 < b < U$.
+2. **$j \neq 0$.** When $(B, A) = (1, 1)$, $a/b > 1 = A/B$ gives $j > 0$; when $B = 1, A \ge 2$, $a/b < 2 \le A/B$ gives $j < 0$; when $B = 2$, $a/b < 6/5 < A/B$ gives $j < 0$.
 
-与 F02 相同的原式恒等变形给
+Thus the quadratic coefficient $h B^2$ in $N$ is nonzero, yielding at most two roots $N$ per $m_2$. Existence of a rational root forces $P(M) = (A k M + j)^2 - h C M^2$ to be a rational square, where $\operatorname{disc}_M P = 4 h C j^2 \neq 0$.
 
-```math
-\Lambda^2\{CM(T)^2+B^2N^2\}
-=[AkM(T)+uBN+j]^2,\qquad N=a_2.
-```
+- If $P(M)$ has nonzero quadratic term, substituting $M(T)$ and clearing fixed denominators by an integer square $D^2$ gives an integer quadratic $\widetilde{P}(T)$ of nonzero discriminant taking integer square values. Negative leading coefficient leaves finitely many positive $T$; positive leading coefficient leaves finitely many $m_2$ by the lemma of [A2-G03](#a2-g03).
+- If the quadratic term vanishes, $P(M) = j(2 A k M + j)$ with $A k M + j = c B(A U T + a) > 0$ and $A k M > 0$. If $j < 0$, then $P(M) < 0$ (impossible). If $j > 0$, substituting $M(T)$ gives a linear polynomial of positive slope with constant term $P(M(0)) = j(2 A c b + j) = c^2\bigl((B a)^2 - (A b)^2\bigr) > 0$. Clearing denominators turns this into $\ell T + d = Y^2$ with $\ell, d \in \mathbb{Z}_{>0}$. Splitting $m_2 = 2n + \varepsilon$ ($\varepsilon \in \lbrace 0, 1 \rbrace$) produces $\ell \cdot 10^{\varepsilon} (10^n)^2 + d = Y^2$, which has positive leading term and nonzero discriminant $-4 \ell 10^{\varepsilon} d \neq 0$, again leaving finitely many exponents by the [A2-G03](#a2-g03) lemma. $\square$
 
-这里没有使用奇尾的 \(h\) 奇性。改为直接证明两个退化不可能：
+In light of [A2-G03](#a2-g03), any infinite family of $A_2$ solutions would have to lie along even tails of unbounded length $m_3$.
 
-1. 若 \(h=0\)，因正数 \(\Lambda=u\)，有 \(k=9cU\)，而分母
-   系列强迫 \(9Ub_2=BTU+b\)，故 \(U\mid b\)，违反 \(0<b<U\)。
-   此标签没有原候选。
-2. \(j\ne0\)。若 \(B=1,A=1\)，有 \(a/b>1=A/B\)，所以 \(j>0\)；
-   若 \(B=1,A\ge2\)，有 \(a/b<2\le A/B\)，所以 \(j<0\)；
-   若 \(B=2\)，有 \(a/b<6/5<A/B\)，仍 \(j<0\)。
-
-因此关于 \(N\) 的二次项 \(hB^2\) 非零，每个固定指数至多两个根。
-原有理根强迫
-
-```math
-P(M)=(AkM+j)^2-hCM^2
-```
-
-为有理平方；它关于 \(M\) 的判别式是 \(4hCj^2\ne0\)。
-若其二次项非零，代入非零斜率的 \(M(T)\) 并以固定整数平方清除
-系数分母，得到判别式非零的整数二次式 \(\widetilde P(T)\)。
-在原候选上它是整数有理平方，因而是整数平方。首项负时只有有限
-个正 \(T\)；首项正时由 G03 的固定二次式引理，指数有限。
-
-剩下二次项为零的情形，
-\(P(M)=j(2AkM+j)\)，且
-
-```math
-AkM+j=cB(AUT+a)>0,\qquad AkM>0.
-```
-
-若 \(j<0\)，\(P(M)<0\)，无原候选。若 \(j>0\)，代入 \(M(T)\)
-得到正斜率的线性式，且常数项
-
-```math
-P(M(0))=j(2Acb+j)=c^2[(Ba)^2-(Ab)^2]>0.
-```
-
-取固定整数平方清分母，得到 \(\ell T+d\)，\(\ell,d\) 为正整数。
-对指数拆成 \(m_2=2n+\varepsilon\)、\(\varepsilon\in\{0,1\}\)，其
-整数平方条件变为
-
-```math
-\ell\,10^\varepsilon(10^n)^2+d=Y^2.
-```
-
-这也是 G03 的二次式引理：首项正且判别式
-\(-4\ell10^\varepsilon d\ne0\)。两个奇偶系列各只有有限个指数。
-因此偶尾特有的零二次项也没有无限自由支。
-
-全部有限标签、每标签有限指数、每指数至多两个 \(N\) 的并集有限，
-结论得证。对固定 \(M\)，再取 \(m_3=1,\ldots,M\) 的有限并集。
-若整个 A2 存在无限多个原候选，则尾长必无界；由 G03 奇尾总数
-有限，其无限部分只能出现在越来越长的偶尾。
+---
 
 <a id="a2-g10"></a>
-### A2-G10　固定前两块的有效尾长界
+## A2-G10. Effective Tail-Length Bound for Fixed First Two Blocks and Uniform Relative Bounds
 
-**状态：已严格完成。** 全部 A2 的每个固定原前两块均存在可计算的 \(m_3\) 上界，故每个固定 \(m_2\) 的原候选集合可有效穷尽。
+Dependencies: [A2-G01](#a2-g01), [A2-G02](#a2-g02), [A2-G04](#a2-g04), [A2-G05](#a2-g05), [C02](common.md#c02), [C04](common.md#c04).
 
-依赖：[A2-G01](#a2-g01)、[A2-G02](#a2-g02)、[A2-G04](#a2-g04)、[A2-G05](#a2-g05)、[C02](common.md#c02)、[C04](common.md#c04)。
+Fix the first two blocks $(A, B, N, M) = (a_1, b_1, a_2, b_2)$ with $T = 10^{m_2}$, and put
 
-固定 \((A,B,N,M)=(a_1,b_1,a_2,b_2)\)、\(T=10^{m_2}\)，定义
+$$
+Q = B T + M, \qquad C_0 = A T + 10 N, \qquad D_0 = (B M)^2, \qquad S = (A M)^2 + (B N)^2,
+$$
 
-```math
-Q=BT+M,\quad C_0=AT+10N,\quad
-D_0=(BM)^2,\quad S=(AM)^2+(BN)^2,
-```
+$$
+e = v_2(B), \qquad f = v_2(M), \qquad F = v_5(M), \qquad d_p = v_p(Q), \qquad c_p = v_p(C_0), \qquad \kappa_p = v_p(S) - v_p(D_0) \quad (p \in \lbrace 2, 5 \rbrace).
+$$
 
-```math
-e=v_2(B),\quad f=v_2(M),\quad F=v_5(M),\quad
- d_p=v_p(Q),\ c_p=v_p(C_0),\ \kappa_p=v_p(S)-v_p(D_0)
-\quad(p=2,5).
-```
+Note $c_2, c_5 \ge 1$. Let $L$ be the $\lbrace 2, 5 \rbrace$-free part of $\operatorname{lcm}(B, M, Q)$. By [C04](common.md#c04), any tail denominator takes the form
 
-\(c_2,c_5\ge1\)。令 \(L\) 为 \(\operatorname{lcm}(B,M,Q)\)
-去掉全部 2、5 因子的正整数部分。C04 给任何原尾
+$$
+b_3 = 2^g 5^J C, \qquad C \mid L, \qquad U = 10^m,\quad m = m_3, \qquad \frac{1}{2} < \frac{b_3}{U} < 1.
+$$
 
-```math
-b_3=2^g5^JC,\qquad C\mid L,\qquad U=10^m,\quad m=m_3,
-\qquad \frac12<\frac{b_3}{U}<1.
-```
+When prime $p$ is uniquely dominated by $b_3$, $v_p(y_1^2 + y_2^2) = 2 v_p(b_3) + \kappa_p$ since $q^2(r_1^2 + r_2^2) = q^2 S / D_0$.
 
-若对应素数由尾分母唯一主导，则
-\(v_p(y_1^2+y_2^2)=2v_p(b_3)+\kappa_p\)，因为
-\(q^2(r_1^2+r_2^2)=q^2S/D_0\)。所有 \(\kappa_p,d_p,c_p,L\)
-均由固定前两块精确计算。
+### Three $2$-Adic Regimes
 
-#### 二进的三个有效分裂
+Odd tails satisfy $m \le 6$ by [A2-G02](#a2-g02), and second-denominator $2$-adic dominance satisfies $g = d_2 + m$ and $f \ge g + 2$ by [A2-G04](#a2-g04), giving $m \le f - d_2 - 2$.
 
-奇尾先由 G02 给 \(m\le6\)。偶尾第二分母主导时，G04 给
-\(g=d_2+m\)、\(f\ge g+2\)，所以 \(m\le f-d_2-2\)。
+Under tail $2$-adic dominance:
+**Critical regime $g + c_2 \le d_2$.** The minus-gap bracket has valuation at least $g + c_2$, giving $v_2(H - y_3) \ge m + c_2 \ge 2$ and $v_2(H + y_3) = 1$, hence $2 g + \kappa_2 \ge m + c_2 + 1$ with $g \le d_2 - c_2$, yielding
 
-现在尾分母二进主导。若 \(g+c_2\le d_2\)，原减 gap 括号至少
-\(g+c_2\) 层，因而
-\(v_2(H-y_3)\ge m+c_2\ge2\)，加 gap 恰一层。球面给
-\(2g+\kappa_2\ge m+c_2+1\)，且 \(g\le d_2-c_2\)，所以
+$$
+m \le 2 d_2 + \kappa_2 - 3 c_2 - 1.
+$$
 
-```math
-m\le2d_2+\kappa_2-3c_2-1.
-```
+**Generic regime $g + c_2 > d_2$.** Here $\delta_2 = v_2(H - y_3) = m + d_2 - g \ge 1$, splitting into two branches:
 
-若 \(g+c_2>d_2\)，括号恰 \(d_2\) 层，减 gap 的深度为
-\(\delta_2=m+d_2-g\ge1\)。两个互斥分支为
-
-```math
+$$
 \begin{array}{ll}
-\delta_2\ge2:&3g=m+d_2+1-\kappa_2;\\
-\delta_2=1:&g=m+d_2-1.
+\delta_2 \ge 2: & 3 g = m + d_2 + 1 - \kappa_2; \\
+\delta_2 = 1: & g = m + d_2 - 1.
 \end{array}
-```
+$$
 
-第一式用球面深度 \(2g+\kappa_2=\delta_2+1\)；第二式保留深加 gap。
+---
 
-#### 五进的三个有效分裂
+### Three $5$-Adic Regimes
 
-G05 给 \((F,J)=(0,0)\) 或 \(J>F\)。\(J=0\) 后面直接用尾位数窗。
-设 \(J>F\)，此时 \(H,y_3,\alpha\) 为五进单位，word 强迫
-\(v_5(\beta)=J\)，所以 \(J\le m+d_5\)。
+By [A2-G05](#a2-g05), either $(F, J) = (0, 0)$ (treated via the $5^m$ window directly) or $J > F$, where $H, y_3, \alpha$ are $5$-adic units and $v_5(\beta) = J \le m + d_5$.
 
-若 \(J+c_5\le d_5\)，减 gap 深度至少 \(m+c_5\ge2\)，加 gap 为
-单位，球面给 \(2J+\kappa_5\ge m+c_5\)，故
+**Critical regime $J + c_5 \le d_5$.** The minus-gap has valuation at least $m + c_5 \ge 2$ while $5 \nmid (H + y_3)$, so $2 J + \kappa_5 \ge m + c_5$ and $J \le d_5 - c_5$, yielding
 
-```math
-m\le2d_5+\kappa_5-3c_5.
-```
+$$
+m \le 2 d_5 + \kappa_5 - 3 c_5.
+$$
 
-若 \(J+c_5>d_5\)，减 gap 深度为 \(\delta_5=m+d_5-J\ge0\)，得
+**Generic regime $J + c_5 > d_5$.** Here $\delta_5 = m + d_5 - J \ge 0$, splitting into
 
-```math
+$$
 \begin{array}{ll}
-\delta_5\ge1:&3J=m+d_5-\kappa_5;\\
-\delta_5=0:&J=m+d_5.
+\delta_5 \ge 1: & 3 J = m + d_5 - \kappa_5; \\
+\delta_5 = 0: & J = m + d_5.
 \end{array}
-```
+$$
 
-第一行中 \(H\equiv y_3\pmod5\)，加 gap 为单位；第二行中减 gap
-为单位，保留深加 gap，没有照搬二进单位相加必进位的结论。
+---
 
-#### 两个深加 gap 不能同时发生
+### Deep Plus-Gaps Cannot Occur at Both $2$ and $5$
 
-若二进、五进都进入上述第二行，则
+Suppose simultaneously $\delta_2 = 1$ and $\delta_5 = 0$. Then $b_3 / U = C \cdot 2^{d_2 - 1} 5^{d_5}$. Checking $d_2 \ge 1$ (ratio $\ge 1$), $d_2 = 0$ with $d_5 \ge 1$ (ratio $\ge 5/2$), and $d_2 = d_5 = 0$ (ratio $C/2 = 1/2$ if $C = 1$, or $\ge 3/2$ if $C \ge 3$) violates $1/2 < b_3 / U < 1$ in every case.
 
-```math
-\frac{b_3}{U}=C\,2^{d_2-1}5^{d_5}.
-```
+**In the dyadic minus-gap regime** ($g = (m + d_2 + 1 - \kappa_2)/3$), using $J \le m + d_5$ and $C \le L$ in $b_3 < U = 10^m$ gives
 
-若 \(d_2\ge1\)，此值至少 1；若 \(d_2=0,d_5\ge1\)，至少 \(5/2\)；
-若 \(d_2=d_5=0\)，\(C=1\) 时恰为 \(1/2\)，而奇数 \(C\ge3\)
-时至少 \(3/2\)。全部违反严格尾窗。这排除完整的联合加 gap 子类，
-不是将两套来自同一 word/sphere 的条件计为独立预算。
+$$
+2^{2m} < L^3 \cdot 2^{d_2 + 4 - \kappa_2} 5^{3 d_5}.
+$$
 
-二进减 gap 分支的 \(g=(m+d_2+1-\kappa_2)/3\) 与
-\(J\le m+d_5,C\le L\) 联立，尾窗给
+**In the dyadic plus-gap regime** ($g = m + d_2 - 1$), if $J > 0$ outside the $5$-adic critical bound above, we must lie in the $5$-adic minus-gap ($3 J = m + d_5 - \kappa_5$), forcing
 
-```math
-2^{2m}<L^3\,2^{d_2+4-\kappa_2}5^{3d_5}.
-```
+$$
+5^{2m} < L^3 \cdot 2^{3 d_2} 5^{d_5 - \kappa_5},
+$$
 
-二进加 gap 分支若 \(J>0\)，五进临界类已有界，余下只能进入五进
-减 gap，于是
+while if $J = 0$, $b_3 < U$ directly gives $5^m < L \cdot 2^{d_2}$.
 
-```math
-5^{2m}<L^3\,2^{3d_2}5^{d_5-\kappa_5}.
-```
+Defining $E(b, t, X) = \max\lbrace m \ge 0 : b^{tm} < X \rbrace$ ($\max \varnothing = -1$), every $A_2$ candidate with fixed $(A, B, N, M)$ satisfies the computable bound
 
-若 \(J=0\)，直接有 \(5^m<L2^{d_2}\)。右侧都是固定、可计算的
-正有理数；负指数也按精确有理数处理。
+$$
+\boxed{
+m_3 \le \max\bigl\lbrace 6,\; f - d_2 - 2,\; 2 d_2 + \kappa_2 - 3 c_2 - 1,\; 2 d_5 + \kappa_5 - 3 c_5,\; E(2, 2, L^3 2^{d_2+4-\kappa_2} 5^{3 d_5}),\; E(5, 2, L^3 2^{3 d_2} 5^{d_5-\kappa_5}),\; E(5, 1, L 2^{d_2}) \bigr\rbrace.
+}
+$$
 
-定义 \(E(b,t,X)=\max\{m\ge0:b^{tm}<X\}\)，空集取 \(-1\)。完整
-有效上界是下列七个整数的最大值：
+Hence at any fixed $m_2$, the finite set of valid first two blocks yields finitely many denominators $b_3$ and finitely many third numerators, making every fixed $m_2$ slice effectively decidable.
 
-```math
-\boxed{\max\left\{
-6,\ f-d_2-2,\ 2d_2+\kappa_2-3c_2-1,\ 2d_5+\kappa_5-3c_5,
-E(2,2,L^3 2^{d_2+4-\kappa_2}5^{3d_5}),
-E(5,2,L^3 2^{3d_2}5^{d_5-\kappa_5}),
-E(5,1,L2^{d_2})\right\}.}
-```
+---
 
-以上覆盖奇尾、第二分母二进主导、两个素数临界类及全部剩余 gap
-组合。固定 \(m_2\) 后，G01 的 13 个第一块及原 \(N,M\) 位数窗给
-有限个前缀，取上述界的有限最大值即可。再用
-\(C\mid L,g\le\max(e,f,d_2+m),J\le\max(F,d_5+m)\) 的 C04 完整
-支持界穷尽尾分母，原尾分子从原二次式恢复，因此是有效有限性。
+### Uniform Relative Tail Bound Across All Prefixes
 
-#### 对所有前缀统一的相对尾长界
+The preceding inequalities yield the uniform relative bound
 
-上述有效界还给全部 A2 的必要条件
+$$
+\boxed{m_3 \le 10 m_2.}
+$$
 
-```math
-\boxed{m_3\le10m_2.}
-```
+*Proof.* Put $n = m_2 \ge 2$ and $T = 10^n$. By [A2-G01](#a2-g01), $1 < w^2 < f_B(x)$ with $x = M/T \ge 1/10$ and $f_B'(x) < 0$. Computing
 
-这里第一块仍是 G01 的 13 种；令 \(n=m_2\ge2,T=10^n\)。G01 的
-配方给 \(F(A,B,x,y)\le y^2 f_B(x)\)，其中
-\(f_B(x)=1/[x(2B+x)]-1/(100x^2)\)。原尾比值大于 1，且
-\(x=M/T\ge1/10,0<y=10N/T<1\)，所以 \(f_B(x)>1\)。
-\(f_B'(x)\) 的分子为 \(4B^2-96Bx-99x^2\)，在
-\(B\in\{1,2\},x\ge1/10\) 时严格为负。又有
+$$
+f_1(2/5) = \frac{47}{48} < 1, \qquad f_2(37/200) = \frac{1145200}{1145853} < 1
+$$
 
-```math
-f_1(2/5)=47/48<1,\qquad
-f_2(37/200)=1145200/1145853<1.
-```
+forces $M < 2 T / 5$ for $B = 1$ and $M < 37 T / 200$ for $B = 2$, so $M Q < 14 T^2 / 25$ when $B = 1$ and $M Q < 16169 T^2 / 40000$ when $B = 2$ (both $< T^2$). Writing $M_0 = M / (2^f 5^F)$ and $Q_0 = Q / (2^{d_2} 5^{d_5})$, we have $L \le M_0 Q_0$, while integrality of $S$ gives $\kappa_2 \ge -2(e + f)$ and $\kappa_5 \ge -2 F$. Thus
 
-于是 \(B=1\) 时 \(M<2T/5\)，\(B=2\) 时 \(M<37T/200\)。
-因此分别有 \(MQ<14T^2/25\)、\(MQ<16169T^2/40000\)，都小于
-\(T^2\)。写 \(M_0=M/(2^f5^F),Q_0=Q/(2^{d_2}5^{d_5})\)，则
-\(L\le M_0Q_0\)。因为 \(S\) 是正整数，
-\(\kappa_2\ge-2(e+f),\kappa_5\ge-2F\)，两个减 gap 阈值满足
-
-```math
+$$
 \begin{aligned}
-L^3 2^{d_2+4-\kappa_2}5^{3d_5}
-&\le\frac{16\,2^{2e}M^3Q^3}{2^{f+2d_2}5^{3F}}
-\le16B^2(MQ)^3<K_B T^6,\\
-L^3 2^{3d_2}5^{d_5-\kappa_5}
-&\le\frac{M^3Q^3}{2^{3f}5^{F+2d_5}}
-\le(MQ)^3<T^6,
+L^3 \cdot 2^{d_2 + 4 - \kappa_2} 5^{3 d_5} &\le \frac{16 \cdot 2^{2e} M^3 Q^3}{2^{f + 2 d_2} 5^{3 F}} \le 16 B^2 (M Q)^3 < K_B T^6, \\
+L^3 \cdot 2^{3 d_2} 5^{d_5 - \kappa_5} &\le \frac{M^3 Q^3}{2^{3f} 5^{F + 2 d_5}} \le (M Q)^3 < T^6,
 \end{aligned}
-```
+$$
 
-其中
+with $K_1 = 16(14/25)^3 = 43904/15625 < 4$ and $K_2 = 64(16169/40000)^3 = 4227167754809/10^{12} < 2^{42}/10^{12}$.
 
-```math
-K_1=16(14/25)^3=43904/15625<4,\qquad
-K_2=64(16169/40000)^3=4227167754809/10^{12}<2^{42}/10^{12}.
-```
+In the remaining cases: $g \le d_2 - c_2$ gives $2^m < 2 L 2^{d_2 - c_2} 5^{d_5} \le M Q < T^2$; $J \le d_5 - c_5$ gives $5^m < L 2^{d_2} 5^{d_5 - c_5} \le M Q < T^2$; dyadic plus-gap with $J = 0$ gives $5^m < L 2^{d_2} \le M Q < T^2$; odd tails satisfy $m \le 6$; and $2$-adic second dominance gives $2^m < T$.
 
-二进临界类 \(g\le d_2-c_2\) 时，\(J\le m+d_5\) 与尾窗直接给
-\(2^m<2L2^{d_2-c_2}5^{d_5}\le MQ<T^2\)。五进临界类
-\(J\le d_5-c_5\) 时，尾二进主导的 G04 给
-\(g\le m+d_2-1\)，因此
-\(5^m<L2^{d_2}5^{d_5-c_5}\le MQ<T^2\)。二进加 gap 且
-\(J=0\) 时同样有 \(5^m<L2^{d_2}\le MQ<T^2\)。奇尾仍为
-\(m\le6\)；第二分母二进主导有 \(m\le f-d_2-2\)，故
-\(2^m<T\)。这些类及两个减 gap 已穷尽全部允许组合。
+Now suppose $m \ge 10 n + 1$. With $\rho = 2^{20} / 10^6 > 1$, we get $2^{2m} \ge 4 \rho^n T^6$, which exceeds $4 T^6 > K_1 T^6$ for $B = 1$ and is at least $4 \rho^2 T^6 = 2^{42} T^6 / 10^{12} > K_2 T^6$ for $B = 2, n \ge 2$ (with $5^{2m}$ even larger), contradicting both minus-gap thresholds. Likewise $2^m \ge 2 \cdot 2^{10n} > 2 T^3 > T^2$ contradicts every remaining case. Hence $m \le 10 n$. $\square$
 
-若 \(m\ge10n+1\)，令 \(\rho=2^{20}/10^6>1\)，则
-\(2^{2m}\ge4\rho^nT^6\)。当 \(B=1\)，这大于 \(4T^6>K_1T^6\)；
-当 \(B=2,n\ge2\)，这至少为 \(4\rho^2T^6=2^{42}T^6/10^{12}
->K_2T^6\)。五的对应幂更大，故两个减 gap 均矛盾。另有
-\(2^m\ge2\cdot2^{10n}>2T^3>T^2\)，也排除两个临界类及
-五进单位尾类；奇尾与第二分母主导的界同样不可能。于是
-\(m\le10n\)。这是一条覆盖无界 \(n\) 的相对界，未给 \(n\) 的
-绝对上界，不能据此称候选总集合有限。
+---
 
-#### 后两分母五进单位时的更强界
+### Stronger Relative Bound When $5 \nmid b_2 b_3$
 
-若 \(F=J=0\)，则 \(M,b_3,B,\beta,q\) 都是五进单位，其中
-\(q=\operatorname{lcm}(B,M,b_3)\)、\(H=q\alpha/\beta\)、
-\(y_3=qa_3/b_3\) 均为五进整数。原 word 给
+When $F = J = 0$, every parameter $M, b_3, B, \beta, q = \operatorname{lcm}(B, M, b_3)$ is a $5$-adic unit, and $H = q \alpha / \beta$, $y_3 = q a_3 / b_3$ are $5$-adic integers. The gap equation
 
-```math
-H-y_3=\frac{qU(b_3C_0-Qa_3)}{\beta b_3},
-```
+$$
+H - y_3 = \frac{q U (b_3 C_0 - Q a_3)}{\beta b_3}
+$$
 
-所以 \(v_5(H-y_3)\ge m\)；\(H+y_3\) 为五进整数，球面恒等式给
+forces $v_5(H - y_3) \ge m$, while $v_5(H + y_3) \ge 0$, so $5^m \mid (y_1^2 + y_2^2)$ gives
 
-```math
-\boxed{m\le v_5(S)=v_5((AM)^2+(BN)^2).}
-```
+$$
+\boxed{m \le v_5(S) = v_5\bigl((A M)^2 + (B N)^2\bigr).}
+$$
 
-这一步不要求 \(H,y_3\) 是单位，不要求两个五进单位相加进位，
-也不将同源 word/sphere 条件重复计为预算。原 word 是前缀比值
-\(C_0/Q\) 与 \(a_3/b_3\) 的正权平均，而半径 \(R>a_3/b_3\)，
-故 \(C_0/Q>R>A/B\)。交叉相乘得
+Because $\alpha / \beta = \mathcal{R} > a_3 / b_3$ is a positive weighted average of $C_0 / Q$ and $a_3 / b_3$, we have $C_0 / Q > \mathcal{R} > A / B$, which cross-multiplies to
 
-```math
-\boxed{AM<10BN.}
-```
+$$
+\boxed{A M < 10 B N.}
+$$
 
-于是 \(S<101B^2N^2<101B^2T^2/100\le101T^2/25<5T^2\)。若
-\(m\ge3n+1\)，则 \(5^m\ge5\cdot125^n>5\cdot100^n=5T^2>S\)，
-与 \(5^m\mid S\) 矛盾。因此进一步有
+Hence $S < 101 B^2 N^2 < 101 B^2 T^2 / 100 \le 101 T^2 / 25 < 5 T^2$. If $m \ge 3n + 1$, then $5^m \ge 5 \cdot 125^n > 5 \cdot 100^n = 5 T^2 > S$, contradicting $5^m \mid S$. Therefore
 
-```math
-\boxed{F=J=0\quad\Longrightarrow\quad m_3\le3m_2.}
-```
+$$
+\boxed{F = J = 0 \implies m_3 \le 3 m_2.}
+$$
 
-特别是三位尾且 \(5\nmid b_2b_3\) 的剩余候选须满足 \(125\mid S\)，成为进一步过滤原前缀的同源条件。
+In particular, every $3$-digit tail candidate with $5 \nmid b_2 b_3$ must satisfy $125 \mid (A M)^2 + (B N)^2$.
+
+---
 
 <a id="a2-g11"></a>
-### A2-G11　非十进制共同支持与原标签锁
+## A2-G11. Non-Decimal Common Support and Exact Tag–Word Factorization
 
-**状态：已严格完成。** 对全部 A2，后两分母共有的非 2、5 素幂必须同深且素因子均为 \(1\pmod4\)；尾分母其余非十进制部分整除原标签的 \(k+cU\)。
+Dependencies: [A2-G01](#a2-g01), [A2-G02](#a2-g02), [C02](common.md#c02), [C04](common.md#c04).
 
-依赖：[A2-G01](#a2-g01)、[A2-G02](#a2-g02)、[C02](common.md#c02)、[C04](common.md#c04)。
+Retain $B \in \lbrace 1, 2 \rbrace$, $T = 10^{m_2}$, $U = 10^{m_3}$, $M = b_2$, $b = b_3$. Suppose $p \notin \lbrace 2, 5 \rbrace$ divides both $M$ and $b$, with valuations $f_p, g_p > 0$. Since $B T U + b$ and $(B T + M)U$ are $p$-adic units, [C04](common.md#c04) applied to $b_2$ and $b_3$ yields $f_p \le g_p$ and $g_p \le f_p$, forcing exact equal depth:
 
-仍用 \(B\in\{1,2\},T=10^{m_2},U=10^{m_3},M=b_2,b=b_3\)。
-设 \(p\ne2,5\) 同时整除 \(M,b\)，记两深度 \(f_p,g_p>0\)。
-\(BTU+b\) 与 \((BT+M)U\) 都是 \(p\)-单位。C04 的第二、第三
-分母完整整除分别给 \(f_p\le g_p\) 与 \(g_p\le f_p\)，故
+$$
+\boxed{v_p(M) = v_p(b).}
+$$
 
-```math
-\boxed{v_p(M)=v_p(b).}
-```
+Then $\beta = (B T + M)U + b$ is also a $p$-adic unit, $v_p(q) = f_p = g_p$, $p \mid H$ and $p \mid y_1$, while $y_2, y_3$ are $p$-adic units. Reducing the integer sphere modulo $p$ gives $y_2^2 + y_3^2 \equiv 0 \pmod{p}$, forcing
 
-此时 \(\beta=(BT+M)U+b\) 也是 \(p\)-单位。对
-\(q=\operatorname{lcm}(B,M,b)\)，\(v_p(q)=f_p=g_p\)；
-\(H=q\alpha/\beta\) 与 \(y_1=qA/B\) 都含 \(p\)，而原逐块既约
-保证 \(y_2=qN/M,y_3=qa/b\) 都为单位。整数球面模 \(p\) 给
-\(y_2^2+y_3^2=0\)，故 \(-1\) 为模 \(p\) 的平方。于是
+$$
+\boxed{p \mid \gcd(M, b),\; p \notin \lbrace 2, 5 \rbrace \implies p \equiv 1 \pmod{4}.}
+$$
 
-```math
-\boxed{p\mid\gcd(M,b),\ p\ne2,5\quad\Longrightarrow\quad p\equiv1\pmod4.}
-```
+Put $c = \gcd(M, b)$, and let $c\sb*$ and $b\sb*$ denote the $\lbrace 2, 5 \rbrace$-free parts of $c$ and $b$. Then $c\sb*$ is a unitary divisor of $b\sb*$ composed entirely of primes $p \equiv 1 \pmod{4}$:
 
-令 \(c=\gcd(M,b)\)，\(c_*\) 为 \(c\) 去掉全部 2、5 的部分，
-\(b_*\) 为 \(b\) 的相应部分。上面的同深结论意味着每个非十进制
-素幂或完整进入 \(c_*\)，或完全不进入；所以
+$$
+\boxed{c_{\ast} \mid b_{\ast}, \qquad \gcd(c_{\ast}, b_{\ast} / c_{\ast}) = 1, \qquad p \mid c_{\ast} \implies p \equiv 1 \pmod{4}.}
+$$
 
-```math
-\boxed{c_*\mid b_*,\quad\gcd(c_*,b_*/c_*)=1,\quad
-\text{每个 }p\mid c_*\text{ 均为 }1\pmod4.}
-```
+Since $B \mid b$ holds across all $A_2$ candidates (via [A2-G02](#a2-g02) when $B = 2$), [C04](common.md#c04) gives $M/c \mid B T U + b$. Defining $k = c(B T U + b)/M$ and $b_0 = b_* / c_*$, each $p \mid b_0$ has $p \nmid M$, so [C04](common.md#c04) gives $p^{v_p(b_0)} \mid B T + M$. Substituting into the exact identity
 
-G02 在 \(B=2\) 时排除了奇尾，因此全部原候选都有 \(B\mid b\)。
-C04 给 \(M\mid\operatorname{lcm}(b,BTU+b)\)，从而
-\(M/c\mid BTU+b\)，定义原整数标签
-\(k=c(BTU+b)/M\)。设 \(b_0=b_*/c_*\)。对每个 \(p\mid b_0\)，
-\(v_p(M)=0\)，C04 的第三整除给 \(p^{v_p(b_0)}\mid BT+M\)。
-又有原恒等式
+$$
+k(B T + M) = B(k + c U) T + c b
+$$
 
-```math
-k(BT+M)=B(k+cU)T+cb.
-```
+with $\gcd(B T, b_0) = 1$ and $b_0 \mid b$ establishes the prime-power tag lock
 
-\(B,T\) 是模 \(b_0\) 的单位，\(b_0\mid b\)，故得到完整素幂锁
+$$
+\boxed{b_0 \mid k + c U.}
+$$
 
-```math
-\boxed{b_0\mid k+cU.}
-```
+Moreover, $q = M b / c$ and $\beta = (k + c U) M / c$, so radius integrality on [C02](common.md#c02) gives
 
-它与球面判别式、原整数性仍属于同一原 word/sphere 系统，没有
-产生独立高度预算。尤其奇尾且 \(5\nmid b\) 时，\(c\) 是 \(b\)
-的 unitary divisor，且共同素数全为 \(1\pmod4\)；即使满足这些
-限制，仍必须恢复原第二分子和既约性，不能把标签允许点视为原解。
+$$
+\boxed{H = \frac{b \alpha}{k + c U} \in \mathbb{Z}, \qquad k + c U \mid b \alpha.}
+$$
 
-原半径整性还把该支持锁接回原分子拼接。因为 \(B\mid b\)，
-\(q=Mb/c\)，而原分母标签给 \(\beta=(k+cU)M/c\)。C02 的整数
-半径因此为
+When $b_3$ is odd and $5 \nmid b$ (so $B = 1$, $b_2$ odd, and by [C04](common.md#c04) also $5 \nmid M$), $c$, $b/c$, and $k$ are coprime to $10$, and $\gcd(k, c) = 1$ implies $\gcd(k + c U, c) = 1$. Writing $b = c b_0$ and $k + c U = b_0 \ell$ gives the exact numerator congruence
 
-```math
-\boxed{H=\frac{b\alpha}{k+cU}\in\mathbf Z,\qquad k+cU\mid b\alpha.}
-```
+$$
+\boxed{\ell \mid \alpha = A T U + 10 U N + a, \qquad N \equiv -(A T U + a)(10 U)^{-1} \pmod{\ell},}
+$$
 
-特别在奇尾且 \(5\nmid b\) 时，G02 给 \(B=1\) 及两个后分母奇；
-C04 的 \(M\mid\operatorname{lcm}(b,UT+b)\) 又给 \(5\nmid M\)，
-因为右端两个数都是五进单位。因此 \(c,b/c,k\) 都为十进制单位，
-G11 同深结论及 \(UT+b\) 在共同素数上为单位给
-\(\gcd(k,c)=1\)，故 \(\gcd(k+cU,c)=1\)。写
-\(b=c b_0,k+cU=b_0\ell\)，则
+and putting $V = M/c$ yields $q = c V b_0$ with $\gcd(H, q) = c$, so the reduced denominator of $\mathcal{R} = \alpha/\beta$ equals $V b_0$ while $\beta = b_0 \ell V$, giving the exact concatenation word GCD:
 
-```math
-\boxed{\ell\mid\alpha=ATU+10UN+a,\qquad
-N\equiv-(ATU+a)(10U)^{-1}\pmod\ell.}
-```
+$$
+\boxed{\gcd(\alpha, \beta) = \ell = \frac{k + c U}{b / c}, \qquad \gcd\left(\frac{\alpha}{\ell}, V b_0\right) = 1.}
+$$
 
-这里 \(\ell\) 也是十进制单位；模逆存在。给出的只是原第二分子的
-一个剩余类，未宣称该类有合法位数与既约恢复，也未把半径整性作为
-独立预算。完全共同支持 \(c=b\) 时仍有 \(\ell=k+bU\mid\alpha\)，
-所以该剩余类不能从证书中删去。
+In the fixed-prefix notation of [A2-G10](#a2-g10), $\gcd(M_0, Q_0) = 1$ because any common prime $p \notin \lbrace 2, 5 \rbrace$ would divide $Q - M = B T$, impossible. Hence the $\lbrace 2, 5 \rbrace$-free tail divisor $C \mid L = M_0 Q_0$ factors uniquely as $C = C_M C_Q$ with $C_M = \gcd(C, M_0)$, $C_Q = C / C_M \mid Q_0$, $\gcd(C_M, M_0 / C_M) = 1$, and every prime factor of $C_M$ congruent to $1 \pmod{4}$.
 
-奇尾五进单位时，上述 word 因子还是**精确**的拼接 gcd。令
-\(V=M/c,b_0=b/c\)。同深结论给 \(\gcd(V,b)=1\)，且
-\(\gcd(c,b_0)=1\)，故 \(q=cVb_0\)。对任何 \(p\mid q\)：
-
-- 若 \(p\mid c\)，原 \(\beta\) 为单位，故
-  \(v_p(H)=v_p(q)+v_p(\alpha)\ge v_p(q)=v_p(c)\)。
-- 若 \(p\mid Vb_0\)，该素数只出现在一个后分母中，那个 sphere
-  坐标为单位，另外两个含 \(p\)，所以 \(H^2\) 为单位，\(H\) 也为单位。
-
-这里所有素数均不为 2、5，首分母为 1；两类穷尽 \(q\) 的支持，
-并在第一类保留了完整素幂。因此
-
-```math
-\gcd(H,q)=c,\qquad
-\operatorname{den}_{\rm reduced}(R)=q/c=Vb_0.
-```
-
-又 \(\beta=(k+cU)V=b_0\ell V\)。原 \(R=\alpha/\beta\) 的既约
-分母恰为 \(Vb_0\)，故
-
-```math
-\boxed{\gcd(\alpha,\beta)=\ell=\frac{k+cU}{b/c},\qquad
-\gcd(\alpha/\ell,Vb_0)=1.}
-```
-
-这给原 word 的完整约分因子，没有变更三个块的 cut 或逐块既约性。
-它仍是原候选必须满足的条件，不提供 \(m_2\) 的绝对界，也不排除
-\(c=b\) 的完全共同支持类。
-
-固定原前两块时，G10 的 \(M_0,Q_0\) 还满足
-\(\gcd(M_0,Q_0)=1\)：任何共有素数不为 2、5，却会整除
-\(Q-M=BT\)，矛盾。因此非十进制支持不是两个重叠预算，而有唯一分解
-
-```math
-L=M_0Q_0,\qquad C=C_M C_Q,\quad
-C_M\mid M_0,\ C_Q\mid Q_0,\quad\gcd(C_M,C_Q)=1.
-```
-
-具体取 \(C_M=\gcd(C,M_0)\)，\(C_Q=C/C_M\)。同深结论强迫
-\(C_M\) 的每个素幂都是 \(M_0\) 中的完整素幂，所以
-\(\gcd(C_M,M_0/C_M)=1\)，且其素数全为 \(1\pmod4\)。
-\(C_Q\) 仍是 \(Q_0\) 的任意因子，没有排除其更深或不完全幂次。
-这是完整必要支持分解；满足该分解的分母仍不一定有原分子恢复。
+---
 
 <a id="a2-g17"></a>
-### A2-G17　固定尾长的有效前缀界
+## A2-G17. Effective Prefix Bound at Fixed Tail Length
 
-**状态：已严格完成。** 任意原始 A2 候选均满足
-\(m_2<10^{100000+32400m_3}\)，将固定尾长的 A2（包含全部分母为奇的奇尾情形，$m_2 < 10^{294400}$）化为有效有限集合。
+Dependencies: [A2-G01](#a2-g01), [A2-G06](#a2-g06), [A2-G09](#a2-g09), [C11](common.md#c11), and [Bérczes, Evertse, and Győry, Theorem 2.2](https://arxiv.org/pdf/1301.7168#page=4).
 
-依赖：[A2-G01](#a2-g01)、[A2-G06](#a2-g06)、[A2-G09](#a2-g09)、
-[C11](common.md#c11)。外部输入是
-[Bérczes、Evertse 与 Győry，Theorem 2.2](https://arxiv.org/pdf/1301.7168#page=4)。
+Every $A_2$ candidate satisfies
 
-#### 将固定系数的平方判别式变成三次方程
+$$
+\boxed{m_2 < 10^{100000 + 32400 m_3},}
+$$
 
-设 \(P(T)=p_2T^2+p_1T+p_0\in\mathbf Z[T]\)。允许两种情形：
-二次且判别式非零，或一次且常数项非零。若 \(T=10^m\) 且
-\(P(T)=Y^2\)，按下列三种情形构造 \(f(x)=b_0 y^2\)。
+making $A_2$ effectively finite at every fixed tail length $m_3$ (and yielding $m_2 < 10^{294400}$ uniformly across all odd tails via $m_3 \le 6$).
 
-1. \(p_2p_0\ne0\)。取 \(m=2n+e\)、\(e\in\{0,1\}\)，令
-   \(x=T\)、\(y=10^nY\)、\(b_0=10^e\)、\(f(x)=xP(x)\)。二次因子
-   判别式非零且常数项非零，故三次式无重根。
-2. \(p_2\ne0,p_0=0\)。非零判别式给 \(p_1\ne0\)。写
-   \(m=6n+e\)、\(0\le e<6\)。因 \(10^{6n}\mid Y^2\)，可取整数
-   \(y=Y/10^{3n}\)、\(x=10^{2n}\)、\(b_0=1\)，得到
-   \(f(x)=10^{2e}p_2x^3+10^e p_1\)。首项与常数项均非零，故无重根。
-3. \(p_2=0,p_1p_0\ne0\)。写 \(m=3n+e\)、\(0\le e<3\)。取
-   \(x=10^n\)、\(y=Y\)、\(b_0=1\)，得到
-   \(f(x)=10^e p_1x^3+p_0\)。同样无重根。
+### Reduction to Fixed-Coefficient Cubic Hyperelliptic Equations
 
-对每个分式，设 \(H_0\) 是 1、\(|b_0|\) 和 \(f\) 的各整数系数绝对值
-的最大值。上述定理用于 \(K=\mathbf Q\)、\(S=\{\infty\}\)、次数 3，给
+Let $P(T) = p_2 T^2 + p_1 T + p_0 \in \mathbb{Z}[T]$ satisfy either $p_2 \neq 0, p_1^2 - 4 p_2 p_0 \neq 0$ or $p_2 = 0, p_1 p_0 \neq 0$. Whenever $T = 10^m$ satisfies $P(T) = Y^2$ with $Y \in \mathbb{Z}$, transform into $f(x) = b_0 y^2$ in three cases:
+1. **$p_2 p_0 \neq 0$.** Write $m = 2n + e$ ($e \in \lbrace 0, 1 \rbrace$), set $x = T$, $y = 10^n Y$, $b_0 = 10^e$, and $f(x) = x P(x)$ (distinct roots since $P$ has nonzero constant term and nonzero discriminant).
+2. **$p_2 \neq 0, p_0 = 0$.** Nonzero discriminant gives $p_1 \neq 0$. Write $m = 6n + e$ ($0 \le e < 6$); since $10^{6n} \mid Y^2$, take integers $y = Y / 10^{3n}$, $x = 10^{2n}$, $b_0 = 1$, giving $f(x) = 10^{2e} p_2 x^3 + 10^e p_1$.
+3. **$p_2 = 0, p_1 p_0 \neq 0$.** Write $m = 3n + e$ ($0 \le e < 3$), set $x = 10^n$, $y = Y$, $b_0 = 1$, giving $f(x) = 10^e p_1 x^3 + p_0$.
 
-```math
-\log x\le 12^{212\cdot 3^4} H_0^{50\cdot 3^4}=12^{17172}H_0^{4050}.
-```
+In each case $f(x)$ is a cubic polynomial without repeated roots. Let $H_0$ be the maximum of $1$, $\lvert b_0 \rvert$, and the absolute values of the integer coefficients of $f$. Applying [Bérczes, Evertse, and Győry, Theorem 2.2](https://arxiv.org/pdf/1301.7168#page=4) with $K = \mathbb{Q}$, $S = \lbrace \infty \rbrace$, and degree $3$ yields
 
-这里 \(x\ge1\)，其对数高度为自然对数 \(\log x\)。若 \(Y=0\)，同一
-上界也可直接由根界 \(x\le1+H_0\) 得到。三种代换均有
-\(m\le 3\log_{10}x+5\le 3\log x+5\)。这是每个标签的有效界。
+$$
+\log x \le 12^{212 \cdot 3^4} H_0^{50 \cdot 3^4} = 12^{17172} H_0^{4050}
+$$
 
-#### 对每个尾长统一控制系数
+(with $Y = 0$ already bounded by $x \le 1 + H_0$), and in all three substitutions $m \le 3 \log_{10} x + 5 \le 3 \log x + 5$.
 
-沿用 G09 的记号，取 \(U=10^{m_3}\)、\(T=10^{m_2}\)、
-\((A,B,b,a)=(a_1,b_1,b_3,a_3)\)，并设 \(c=\gcd(b_2,b)\)。原标签及
-恢复分母为
+---
 
-```math
-k=\frac{c(BUT+b)}{b_2},\quad
-M(T)=\frac{c(BUT+b)}{k},\quad
-h=(k+cU)^2-(10cU)^2.
-```
+### Uniform Coefficient Bound in Terms of $U = 10^{m_3}$
 
-G09 的平方条件 \(P(M)=(AkM+j)^2-hCM^2\) 可乘整数平方
-\((bk/c)^2\) 清除分母。代入 \(j=c(Ba-Ab)\)、\(C=A^2+B^2a^2/b^2\)，
-所得整数多项式为
+With the notation of [A2-G09](#a2-g09), clear the denominator $(b k / c)^2$ from $P(M)$ to obtain the integer polynomial
 
-```math
-P_*(T)=(bkB)^2(AUT+a)^2-
-  h(A^2b^2+B^2a^2)(BUT+b)^2.
-```
+$$
+P_{\ast}(T) = (b k B)^2 (A U T + a)^2 - h(A^2 b^2 + B^2 a^2)(B U T + b)^2,
+$$
 
-原解强迫 \(P_*(T)\) 是有理平方，因此是整数平方。G09 证明了二次
-情形的判别式非零；若最高次退化，可能有解的线性情形有非零常数项。
-非零的缩放和斜率保证这些性质在 \(P_*\) 中保持。
+which takes integer square values at any original solution and inherits the non-degeneracy conditions verified in [A2-G09](#a2-g09). Using [A2-G01](#a2-g01) and [A2-G09](#a2-g09), we have $A \le 13$, $B \le 2$, $b < U$, $a < 2 U$, $c \le b$, and $k < 21 U^2$, giving $\lvert h \rvert < 484 U^4$, $(b k B)^2 < 1764 U^6$, and $A^2 b^2 + B^2 a^2 < 185 U^2$. Coefficients of $(A U T + a)^2$ and $(B U T + b)^2$ are at most $169 U^2$ and $4 U^2$, respectively, so every coefficient of $P_*$ has absolute value strictly below $(1764 \cdot 169 + 484 \cdot 185 \cdot 4) U^8 < 10^6 U^8$. The maximum scaling among the three substitutions is $10^{10}$, giving $H_0 \le 10^{16} U^8$. Hence
 
-由 G01/G09，\(A\le13,B\le2,b<U,a<2U,c\le b,k<21U^2\)，所以
-\(|h|<484U^4\)、\((bkB)^2<1764U^6\)、\(A^2b^2+B^2a^2<185U^2\)。
-平方 \((AUT+a)^2\) 与 \((BUT+b)^2\) 的各个系数分别至多
-\(169U^2\) 与 \(4U^2\)。因此 \(P_*\) 的各个系数绝对值小于
-\((1764\cdot169+484\cdot185\cdot4)U^8<10^6U^8\)。前三种代换中的
-最大放大为 \(10^{10}\)，故 \(H_0\le10^{16}U^8\)。代入得到
+$$
+m_2 \le 3 \cdot 12^{17172} (10^{16} U^8)^{4050} + 5 < 10^{100000 + 32400 m_3}.
+$$
 
-```math
-m_2\le 3\cdot12^{17172}(10^{16}U^8)^{4050}+5
-<10^{100000+32400m_3}.
-```
+Since every odd tail has $m_3 \le 6$ by [A2-G06](#a2-g06), all odd-tail $A_2$ candidates satisfy $m_2 < 10^{294400}$.
 
-由 G06，奇尾全部满足 \(m_3\le6\)，故奇尾统一有
-\(m_2<10^{294400}\)。固定尾长时可按 G09 遍历原标签和有界指数，
-精确求第二分子的整数根，再验证真实位数、既约性及原方程。也可在
-所得 \((m_2,m_3)\) 范围内直接使用 C11。对越来越长的偶尾，此界
-随尾长增长，尚不足以关闭 A2 的无界部分。
+---
 
 <a id="a2-g21"></a>
-### A2-G21　尾二进单位锁与光滑第二分母的完整子域
+## A2-G21. Tail Dyadic Unit Lock and Complete Closure of Smooth Second Denominators
 
-**状态：已严格完成。** 任意 A2，若 \(b_2\) 只含素因子 2、5，且
-\(b_3\) 去掉全部 2、5 因子后的部分 \(C\equiv1\pmod4\)，则无原解。
-特别地，两个后分母都只含素因子 2、5 的整个无界子域为空。
+Dependencies: [A2-G01](#a2-g01), [A2-G02](#a2-g02), [A2-G04](#a2-g04), [A2-G05](#a2-g05), [A2-G10](#a2-g10), [C02](common.md#c02), [A2-G12](a2-special-denominators.md#a2-g12), [A2-G14](a2-special-denominators.md#a2-g14), together with the exhaustive finite certificates for $m_3 \in \lbrace 1, 2 \rbrace$ and $m_2 \in \lbrace 2, 3, 4 \rbrace$.
 
-更一般地，若 \(v_5(b_2)>m_2\)，则奇尾无原解，偶尾必须满足两个后分母
-的非十进制部分模 4 相反。若 \(v_2(b_2)\ge m_2+v_2(b_1)+2\)，尾分母
-的非十进制部分必须为 \(3\pmod4\)。
+We prove four global structural theorems closing smooth second denominators:
+1. If $b_2$ is $\lbrace 2, 5 \rbrace$-smooth and the $\lbrace 2, 5 \rbrace$-free part $C$ of $b_3$ satisfies $C \equiv 1 \pmod{4}$, then no $A_2$ solution exists. In particular, the entire unbounded subdomain in which both $b_2$ and $b_3$ are $\lbrace 2, 5 \rbrace$-smooth is empty.
+2. If $v_5(b_2) > m_2$, no odd-tail solution exists, and every even-tail solution requires the non-decimal parts of $b_2$ and $b_3$ to lie in opposite residue classes modulo $4$.
+3. If $v_2(b_2) \ge m_2 + v_2(b_1) + 2$, the non-decimal part of $b_3$ must satisfy $C \equiv 3 \pmod{4}$.
 
-依赖：[A2-G01](#a2-g01)、[A2-G02](#a2-g02)、[A2-G04](#a2-g04)、
-[A2-G05](#a2-g05)、[A2-G10](#a2-g10)、[C02](common.md#c02)、
-[A2-G12](a2-special-denominators.md#a2-g12)、[A2-G14](a2-special-denominators.md#a2-g14)、
-$m_3=1$ 有限证书、$m_3=2$ 有限证书、
-$m_2=2$ 有限证书、$m_2\in\{3,4\}$ 有限证书。
+### Dyadic Unit Lock Under Tail Dominance
 
-#### 尾主导的二进单位条件
+By the $m_3 \in \lbrace 1, 2 \rbrace$ certificates we may assume $m_3 \ge 3$. Put $A, B, N, M, a, b$ for $a_1, b_1, a_2, b_2, a_3, b_3$, $T = 10^{m_2}$, $U = 10^{m_3}$, $Q = B T + M$, $C_0 = A T + 10 N$, $e = v_2(B)$, $f = v_2(M)$, $g = v_2(b)$, $d_2 = v_2(Q)$, and let $Q_0, C$ be the $\lbrace 2, 5 \rbrace$-free parts of $Q, b$.
 
-由 $m_3\in\{1,2\}$ 有限证书 可取尾长至少三位。沿用 \(A,B,N,M,a,b,T,U,Q,C_0\) 分别表示第一分子分母、第二分子分母、
-第三分子分母、\(10^{m_2},10^{m_3},BT+M,AT+10N\)。令
-\(e=v_2(B),f=v_2(M),g=v_2(b),d_2=v_2(Q)\)，并令 \(Q_0,C\) 分别是
-\(Q,b\) 去除 2、5 的部分。设尾分母独占二进最大深度，且 \(g>d_2\)。
-由 G04，\(H\) 和 \(y_3=(q/b)a\) 均奇，\(v_2(\beta)=g\)。令
+Suppose $b$ uniquely dominates the $2$-adic depth and $g > d_2$. By [A2-G04](#a2-g04), $H$ and $y_3 = (q/b)a$ are odd and $v_2(\beta) = g$. Define
 
-```math
-\delta=v_2(H-y_3)=m_3+d_2-g,\qquad
-\frac{QU}{b}=2^\delta\rho,\qquad \rho\equiv Q_0/C\pmod4.
-```
+$$
+\delta = v_2(H - y_3) = m_3 + d_2 - g, \qquad \frac{Q U}{b} = 2^{\delta} \rho, \qquad \rho \equiv \frac{Q_0}{C} \pmod{4}
+$$
 
-这里 \(\rho\) 是二进单位，因为剔除 2 后余下的 5 幂在模 4 为 1。
-设 \(\sigma=v_2(y_1^2+y_2^2)\)。如果 \(\rho\equiv1\pmod4\)，则必有
-\(\sigma=3\)：
+(since odd powers of $5$ are $1 \pmod{4}$). Set $\sigma = v_2(y_1^2 + y_2^2)$. We claim that if $\rho \equiv 1 \pmod{4}$, then $\sigma = 3$:
+- When $\delta = 1$, set $V = q/b$ ($2$-adic unit). The word identity gives $(\beta/b)(H + y_3) = V U C_0 + 2 V a(1 + \rho)$. Since $m_3 + 1 \ge 3$ and $1 + \rho \equiv 2 \pmod{4}$, the first term has valuation at least $3$ and the second exact valuation $2$, giving $v_2(H + y_3) = 2$, so $\sigma = 1 + 2 = 3$.
+- When $\delta = 2$, $v_2(H + y_3) = 1$, giving $\sigma = 2 + 1 = 3$.
+- If $\delta \ge 3$, put $K = (H - y_3)/2^{\delta}$. The minus-gap equation gives $(\beta/b)K = V U C_0 / 2^{\delta} - V \rho a$. Here $v_2(V U C_0 / 2^{\delta}) \ge g - d_2 + 1 \ge 2$, forcing $K y_3 \equiv -\rho \pmod{4}$. Yet $(y_1^2 + y_2^2) / 2^{\delta+1} = K(y_3 + 2^{\delta-1} K)$ is a $2$-adic odd unit equal to a sum of two integer squares divided by $2^{\delta+1}$, hence $\equiv 1 \pmod{4}$, forcing $\rho \equiv 3 \pmod{4}$, a contradiction.
 
-- \(\delta=1\) 时，置 \(V=q/b\)（二进单位）。原拼接给
-  \((\beta/b)(H+y_3)=VU C_0+2Va(1+\rho)\)。右侧第一项至少含
-  \(m_3+1\ge3\) 层，第二项恰两层，故 \(v_2(H+y_3)=2\)。
-- \(\delta=2\) 时，\(H+y_3\) 恰含一层，仍得 \(\sigma=3\)。
-- 若 \(\delta\ge3\)，记 \(K=(H-y_3)/2^\delta\)。原减 gap 式给
-  \((\beta/b)K=VU C_0/2^\delta-V\rho a\)。第一项至少有
-  \(g-d_2+1\ge2\) 层，故 \(K y_3\equiv-\rho\pmod4\)。另一方面，
-  \((y_1^2+y_2^2)/2^{\delta+1}=K(y_3+2^{\delta-1}K)\) 是两个整数平方之和
-  的二进奇单位，必为 \(1\pmod4\)。于是 \(\rho\equiv3\pmod4\)，矛盾。
+Now $\sigma = 3$ forces both prefix sphere coordinates to have exact valuation $1$ (sums of two squares of unequal valuation have even total valuation). Thus $g - e + v_2(A) = g - f + v_2(N) = 1$. Since tail dominance forbids $g = e$ and $g = f$, we get $g = e + 1 = f + 1$ with $A, N$ odd, hence $d_2 = f$ and $\delta = m_3 - 1 \le 2$, forcing $m_3 \le 3$.
 
-\(\sigma=3\) 要求两个前缀球坐标都恰含一层，因为不同深度的平方和
-赋值为偶数。故 \(g-e+v_2(A)=g-f+v_2(N)=1\)。尾分母独占最高层
-使 \(g=e+1=f+1\)、\(A,N\) 均奇。此时 \(d_2=f\)，所以
-\(\delta=m_3-1\le2\)。也就是说，该单位类只能留下三位尾及其已知的短尾。
+---
 
-#### 第二分母五进过深
+### Overly $5$-Adically Deep Second Denominators
 
-令 \(n=m_2\)、\(m=m_3\)、\(F=v_5(M)=n+L\)，其中 \(L\ge1\)。由
-\(M<10^n\) 得 \(2^{n-f}>5^L\)，特别地 \(n-f\ge3\)。故 \(d_2=f\)，
-第二分母不能二进主导。写 \(M_0\) 为 \(M\) 的非十进制部分，则
+Write $n = m_2$, $m = m_3$, and $F = v_5(M) = n + L$ with $L \ge 1$. Then $M < 10^n$ implies $2^{n - f} > 5^L$, so $n - f \ge 3$. Consequently $d_2 = f$ and $b_2$ cannot dominate $2$-adically. Letting $M_0$ be the $\lbrace 2, 5 \rbrace$-free part of $M$,
 
-```math
-Q_0=B2^{n-f}+M_0 5^L\equiv M_0\pmod4.
-```
+$$
+Q_0 = B \cdot 2^{n - f} + M_0 \cdot 5^L \equiv M_0 \pmod{4}.
+$$
 
-若尾分母为偶数且 \(M_0\equiv C\pmod4\)，上一段适用，给 \(m\le3\)。
-但 G05 要求 \(v_5(b)>F>n\)，而 $m_2\in\{2,3,4\}$ 有限证书 已给 \(n\ge5\)，所以
-\(b\ge5^{n+2}>10^3\)，矛盾。
+- If $b$ is even and $M_0 \equiv C \pmod{4}$, then $\rho \equiv 1 \pmod{4}$ in the preceding argument gives $m \le 3$. By [A2-G05](#a2-g05), $v_5(b) > F > n$, and the $m_2 \in \lbrace 2, 3, 4 \rbrace$ certificates give $n \ge 5$, forcing $b \ge 5^{n+2} > 10^3$, impossible.
+- If $b$ is odd, [A2-G02](#a2-g02) gives $B = 1$, $f = 0$, and $m \le 6$. Write $J = v_5(b) = F + E$ with $E \ge 1$. Here $v_5(Q) = n$ and $v_5(C_0) = 1$, so the $5$-adic minus-gap has valuation $m + n - J = m - L - E$, while $v_5(y_1^2 + y_2^2) = 2 E$ (as $5 \nmid N$). If $m - L - E = 0$, then $J = m + n$, and $b < 10^m$ forces $5^n < 2^m$, contradicting $n \ge 5, m \le 6$. If $m - L - E > 0$, then $5 \nmid (H + y_3)$ forces $m - L - E = 2 E$, i.e., $m = 3 E + L \le 6$, forcing $E = 1$ and $L \in \lbrace 1, 2, 3 \rbrace$. Yet $b \ge 5^J = 5^{n + L + 1} \ge 5^{L + 6} > 10^{3 + L} = 10^m$, impossible.
 
-若尾分母为奇数，G02 给 \(B=1,f=0,m\le6\)。设 \(J=v_5(b)=F+E\)
-且 \(E\ge1\)。此时 \(q/b=V\) 是五进单位，且 \(V\le M_0\)。因为
-\(v_5(Q)=n\)、\(v_5(C_0)=1\)，原减 gap 的五进深度恰为
-\(m+n-J=m-L-E\)。球面余项恰含 \(2E\) 层，因为第二分子是五进单位。
-若减 gap 深度为零，\(J=m+n\)，而 \(b<10^m\) 给 \(5^n<2^m\)，与
-\(n\ge5,m\le6\) 矛盾。若减 gap 深度为正，加 gap 为单位，故
-\(m=3E+L\)。由 \(m\le6\) 得 \(E=1\)、\(L\in\{1,2,3\}\)。然而
-\(b\ge5^{J}=5^{n+L+1}\ge5^{L+6}>10^{3+L}=10^m\)。这排除整个奇尾情形。
+---
 
-#### 第二分母二进过深及光滑子域
+### Overly $2$-Adically Deep Second Denominators and the Smooth Subdomain
 
-设 \(f=n+e+L\)、\(L\ge2\)，则 \(F<n\)，并且
-\(Q_0=5^{n-F}+2^L M_0\equiv1\pmod4\)。若第二分母二进主导，G05
-已给 \(C\equiv3\pmod4\)。若尾分母主导，则 \(g>f>d_2=n+e\)，由
-C05 的模 8 条件有 \(g-f\ge2\)。第二球坐标恰有 \(g-f\) 层，第一坐标
-层数更高，故 \(\sigma=2(g-f)\ge4\)。若 \(C\equiv1\pmod4\)，前述
-单位条件会给 \(\sigma=3\)，矛盾。
+Now suppose $f = n + e + L$ with $L \ge 2$. Then $F < n$ and $Q_0 = 5^{n - F} + 2^L M_0 \equiv 1 \pmod{4}$. If $b_2$ dominates $2$-adically, [A2-G05](#a2-g05) already forces $C \equiv 3 \pmod{4}$. If $b$ dominates $2$-adically, then $g > f > d_2 = n + e$, and [C05](common.md#c05) modulo $8$ requires $g - f \ge 2$, giving $\sigma = 2(g - f) \ge 4$; this forbids $C \equiv 1 \pmod{4}$, which would imply $\rho \equiv 1 \pmod{4}$ and hence $\sigma = 3$.
 
-现在取 \(M_0=1\)、\(C\equiv1\pmod4\)。若 \(f\le n+e\)、\(F\le n\)，
-则 \(M\mid B10^n\)，由 G12 排除。其余只可能为上述两个过深情形，
-或边界 \(f=n+e+1\)。边界下 \(M/T=2^{e+1}/5^{n-F}\)。G10 给
-\(B=1\) 时 \(1/10\le M/T<2/5\)，没有这种整指数的比值。\(B=2\) 时
-\(1/10\le M/T<37/200\)，只容许 \(n-F=2\)，即
-\(M=16\cdot10^{n-2}\)，而 G14 已排除这个完整情形。至此所述光滑
-第二分母子域全部关闭。
+Finally, specialize to $M_0 = 1$ ($\lbrace 2, 5 \rbrace$-smooth $b_2$) and $C \equiv 1 \pmod{4}$. If $f \le n + e$ and $F \le n$, then $b_2 \mid B \cdot 10^n$, excluded by [A2-G12](a2-special-denominators.md#a2-g12). The two overly deep regimes above are excluded, leaving only the boundary $f = n + e + 1$. On that boundary $M / T = 2^{e+1} / 5^{n - F}$. Since $1/10 \le M/T < 2/5$ when $B = 1$ ($e = 0$), no integer power $5^{n - F}$ yields $2 / 5^{n - F} \in [1/10, 2/5)$. When $B = 2$ ($e = 1$), $1/10 \le M/T < 37/200$ permits only $n - F = 2$, i.e., $M = 16 \cdot 10^{n-2}$, which is closed unconditionally by [A2-G14](a2-special-denominators.md#a2-g14). $\square$

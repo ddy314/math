@@ -1,55 +1,57 @@
-# 开放前沿与方法障碍总览
+# Open Frontier and Methodological Barriers
 
-三块十进制拼接 Exact Lift 问题在完成公共归约、短分母有限证书与多数特殊分母族排除后，主难点收敛到 **A2**、**DD**、**A1** 三分支的无界开放核心。其中最简洁的一维无穷射线 $r=24$ 已经无条件证明至 $E \le 200000$ 为空并确定总数有限，其在 Cayley 四节点三次曲面 8 点爆破 $\mathcal S_1$ 上产生精确的 $+\frac13$ Vojta 缺损，在**有效 Vojta 主猜想与有效 Mordell 猜想**下可完全判定——与使 $\gcd(2^n-1, 3^n-1) < 2^{\varepsilon n}$ 有效化属于同一代数几何障碍。
+After eliminating elementary congruences, short denominators, and smooth decimal families, the three-block Exact Lift conjecture reduces to bounded open cores across **A2**, **DD**, and **A1**. Its cleanest surviving one-parameter slice, the ray $r=24$, is qualitatively finite, verified empty for $3 \le E \le 200000$, and equivalent on an 8-point blowup $\mathcal{S}_1$ of a Cayley 4-nodal cubic surface to an explicit $+\frac{1}{3}$ Vojta defect—placing full effectivity on par with making $\gcd(2^n-1, 3^n-1) < 2^{\varepsilon n}$ effective.
 
 ---
 
-## 1. 开放前沿难度分层
+## 1. Difficulty Tiers of the Open Frontier
 
-### 第一档：定性有限、卡在有效 Subspace / 有效 Vojta 壁垒
+### Tier 1: Qualitatively Finite, Blocked by Effective Subspace / Effective Vojta
 
-1. **$r=24$ 射线（$E \ge 200001$）**：双向 $(N,k)$ 整数系统见 [a2-ray24.md](../proofs/a2-ray24.md)。$p$-adic Subspace 定理已证明解数有限且可经 5 步无 Siegel 过滤下降至曲线，$E \le 200000$ 已通过二维格扫描与自认证素因子筛清零，且大公因数 $q \ge z^{1-\varepsilon}$、任意次亏格 $\le 1$ 曲线、显式三次关系、$|c|\le 4$ 三次式与乘法窗 $[E_1,\frac{38}{37}E_1-4]$ 均已有效关闭。全射线闭合缺口在于建立全射线一致有效的首个低高度异常三次关系或突破 $\mathcal S_1$ 上的 $+\frac13$ 高度缺损。
-2. **$\ge 5$ 位有效数字的固定首部 $b_2 = r\cdot 10^t$**：经 [a2-special-denominators.md](../proofs/a2-special-denominators.md) 中的 Bugeaud 定理与 19 维三次曲面 Subspace 定理归约，任意固定 $r$ 的 A2 原解总数有限，幸存大指数家族均为与 $r=24$ 同型的双减单指数射线，面临相同的有效化壁垒。
+1. **The $r=24$ ray ($E \ge 200001$)**: See [a2-ray24.md](../proofs/a2-ray24.md). The $p$-adic Subspace Theorem proves finiteness and descends in at most 5 steps without Siegel's theorem. Lattice scanning plus a self-certified prime-norm sieve eliminate $3 \le E \le 200000$. Unconditional effective algorithms also close $q \ge z^{1-\varepsilon}$, arbitrary-degree curves of genus $\le 1$, explicit cubic relations, $|c|\le 4$ cubics, and multiplicative windows $[E_1, \frac{38}{37}E_1-4]$. Under Effective Vojta on $(\mathcal{S}_1, D_1)$ and Effective Mordell for curves of genus $\ge 2$, the entire ray is decidable.
+2. **Fixed significands $b_2 = r \cdot 10^t$ with $5+$ digits**: In [a2-special-denominators.md](../proofs/a2-special-denominators.md), Bugeaud's theorem reduces large exponents to single-exponent double-minus rays of the exact same quadratic type as $r=24$, and the 19D cubic Subspace Theorem plus Siegel's theorem guarantee finitely many solutions per fixed $r$ without an effective exponent bound.
 
-### 第二档：定性有限性尚未闭合的移动参数核心
+### Tier 2: Moving-Parameter Cores Pending Uniform Finiteness
 
-1. **普通 A2（$\ge 5$ 位非光滑第二分母）**：[a2-reduction.md](../proofs/a2-reduction.md) 分别在固定 $m_3$ 下给出有效上界 $m_2 < 10^{100000+32400m_3}$，在全部 A2 下给出一致相对界 $m_3 \le 6m_2$；联立控制自由变化的 $(m_2,m_3)$ 仍缺一致全局上界。
-2. **DD 核心区域**：[dd.md](../proofs/dd.md) 在 canonical $t_2=1, \delta \le 1/2$ 窗口内已渐近排除大 gap 与 $Z \equiv 3 \pmod 4$ 序列并建立非循环熵界 $10^{(\delta_0/\lambda)S+o(S)}$，但上述结论基于非有效 Schmidt 界；仍开放区域包括 **$Z \equiv 1 \pmod 4$ ordinary small-gap 联合 $(a_2,R_0,g_0,\Omega)$ 族**、严格临界斜率 $c_* = 6.3088835776\ldots$、**pure-source 硬核心 $X_{H,D}$**（$\log X_{H,D} = S - o(S)$），以及整个 **$\delta > 1/2$ 区间**（包含大 gap 允许域 $\delta \ge 0.67645$）。
-3. **A1 移动前缀与非 JS 层**：[a1.md](../proofs/a1.md) 对固定前两块证明第三块有限，全局缺乏移动前缀一致上界；$d \in \{-1,0,1\}$（除 $d=-1, \tau_2 \le \tau_1$ 及部分均衡分母外）与 $d=2, g=0$ 一般分母仍待分析。
+1. **General A2 with $\ge 5$-digit non-smooth $b_2$**: [proofs/a2-reduction.md](../proofs/a2-reduction.md) establishes $m_2 < 10^{100000 + 32400 m_3}$ for fixed $m_3$ and $m_3 \le 6 m_2$ uniformly across A2, leaving the simultaneous bound on moving $(m_2, m_3)$ open.
+2. **DD canonical and upper-range cores**: [proofs/dd.md](../proofs/dd.md) proves non-circular sparse entropy $10^{(\delta_0/\lambda)S + o(S)}$ and asymptotic elimination of $Z \equiv 3 \pmod{4}$ in $t_2 = 1, \delta \le 1/2$, using the non-effective Schmidt bound. Open cores are the **$Z \equiv 1 \pmod{4}$ ordinary small-gap joint $(a_2, R_0, g_0, \Omega)$ family**, the exact boundary slope $c_* = 6.3088835776\ldots$, the **pure-source hard core $X_{H,D}$** satisfying $\log X_{H,D} = S - o(S)$, and all $\delta > 1/2$ (including the large-gap region $\delta \ge 0.67645$).
+3. **A1 moving-prefix and non-JS layers**: [proofs/a1.md](../proofs/a1.md) proves third-block finiteness for each fixed prefix $(a_1, b_1, a_2, b_2)$ without a moving-prefix uniform bound. Layers $d \in \lbrace -1, 0, 1 \rbrace$ (outside $d=-1, \tau_2 \le \tau_1$ and balanced families) and $d=2, g=0$ general denominators remain open.
 
-### 第三档：有界盒与局部结构碎片
+### Tier 3: Bounded Boxes and Local Residual Fragments
 
-| 分支 | 剩余有界 / 局部通道 | 参考文档 |
+| Branch | Remaining Bounded / Local Channels | Reference |
 |---|---|---|
-| A2 奇尾 | 有效盒 $m_2 < 10^{294400}$ 内余 $m_3=3$（$\gcd(b_2,b_3)>1,\ 5\nmid b_2b_3$）与 $m_3\in\{4..6\}$ 非五进深 | [a2-reduction.md](../proofs/a2-reduction.md#a2-g17) |
-| A2 偶尾 | $m_3\in\{3..6\}$ 的 ordinary 二进类（$g>\max(e,f),\ f<e+m_2$） | [a2-reduction.md](../proofs/a2-reduction.md#a2-g08) |
-| A2 Deep-Even | $(a_1,k)=(9,2)$ 非中线（$M\ne 2m$）、$(9,3),(11,4),(13,5)$ 端点、$\eta=2$ shared-7 两槽 $(31,51),(527,3)$、$p_C$ 三重饱和 $\rho=\sigma=\tau=h$、Type III 自发角多余素数 | [a2-deep-even.md](../proofs/a2-deep-even.md) |
-| DD 低锥 | 全奇分母 $w=2n_3-2$ 与 $w\ge 2n_3$；$m_3=1, b_3=5$ 的 $5\mid b_1b_2$ 或 $m_2\ge 3$ | [dd.md](../proofs/dd.md) |
-| A1 外沿与均衡 | $d=2, g\ge 1$ 放大半径区（$N>4g$）与曲率区（$N>2k$）、接触壁 $u>0.529$ 四条走廊；$g=0$ 纯等前缀偶数 $e\ge 6$、$g=1$ 偶数 $e\ge 4,\ \delta\ge 3$、一般 $g\ge 2$ 等词深走廊 | [a1.md](../proofs/a1.md) |
+| A2 odd tails | Within $m_2 < 10^{294400}$: $m_3=3$ with $\gcd(b_2,b_3)>1, 5 \nmid b_2 b_3$, and non-5-deep $m_3 \in \lbrace 4, 5, 6 \rbrace$ | [a2-reduction.md](../proofs/a2-reduction.md#a2-g17) |
+| A2 even tails | Ordinary 2-adic classes ($g > \max(e,f), f < e+m_2$) for $m_3 \in \lbrace 3, 4, 5, 6 \rbrace$ | [a2-reduction.md](../proofs/a2-reduction.md#a2-g08) |
+| A2 deep-even | Endpoints $(9,2)$ off-midline ($M \ne 2m$), $(9,3),(11,4),(13,5)$; $\eta=2$ shared-7 slots $(31,51),(527,3)$; triple saturation $\rho=\sigma=\tau=h$ at $p_C$; Type III spontaneous inert primes | [a2-deep-even.md](../proofs/a2-deep-even.md) |
+| DD low cone | All-odd denominators with $w = 2n_3 - 2$ or $w \ge 2n_3$; $m_3=1, b_3=5$ with $5 \mid b_1 b_2$ or $m_2 \ge 3$ | [dd.md](../proofs/dd.md) |
+| A1 edges & balanced | $d=2, g \ge 1$ amplified radius ($N > 4g$) and curvature ($N > 2k$), contact-wall corridors $u > 0.529$; pure equal-prefix even $e \ge 6$ ($g=0$), even $e \ge 4, \delta \ge 3$ ($g=1$), general $g \ge 2$ equal-word depth | [a1.md](../proofs/a1.md) |
 
 ---
 
-## 2. 已证实的方法障碍
+## 2. Proven Obstructions and Branch Non-Obstructions
 
-### $r=24$ 射线上的六重封锁
+### Six Barriers Blocking Standard Effective Attacks on $r=24$
 
-以下六项障碍已在 [a2-ray24.md](../proofs/a2-ray24.md) 中严格证明：
+All six barriers are proved rigorously in [proofs/a2-ray24.md](../proofs/a2-ray24.md):
 
-1. **单辅助接触多边形与任意次数二维 $\mathbb Q$-子空间障碍**：在正规仿射曲面 $R$ 上成立精确接触多边形 $3v_+(f)+v_-(f)\le 4W$、$v_+(f)+3v_-(f)\le 4W$ 与总和界 $v_+(f)+v_-(f)\le 2W$，封堵单辅助多项式、Padé、$G$-函数与高维 Runge；$k$-Wronskian–结式定理进一步证明 $R$ 上任意次数二维 $\mathbb Q$-子空间均满足 $v_+(U)\le w_\infty(U)$，封堵 Roth/Ridout/Bombieri–Thue–Siegel 型二维逼近（$V_3$ 净盈余 $+1=+11-10$ 仅能通过高维联立实现）。
-2. **小 $q$ 鸽巢障碍**：$\mathcal O_K$ 圆盘格点对每个 $E$ 必然产生 $\asymp z$ 个满足 $|\gamma(\xi/\bar\xi)-1|\le z^{-1}$ 且 $q=O(1)$ 的伪点，单纯线性型与移动陪集仅能覆盖 $q\ge z^{1-\varepsilon}$。
-3. **四次互反律阻塞失败**：$B_{377}/B_6$ 模 $3,17,31$ 二次特征乘积恒由 $(\sigma'/1581)_4 = +1$ 自动满足，局部-整体可行性退化为 $p\mid d$ 秩一 genus 条件。
-4. **$E=3$ 无界窗正既约整数见证**：存在 1441 位正且逐块既约的真实整数解满足固定拼接方程与双四元数恒等式，仅超出实数窗上界 $k<174z/31$，直接排除了纯模算术、Hasse 原理与 Brauer–Manin 阻塞路线。
-5. **Evertse–Ferretti 位置缺口与三项 $abc$ 障碍**：定量 Subspace 定理只限制异常子空间数量而不能确定首个低高度异常曲面的位置，且 $\Lambda_E$ 共体积 $\asymp z^2$ 恰与实四维窗体积平衡；自然三项加法式的根基 $\operatorname{rad}$ 均与高度同阶，经典三项 $abc$ 猜想同样失效。
-6. **G26 有限素数筛与近 $2E$ 精度同余反例**：对任意有限素数集 $\mathcal P$ 与非十进制模 $D$，均存在无穷多指数在完整实数窗和既约条件下同时满足逐素点可解与 $P\equiv 0\pmod{D\,10^{2E-b}}$。
+1. **Single-function contact polygon and arbitrary-degree 2D $\mathbb{Q}$-subspace obstruction**: On the normal surface $R$, every nonzero $f \in R_{\le W}$ obeys $3v_+(f)+v_-(f) \le 4W$, $v_+(f)+3v_-(f) \le 4W$, and $v_+(f)+v_-(f) \le 2W$, blocking 1D auxiliary polynomials, Padé approximants, $G$-functions, and high-dimensional Runge bounds. The $k$-Wronskian–resultant theorem extends this to any 2D $\mathbb{Q}$-subspace $U \subset R$ of arbitrary degree, forcing $v_+(U) \le w_\infty(U)$ and blocking Roth, Ridout, and Bombieri–Thue–Siegel approximations; the net $+1 = +11 - 10$ Bruhat surplus in $V_3$ exists only in the global multi-dimensional filtration.
+2. **Small $q$ pigeonhole barrier**: Lattice points of count $\asymp z^2$ in $\mathcal{O}_K$ produce $\asymp z$ pseudo-solutions per $E$ with $q = O(1)$ and $\lvert \gamma(\xi/\bar\xi)-1 \rvert \le z^{-1}$, restricting linear forms in logarithms to $q \ge z^{1-\varepsilon}$.
+3. **Quartic reciprocity triviality**: Across $B_{377}/B_6$ templates with shared $\sigma_G$, the quadratic characters at $p \in \lbrace 3, 17, 31 \rbrace$ automatically multiply to $+1$ by $(\sigma'/1581)_4 = +1$ in $\mathbb{Q}(i)$, leaving only the rank-1 genus condition at $p \mid d$.
+4. **$E=3$ global positive coprime integer witness**: An explicit 1441-digit positive coprime solution satisfies the exact fixed-offset equation, $93 \mid L$, and the quaternion system, violating only the Archimedean window $k < 174z/31$—ruling out purely modular, local, Hasse-principle, and Brauer–Manin obstructions.
+5. **Evertse–Ferretti location gap and three-term $abc$ barrier**: Quantitative Subspace bounds count exceptional subspaces without bounding the height of the first low-height exceptional curve, while $\operatorname{covol}(\Lambda_E) \asymp z^2$ matches the Archimedean window volume. Natural 3-term additive equations satisfy $\log \operatorname{rad} \asymp h$, preventing effective bounds from standard $abc$.
+6. **G26 finite-prime sieve and near $2E$ congruence counterexamples**: For any finite prime set $\mathcal{P}$ and modulus $D$, infinitely many exponents $E$ admit coprime integer pairs $(N,k)$ strictly inside the full real window satisfying local solubility at $\mathcal{P} \cup \lbrace 2,3,5,31 \rbrace$, $93 \mid L$, and $P(N,k,10^E) \equiv 0 \pmod{D \cdot 10^{2E-b}}$.
 
-### 其余分支的非障碍边界
+### Local Non-Obstructions in Other Branches
 
-- **A2 Deep-Even**：[a2-deep-even.md](../proofs/a2-deep-even.md) 中 fixed-3 与 shared-7 在 $(31,51),(527,3)$ 的源方程均存在保持奇深度的无限局部 Hensel 提升，排除须联立真实位数窗与全局球面约束；实际 parent 与 Euclidean transport 采用减向四阶 $\mathcal H_4$ 与深度 $8/12$。
-- **DD**：不能把同源投影（gap 二次式、$C_0$ 整除、补因子、$G_{\rm dec}$、选定 sheet 消去）重复计入预算，亦不能把单变量条件唯一性串联为联合唯一；$G_{\rm dec}$ 在非分圆重叠素数处为局部单位。
-- **A1**：单纯相位窗与模 $9/27$ 无法关闭接触走廊（存在兼容的纯局部非解见证）。
+- **A2 deep-even**: The fixed-3 and shared-7 source equations at $(31,51)$ and $(527,3)$ admit infinite odd-depth local Hensel lifts in [a2-deep-even.md](../proofs/a2-deep-even.md); closure requires combining global sphere/word constraints with the Archimedean window.
+- **DD and A1**: Co-derived projections (gap quadratic, $C_0$ divisibility, prime-power complement, $G_{\mathrm{dec}}$, and selected sheets) cannot be charged multiple times in height budgets; univariate conditional uniqueness does not imply joint uniqueness; and phase windows plus modulo $9/27$ filters admit local non-solution witnesses along A1 contact corridors.
 
 ---
 
-## 3. 阶段性论文架构
+## 3. Standalone Paper Structure
 
-本仓库现有严格成果可直接组织为独立研究论文：主线涵盖三分支 carrier 划分、公共几何/模九与补因子归约、A2 第一块与奇偶/特殊第二分母折叠（含 Bugeaud 界与一般 19 维 Subspace 有限性）、$r=24$ 射线的 $E \le 200000$ 格扫描证书、Cayley 4 节点曲面 8 点爆破 $\mathcal S_1$ 上的有效 Vojta 等价，以及封堵六类常规丢番图逼近工具的无条件方法障碍定理。
+The unconditional results in this repository form a complete, self-contained research manuscript covering:
+1. Carrier trichotomy and global sphere/word reductions ([common.md](../proofs/common.md));
+2. Complete A2 first-block classification, odd-tail finiteness, and special-denominator collapse to $r=24$ ([a2-reduction.md](../proofs/a2-reduction.md), [a2-special-denominators.md](../proofs/a2-special-denominators.md));
+3. Unconditional $E \le 200000$ lattice certification, effective curve/relation theorems, Cayley 8-point blowup Vojta equivalence, and the six no-go theorems on $r=24$ ([a2-ray24.md](../proofs/a2-ray24.md)).
