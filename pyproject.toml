@@ -1,0 +1,10 @@
+[project]
+name = "math"
+version = "0.1.0"
+description = "Exact Lift conjecture proofs, structural obstructions, and symbolic/lattice verification scripts"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "gmpy2>=2.1",
+    "sympy>=1.13",
+]
