@@ -1,917 +1,661 @@
-# 公共归约与全局必要条件
+# Common Reductions and Global Necessary Conditions
 
-本文建立三块十进制拼接 Exact Lift 问题的基本归约与跨分支必要条件。正权平均将全部候选穷尽划分为 **A2**、**DD**、**A1** 三个异常分支；通过整数球面与拼接线性方程的联合恢复、完整素幂补因子整除、十进制高斯范数及模九障碍，所有后续分支均在同一精确参数体系上推进，且固定后两分母位数 $(m_2,m_3)$ 时存在一致的有效高度上界。
+This document establishes the foundational reduction of the three-block decimal concatenation Exact Lift problem and the shared cross-branch necessary conditions. Positive weighted averaging partitions all possible candidates exhaustively into three anomalous chambers (**A2**, **DD**, and **A1**). Joint recovery on the integer sphere and the concatenated linear equation, full prime-power complement divisibility, the decimal Gaussian norm, and modulo $9$ congruence obstructions place all subsequent branches on a single canonical spine and yield a uniform effective height bound once the last two denominator digit lengths $(m_2, m_3)$ are fixed.
 
 ---
 
 <a id="c01"></a>
-### C01　原问题、carrier 与三个穷尽分支
+## C01. Original Problem, Carriers, and Three Exhaustive Branches
 
-**状态：已严格完成。** 对所有正既约整数块成立，将主目标归约为 A2、DD、A1 三个异常分支。
+Every triple of reduced positive rational blocks reduces cleanly to the three anomalous branches A2, DD, and A1 via the positive weighted average of the carrier coordinates.
 
-依赖：定义与正权平均。
+### Basic Data
 
-#### 基本数据
+For $i = 1, 2, 3$, let
 
-对 \(i=1,2,3\)，令
+$$
+r_i = \frac{a_i}{b_i} > 0, \qquad \gcd(a_i, b_i) = 1,
+$$
 
-```math
-r_i=\frac{a_i}{b_i}>0,
-\qquad
-\gcd(a_i,b_i)=1,
-```
+where $a_i, b_i \in \mathbb{Z}_{>0}$ have no leading zeros in base $10$. Write
 
-其中 \(a_i,b_i\) 均为无前导零的正整数。
+$$
+n_i = \operatorname{digits}(a_i), \qquad m_i = \operatorname{digits}(b_i),
+$$
 
-统一记
+for their decimal digit lengths, and define the digit-length excesses
 
-```math
-n_i=\operatorname{digits}(a_i),
-\qquad
-m_i=\operatorname{digits}(b_i),
-```
+$$
+\boxed{s_i = n_i - m_i.}
+$$
 
-以及分子、分母位数差
+The decimal concatenations of the numerators and denominators are
 
-```math
-\boxed{s_i=n_i-m_i.}
-```
-
-三个分子与三个分母的十进制拼接分别为
-
-```math
+$$
 \boxed{
-\alpha
-=
-a_1 10^{n_2+n_3}
-+a_2 10^{n_3}
-+a_3,
+\alpha = a_1 \cdot 10^{n_2+n_3} + a_2 \cdot 10^{n_3} + a_3,
 }
-```
+$$
 
-```math
+$$
 \boxed{
-\beta
-=
-b_1 10^{m_2+m_3}
-+b_2 10^{m_3}
-+b_3.
+\beta = b_1 \cdot 10^{m_2+m_3} + b_2 \cdot 10^{m_3} + b_3.
 }
-```
+$$
 
-目标命题是
+The target theorem is
 
-```math
+$$
 \boxed{
-\text{不存在正既约有理数三元组使 }
-\frac{\alpha}{\beta}
-=
-\sqrt{r_1^2+r_2^2+r_3^2}.
+\text{No triple of reduced positive rationals satisfies }
+\frac{\alpha}{\beta} = \sqrt{r_1^2 + r_2^2 + r_3^2}.
 }
-```
+$$
 
-本文把右侧欧氏长度统一记为
+Throughout the proofs we denote the Euclidean norm on the right-hand side by
 
-```math
+$$
 \boxed{
-\mathcal R
-:=
-\sqrt{r_1^2+r_2^2+r_3^2}.
+\mathcal{R} := \sqrt{r_1^2 + r_2^2 + r_3^2}.
 }
-```
+$$
 
 ---
 
-#### 十进制权重与 carrier 放大因子
+### Decimal Weights and Carrier Amplification Factors
 
-定义三个分母位置权重
+Define the three denominator positional weights
 
-```math
-B_1=10^{m_2+m_3},
-\qquad
-B_2=10^{m_3},
-\qquad
-B_3=1,
-```
+$$
+B_1 = 10^{m_2+m_3}, \qquad B_2 = 10^{m_3}, \qquad B_3 = 1,
+$$
 
-以及正权
+together with the positive weights $w_i = B_i b_i$. Define the decimal amplification factors
 
-```math
-w_i=B_i b_i.
-```
+$$
+\Lambda_1 = 10^{s_2+s_3}, \qquad \Lambda_2 = 10^{s_3}, \qquad \Lambda_3 = 1.
+$$
 
-定义十进制放大因子
+Then the concatenated words expand identically as
 
-```math
-\Lambda_1=10^{s_2+s_3},
-\qquad
-\Lambda_2=10^{s_3},
-\qquad
-\Lambda_3=1.
-```
+$$
+\alpha = \sum_{i=1}^3 w_i \Lambda_i r_i, \qquad \beta = \sum_{i=1}^3 w_i.
+$$
 
-则拼接式恒等地写成
+Hence the exact lift equation is equivalent to
 
-```math
-\alpha
-=
-\sum_{i=1}^3 w_i\Lambda_i r_i,
-\qquad
-\beta
-=
-\sum_{i=1}^3w_i.
-```
-
-因此 exact lift 等式等价于
-
-```math
+$$
 \boxed{
-\mathcal R
-=
-\frac{
-w_1\Lambda_1r_1
-+w_2\Lambda_2r_2
-+w_3r_3
-}{
-w_1+w_2+w_3
-}.
+\mathcal{R} = \frac{w_1 \Lambda_1 r_1 + w_2 \Lambda_2 r_2 + w_3 r_3}{w_1 + w_2 + w_3}.
 }
-```
+$$
 
-右端是三个数
+The right-hand side is a strictly positive weighted average of $\Lambda_1 r_1$, $\Lambda_2 r_2$, and $r_3$.
 
-```math
-\Lambda_1r_1,\qquad
-\Lambda_2r_2,\qquad
-r_3
-```
+Since $\mathcal{R} > r_i$ holds for every $i \in \lbrace 1, 2, 3 \rbrace$, the third term $\Lambda_3 r_3 = r_3$ can never reach $\mathcal{R}$. Therefore, whenever an exact lift exists, at least one of the first two coordinates must satisfy
 
-的严格正权平均。
+$$
+\Lambda_i r_i \ge \mathcal{R}.
+$$
 
-由于
-
-```math
-\mathcal R>r_i
-```
-
-对所有 \(i\) 都成立，第三坐标
-
-```math
-\Lambda_3r_3=r_3
-```
-
-永远不可能达到 \(\mathcal R\)。因此若 exact lift 存在，第一、第二坐标至少有一个必须满足
-
-```math
-\Lambda_i r_i\ge \mathcal R.
-```
-
-这就是整个分支理论的 carrier 原理。
+This carrier principle governs the entire branch decomposition.
 
 ---
 
-#### Carrier 几何与三个异常分支
+### Carrier Geometry and the Three Anomalous Branches
 
-如果
+If both $s_3 \le 0$ and $s_2 + s_3 \le 0$, then $\Lambda_1 \le 1$ and $\Lambda_2 \le 1$, so
 
-```math
-s_3\le0,
-\qquad
-s_2+s_3\le0,
-```
+$$
+\Lambda_1 r_1 < \mathcal{R}, \qquad \Lambda_2 r_2 < \mathcal{R}, \qquad r_3 < \mathcal{R}.
+$$
 
-则
+All three terms in the positive weighted average fall strictly below $\mathcal{R}$, a contradiction. Thus the normal digit-excess region is completely excluded, and every candidate lies in one of three anomalous chambers:
 
-```math
-\Lambda_1\le1,
-\qquad
-\Lambda_2\le1.
-```
-
-于是
-
-```math
-\Lambda_1r_1<\mathcal R,\qquad
-\Lambda_2r_2<\mathcal R,\qquad
-r_3<\mathcal R,
-```
-
-三个正权平均项全部小于 \(\mathcal R\)，矛盾。
-
-因此正常位数区域被严格排除。
-
-所有可能候选恰好处于以下三个异常 chamber：
-
-| 分支 | 位数条件 | 可能承担 carrier 的坐标 |
+| Branch | Digit-excess condition | Possible carrier coordinates |
 |---|---|---|
-| \(A_2\)-only | \(s_3>0,\ s_2+s_3\le0\) | 第二坐标 |
-| double-deficit（DD） | \(s_3>0,\ s_2+s_3>0\) | 第一、第二坐标 |
-| \(A_1\)-only | \(s_3\le0,\ s_2+s_3>0\) | 第一坐标 |
+| $A_2$-only | $s_3 > 0,\quad s_2 + s_3 \le 0$ | Second coordinate |
+| Double-deficit (DD) | $s_3 > 0,\quad s_2 + s_3 > 0$ | First and second coordinates |
+| $A_1$-only | $s_3 \le 0,\quad s_2 + s_3 > 0$ | First coordinate |
 
-所以主命题已经严格化为：
+Accordingly, the main problem reduces to proving that each of $A_2$-only, DD, and $A_1$-only is empty.
 
-```math
-\boxed{
-\text{分别证明 }A_2\text{-only、DD、}A_1\text{-only 三个分支均为空。}
-}
-```
+---
 
 <a id="c02"></a>
-### C02　整数球面与逐坐标唯一恢复
+## C02. The Integer Sphere and Coordinate-Wise Unique Recovery
 
-**状态：已严格完成。** $q=\operatorname{lcm}(b_i)$，整数球面与原拼接式须同时成立。
+Dependencies: [C01](#c01).
 
-依赖：[C01](#c01)
+For three reduced positive rationals $r_i = a_i / b_i$ with $\gcd(a_i, b_i) = 1$, set
 
-对三个正既约有理数
+$$
+\boxed{q = \operatorname{lcm}(b_1, b_2, b_3),} \qquad \boxed{y_i = \frac{q a_i}{b_i}.}
+$$
 
-```math
-r_i=\frac{a_i}{b_i},\qquad \gcd(a_i,b_i)=1,
-```
+If an exact lift holds, there exists a positive integer $H$ such that
 
-令
+$$
+\boxed{y_1^2 + y_2^2 + y_3^2 = H^2,} \qquad \boxed{q \alpha = H \beta,}
+$$
 
-```math
-\boxed{q=\operatorname{lcm}(b_1,b_2,b_3)},
-\qquad
-\boxed{y_i=\frac{qa_i}{b_i}}.
-```
+where $\alpha$ and $\beta$ are the full decimal concatenation words.
 
-若 exact lift 成立，则存在正整数 \(H\) 使
+Because $\gcd(a_i, b_i) = 1$, each coordinate satisfies the exact recovery identity
 
-```math
-\boxed{y_1^2+y_2^2+y_3^2=H^2},
-\qquad
-\boxed{q\alpha=H\beta},
-```
+$$
+\boxed{\gcd(q, y_i) = \frac{q}{b_i}.}
+$$
 
-其中 \(\alpha,\beta\) 为完整 numerator / denominator decimal words。
+Writing $d_i = \gcd(q, y_i)$, the six blocks are uniquely recovered via
 
-逐坐标有精确恢复恒等式
+$$
+\boxed{a_i = \frac{y_i}{d_i}, \qquad b_i = \frac{q}{d_i}.}
+$$
 
-```math
-\boxed{\gcd(q,y_i)=\frac q{b_i}}.
-```
+Thus every candidate sits on the canonical spine
 
-因此令
+$$
+\boxed{(y_1, y_2, y_3, q).}
+$$
 
-```math
-d_i=\gcd(q,y_i),
-```
+Once this spine is fixed, $H$, all six reduced blocks $(a_i, b_i)$, their digit lengths, their valuations, and all subsequent exact-lift coefficient data are deterministic projections of the spine.
 
-即可唯一恢复
+Note that $q = \operatorname{lcm}(b_i)$ does not automatically ensure that $(y_1, y_2, y_3, H)$ is globally primitive; whenever a primitive sphere tuple is needed, one explicitly divides by $\gcd(y_1, y_2, y_3, H)$.
 
-```math
-\boxed{a_i=\frac{y_i}{d_i},\qquad b_i=\frac q{d_i}}.
-```
-
-所以完整候选可放在 canonical spine
-
-```math
-\boxed{(y_1,y_2,y_3,q)}
-```
-
-上理解。给定该 spine 后，\(H\)、六个 reduced blocks、digit lengths、valuations 与后续 Exact-Lift coefficient data 都是确定性投影。Gap root、tail root、判别平方根符号、Hensel/Gaussian 标签若只是这些数据的消元表示，不能重复计作新的 original-candidate freedom。
-
-注意：\(q=\operatorname{lcm}(b_i)\) 不自动保证 \((y_1,y_2,y_3,H)\) 整体本原；需要 primitive core 时必须显式再除公共 content。
+---
 
 <a id="c03"></a>
-### C03　公共 prefix、gap 与 tail 必要系统
+## C03. Common Prefix, Gap, and Tail Necessary Systems
 
-**状态：已严格完成。** 全部三个异常分支的公共必要系统。
+Dependencies: [C02](#c02), [C04](#c04). For the specialized $A_2$ coefficients and sharp relative bounds, see [A2-G01](a2-reduction.md#a2-g01).
 
-依赖：[C02](#c02)、[C04](#c04)。A2 的专用系数与相对界使用
-[A2-G01](a2-reduction.md#a2-g01)。
+Define universally
 
-统一定义
+$$
+\boxed{Q = b_1 \cdot 10^{m_2} + b_2,} \qquad \boxed{G = b_1 b_2,}
+$$
 
-```math
-\boxed{Q=b_1 10^{m_2}+b_2},
-\qquad
-\boxed{G=b_1b_2},
-```
+$$
+\boxed{\mathcal{N}_{12} = (a_1 b_2)^2 + (a_2 b_1)^2 = G^2 (r_1^2 + r_2^2).}
+$$
 
-```math
-\boxed{\mathcal N_{12}=(a_1b_2)^2+(a_2b_1)^2=G^2(r_1^2+r_2^2)}.
-```
+All three anomalous branches share a unified coefficient pair $(C, D)$:
 
-三个异常分支使用统一 coefficient pair \((C,D)\)：
-
-```math
-(C,D)=
+$$
+(C, D) =
 \begin{cases}
-\left(a_1 10^{m_2}+10a_2,\ Q\right),&A_2,\\[0.4em]
-\left(10^{m_2+k_{12}}a_1+10^{d_3}a_2,\ Q\right),&DD,\\[0.4em]
-\left(10^{g+k_{12}+m_2}a_1+a_2,\ 10^gQ\right),&A_1.
+\left(a_1 \cdot 10^{m_2} + 10 a_2,\; Q\right), & A_2, \\
+\left(10^{m_2+k_{12}} a_1 + 10^{d_3} a_2,\; Q\right), & \mathrm{DD}, \\
+\left(10^{g+k_{12}+m_2} a_1 + a_2,\; 10^g Q\right), & A_1,
 \end{cases}
-```
+$$
 
-DD 中
+where $d_3 = s_3 > 0$, $k_{12} = s_2 + s_3 > 0$ in DD, and $g = -s_3 \ge 0$, $k_{12} = s_2 + s_3 \ge 1$ in $A_1$. (In $A_2$, the parameters specialize via [A2-G01](a2-reduction.md#a2-g01) to $s_2 = -1$ and $s_3 = 1$.) In every case,
 
-```math
-d_3=s_3>0,\qquad k_{12}=s_2+s_3>0,
-```
-
-A1 中
-
-```math
-g=-s_3\ge0,\qquad k_{12}=s_2+s_3\ge1.
-```
-
-统一写法是 \(\alpha=C10^\ell+a_3\)、\(\beta=D10^\ell+b_3\)，其中
-\(\ell=\min(n_3,m_3)\)。A2 的专用系数使用 G01 的 \(s_2=-1,s_3=1\)。
+$$
+\alpha = C \cdot 10^{\ell} + a_3, \qquad \beta = D \cdot 10^{\ell} + b_3, \qquad \ell = \min(n_3, m_3).
+$$
 
 ---
 
-#### 第三尾正规化与 denominator–decimal trace
+### Third-Tail Normalization and Denominator–Decimal Trace
 
-定义有效尾长
+Define the effective tail length
 
-```math
-\ell=
+$$
+\ell =
 \begin{cases}
-m_3,&A_2,DD,\\m_3-g,&A_1,
+m_3, & A_2,\;\mathrm{DD}, \\
+m_3 - g, & A_1,
 \end{cases}
-```
+$$
 
-以及
+and set
 
-```math
-\boxed{\delta_3=\gcd(10^\ell,b_3)},
-\qquad
-\boxed{L=\frac{10^\ell}{\delta_3}},
-\qquad
-\boxed{\tau=\frac{b_3}{\delta_3}},
-```
+$$
+\boxed{\delta_3 = \gcd(10^{\ell}, b_3),} \qquad \boxed{L = \frac{10^{\ell}}{\delta_3},} \qquad \boxed{\tau = \frac{b_3}{\delta_3},}
+$$
 
-故
+so that $\gcd(L, \tau) = 1$. The denominator parameters can be reconstructed identically from either of the two traces
 
-```math
-\gcd(L,\tau)=1.
-```
+$$
+\boxed{T_{\mathrm{blk}} = (b_1, b_2, b_3, 10^{\ell})} \qquad \text{or} \qquad \boxed{T_{\mathrm{word}} = (\beta, 10^{m_2}, 10^{m_3}, 10^{\ell}),}
+$$
 
-分母参数可由以下两种等价数据恢复：
-
-```math
-\boxed{T_{\rm blk}=(b_1,b_2,b_3,10^\ell)},
-```
-
-或等价的 segmented word 形式
-
-```math
-\boxed{T_{\rm word}=(\beta,10^{m_2},10^{m_3},10^\ell)}.
-```
-
-给定这些数据，\(q,Q,G,\delta_3,L,\tau\) 均确定。
+which uniquely determine $q, Q, G, \delta_3, L$, and $\tau$.
 
 ---
 
-#### 三分支统一尾权 \(\kappa\)
+### Unified Three-Branch Tail Weight $\kappa$
 
-三个分支的尾权可以统一写成同一个 branch-free 恒等式：
+The tail weight across all three branches collapses to a single branch-free identity:
 
-```math
-\boxed{\kappa=\frac{10^{m_3}QG}{b_3}\in\mathbf Z_{>0}}.
-```
+$$
+\boxed{\kappa = \frac{10^{m_3} Q G}{b_3} \in \mathbb{Z}_{>0}.}
+$$
 
-由 C04，\(b_3\mid\operatorname{lcm}(b_1,b_2,Q10^{m_3})\)，
-故 \(b_3\mid QG10^{m_3}\)。各分支的尾商写法由代入得出：
+By [C04](#c04), $b_3 \mid \operatorname{lcm}(b_1, b_2, Q \cdot 10^{m_3})$, hence $b_3 \mid Q G \cdot 10^{m_3}$. Substituting the chamber formulas ($L/\tau = 10^{m_3}/b_3$ in $A_2/\mathrm{DD}$ since $\ell = m_3$, and $10^g L/\tau = 10^{m_3}/b_3$ in $A_1$ since $\ell = m_3 - g$) shows that the chamber-specific expressions
 
-- A2/DD 有 \(\ell=m_3\)，故 \(L/\tau=10^{m_3}/b_3\)；
-- A1 有 \(\ell=m_3-g\)，故 \(10^gL/\tau=10^{m_3}/b_3\)。
+$$
+\kappa = \frac{L Q G}{\tau} \quad (A_2,\;\mathrm{DD}), \qquad \kappa = \frac{10^g L Q G}{\tau} \quad (A_1)
+$$
 
-因此旧的两种写法
+are specializations of the same quantity. Across all branches, $b_3 \in [10^{m_3-1}, 10^{m_3})$ yields the uniform window
 
-```math
-\kappa=\frac{LQG}{\tau}\quad(A_2,DD),
-\qquad
-\kappa=\frac{10^gLQG}{\tau}\quad(A_1)
-```
-
-只是同一恒等式的 chamber-specific 展开。
-
-公共窗口仍为
-
-```math
-\boxed{QG<\kappa\le10QG}.
-```
+$$
+\boxed{Q G < \kappa \le 10 Q G.}
+$$
 
 ---
 
-#### Gap quadratic 与判别平方
+### Gap Quadratic and Discriminant Square
 
-令统一 gap 参数满足
+Introduce the normalized rational gap parameter
 
-```math
-G(\mathcal R-r_3)=\frac\mu\nu,
-\qquad \gcd(\mu,\nu)=1.
-```
+$$
+G(\mathcal{R} - r_3) = \frac{\mu}{\nu}, \qquad \gcd(\mu, \nu) = 1,
+$$
 
-令 \(x=\mu/\nu\)。原拼接恒等式给
-\(\mathcal R=C/D-x/\kappa\)，故
-\(\mathcal R+r_3=2C/D-(1/G+2/\kappa)x\)。
-代入 \((\mathcal R-r_3)(\mathcal R+r_3)=\mathcal N_{12}/G^2\)，得
+and set $x = \mu/\nu$. The concatenation equation gives $\mathcal{R} = C/D - x/\kappa$, hence
 
-```math
+$$
+\mathcal{R} + r_3 = \frac{2C}{D} - \left(\frac{1}{G} + \frac{2}{\kappa}\right) x.
+$$
+
+Substituting into $(\mathcal{R} - r_3)(\mathcal{R} + r_3) = \mathcal{N}_{12} / G^2$ clears denominators to yield the gap quadratic:
+
+$$
 \boxed{
-D(\kappa+2G)\mu^2
--2G\kappa C\mu\nu
-+\kappa D\mathcal N_{12}\nu^2=0.
+D(\kappa + 2G)\mu^2 - 2 G \kappa C \mu \nu + \kappa D \mathcal{N}_{12} \nu^2 = 0.
 }
-```
+$$
 
-于是必要整除为
+Because $\gcd(\mu, \nu) = 1$, necessary divisibilities hold:
 
-```math
-\boxed{\nu\mid D(\kappa+2G)},
-\qquad
-\boxed{\mu\mid\kappa D\mathcal N_{12}}.
-```
+$$
+\boxed{\nu \mid D(\kappa + 2G),} \qquad \boxed{\mu \mid \kappa D \mathcal{N}_{12}.}
+$$
 
-定义
+Define
 
-```math
-\boxed{K_{C,D}=G^2C^2-D^2\mathcal N_{12}}.
-```
+$$
+\boxed{K_{C,D} = G^2 C^2 - D^2 \mathcal{N}_{12}.}
+$$
 
-存在有理 gap root 的必要条件是
+Existence of a rational root $\mu/\nu$ requires the discriminant condition
 
-```math
-\boxed{
-\kappa\bigl(\kappa K_{C,D}-2GD^2\mathcal N_{12}\bigr)=W^2
-}
-```
+$$
+\boxed{\kappa\bigl(\kappa K_{C,D} - 2 G D^2 \mathcal{N}_{12}\bigr) = W^2}
+$$
 
-对某个整数 \(W\)。
+for some integer $W$.
 
-这类 quadratic / discriminant 条件是 exact candidate 的投影证书。若在某个更完整的 recovery chart 中它们由同一 exact reconstruction 自动推出，就不能作为额外独立 obstruction 再次收费；具体独立性由对应分支 dependency audit 决定。
+These quadratic and discriminant constraints are deterministic projections of any exact candidate; once exact reconstruction from the canonical spine holds on a given branch, they follow automatically.
 
-定义
+Define also
 
-```math
-G_0=\gcd(\mathcal N_{12}\nu^2-\mu^2,2G\mu\nu).
-```
+$$
+G_0 = \gcd(\mathcal{N}_{12} \nu^2 - \mu^2, 2 G \mu \nu).
+$$
 
-已有公共结果
+Since $\gcd(\mathcal{N}\sb{12}\nu^2 - \mu^2, \mu\nu) = \gcd(\mathcal{N}\sb{12}, \mu)$, scaling the second argument by $2G$ gives
 
-```math
-\boxed{G_0\mid2G\mathcal N_{12}},
-```
-
-因为 \(\gcd(\mathcal N_{12}\nu^2-\mu^2,\mu\nu)=\gcd(\mathcal N_{12},\mu)\)，
-而把第二个最大公因数参数乘以 \(2G\) 后，最大公因数最多多出 \(2G\) 的因子。
+$$
+\boxed{G_0 \mid 2 G \mathcal{N}_{12}.}
+$$
 
 ---
 
-#### Tail quadratic 与 denominator-tail certificate
+### Tail Quadratic and Denominator–Tail Certificate
 
-所有三个分支都满足
+Across all three branches,
 
-```math
-\boxed{10^\ell\mid\kappa^2(\kappa+2G)}.
-```
+$$
+\boxed{10^{\ell} \mid \kappa^2(\kappa + 2G).}
+$$
 
-令 \(T=10^\ell\)。由定义 \(b_3=TDG/\kappa\)。将此值代入原方程的平方形式再清除分母，得到
+*Proof.* Write $T = 10^{\ell}$. By definition, $b_3 = T D G / \kappa$. Substituting $r_3 = a_3 / b_3$ into $\alpha^2 = \beta^2(r_1^2 + r_2^2 + r_3^2)$ with $\alpha = C T + a_3$ and $\beta = D T + b_3$ and clearing denominators yields
 
-```math
+$$
 \begin{aligned}
-0={}&\kappa^3(\kappa+2G)a_3^2-2G^2\kappa^2 T C a_3\\
-&+T^2\bigl((\kappa+G)^2 D^2\mathcal N_{12}- G^2\kappa^2 C^2\bigr).
+0 ={} & \kappa^3(\kappa + 2G) a_3^2 - 2 G^2 \kappa^2 T C a_3 \\
+& + T^2\bigl((\kappa + G)^2 D^2 \mathcal{N}_{12} - G^2 \kappa^2 C^2\bigr).
 \end{aligned}
-```
+$$
 
-对 \(p=2,5\)，记 \(t=v_p(T)\)、\(u=v_p(\kappa)\)。若 \(u\ge t\)，
-目标整除已成立。若 \(u<t\)，则 \(v_p(b_3)=t+v_p(DG)-u>0\)，
-所以 \(a_3\) 是 \(p\) 进单位。后两项各有赋值至少 \(t+u\)，
-因为 \(2u+t\ge t+u\) 且 \(2t>t+u\)。于是第一项给
-\(3u+v_p(\kappa+2G)\ge t+u\)。这正是目标整除。
+For $p \in \lbrace 2, 5 \rbrace$, put $t = v_p(T)$ and $u = v_p(\kappa)$. If $u \ge t$, then $p^t \mid \kappa^2(\kappa + 2G)$ holds trivially. If $u < t$, then $v_p(b_3) = t + v_p(DG) - u > 0$, so $p \mid b_3$ and by coprimality $a_3$ is a $p$-adic unit. The last two terms each have $p$-adic valuation at least $t + u$ because $2u + t \ge t + u$ and $2t > t + u$. Hence the leading term satisfies $3u + v_p(\kappa + 2G) \ge t + u$, i.e., $2u + v_p(\kappa + 2G) \ge t$, proving $T \mid \kappa^2(\kappa + 2G)$. $\square$
 
-这个证书完全由
+This certificate depends solely on the denominator trace $(b_1, b_2, b_3, 10^{\ell})$. Setting
 
-```math
-(b_1,b_2,b_3,10^\ell)
-```
+$$
+S_{12} = m_1 + m_2,
+$$
 
-决定。
+we have $Q, G < 10^{S_{12}}$ and $\kappa \le 10 Q G < 10^{2S_{12}+1}$, which forces the general tail-length cone
 
-令
+$$
+\boxed{\ell \le 6 S_{12} + 3.}
+$$
 
-```math
-S_{12}=m_1+m_2.
-```
+In particular, $m_3 \le 6 S_{12} + 3$ in $A_2$ and $\mathrm{DD}$, while $m_3 - g \le 6 S_{12} + 3$ in $A_1$.
 
-由
+For $A_2$ specifically, put $T_2 = 10^{m_2}$, $B = b_1$, and $x = b_2 / T_2$. From [A2-G01](a2-reduction.md#a2-g01), $(2B + x)(1 + 100 x^2) < 100 x$ implies $x < 1/(2B)$, hence $G < T_2 / 2$. If $B = 1$, then $Q < 3 T_2 / 2$ and $b_3 > 10^{m_3}/2$; if $B = 2$, then $Q < 9 T_2 / 4$ and $b_3 > 5 \cdot 10^{m_3}/6$. In both cases $\kappa < 3 T_2^2 / 2$, and since $T_2 \ge 100$, we have $\kappa + 2G < 151 T_2^2 / 100$. Thus $10^{m_3} \le \kappa^2(\kappa + 2G) < 10 T_2^6$, tightening $A_2$ to
 
-```math
-Q,G<10^{S_{12}}
-```
-
-以及 \(QG<\kappa\le10QG\)，得到公共粗尾长锥
-
-```math
-\boxed{\ell\le6S_{12}+3}.
-```
-
-于是 A2/DD 有
-
-```math
-\boxed{m_3\le6S_{12}+3},
-```
-
-A1 有
-
-```math
-\boxed{m_3-g\le6S_{12}+3}.
-```
-
-对 A2，还可令 \(T_2=10^{m_2}\)、\(B=b_1\)、\(x=b_2/T_2\)。G01 的
-\((2B+x)(1+100x^2)<100x\) 给 \(x<1/(2B)\)，所以 \(G<T_2/2\)。
-若 \(B=1\)，则 \(Q<3T_2/2\)、\(b_3>10^{m_3}/2\)；若 \(B=2\)，则
-\(Q<9T_2/4\)、\(b_3>5\cdot10^{m_3}/6\)。所以两种情形均有
-\(\kappa<3T_2^2/2\)，而 \(T_2\ge100\) 给
-\(\kappa+2G<151T_2^2/100\)。于是
-\(10^{m_3}\le\kappa^2(\kappa+2G)<10 T_2^6\)，即 A2 满足
-\(m_3\le 6m_2\)。
+$$
+\boxed{m_3 \le 6 m_2.}
+$$
 
 ---
 
 <a id="c04"></a>
-### C04　完整素幂 denominator complement
+## C04. Full Prime-Power Denominator Complement
 
-**状态：已严格完成。** 任意分母、位数及既约分子。
+Dependencies: [C02](#c02).
 
-依赖：[C02](#c02)
+### Full Prime-Power Divisibility for Denominator Recovery
 
-#### Denominator recovery 的完整素幂整除
+Define the three pairwise-complement denominator expressions
 
-**状态：已严格完成（必要条件）。** 令
+$$
+C_1 = b_2 \cdot 10^{m_3} + b_3, \qquad C_2 = b_1 \cdot 10^{m_2+m_3} + b_3, \qquad C_3 = (b_1 \cdot 10^{m_2} + b_2) \cdot 10^{m_3}.
+$$
 
-```math
-C_1=b_2 10^{m_3}+b_3,\quad
-C_2=b_1 10^{m_2+m_3}+b_3,\quad
-C_3=(b_1 10^{m_2}+b_2)10^{m_3}.
-```
+Every original exact lift satisfies the full prime-power divisibility constraints
 
-任意原 exact lift 必满足
+$$
+\boxed{
+b_i \mid \operatorname{lcm}(b_j, b_k, C_i) \qquad (\lbrace i, j, k \rbrace = \lbrace 1, 2, 3 \rbrace).
+}
+$$
 
-```math
-\boxed{b_i\mid\operatorname{lcm}(b_j,b_k,C_i)
-\quad(\{i,j,k\}=\{1,2,3\}).}
-```
+*Proof.* Fix any prime $p$ and write $e_i = v_p(b_i)$. If $e_i \le \max(e_j, e_k)$, the divisibility at $p$ holds immediately. Suppose instead that $e_i > \max(e_j, e_k)$. Then coordinate $i$ uniquely attains the maximum $p$-adic denominator depth among the three blocks. By coprimality $\gcd(a_i, b_i) = 1$, $y_i = q a_i / b_i$ is a $p$-adic unit while $p \mid y_j$ and $p \mid y_k$. Hence on the integer sphere $H^2 = y_1^2 + y_2^2 + y_3^2 \equiv y_i^2 \not\equiv 0 \pmod{p}$, so $H$ is a $p$-adic unit. The word equation $q \alpha = H \beta$ then gives
 
-逐素数证明：若 `ei>max(ej,ek)`，则该 sphere 坐标独占分母最大深度，
-其 `yi` 为单位而另外两个为 `p` 的倍数，所以 `H²=yi²!=0 modp`，
-`H` 为单位。原 word 给 `vp(beta)=ei+vp(alpha)>=ei`；
-`beta-Ci` 是该分母乘十进制整数权重，亦含完整 `p^ei`，故
-`vp(Ci)>=ei`。若最大值未独占，则其他分母已承载所需深度。
-因此整除保留每个素数幂，不仅是 radical 支持。
+$$
+v_p(\beta) = v_p(q) + v_p(\alpha) - v_p(H) \ge e_i.
+$$
 
-特别地
+On the other hand, $\beta - C_i$ equals $b_i$ multiplied by a decimal integer weight, so $v_p(\beta - C_i) \ge e_i$. Consequently $v_p(C_i) \ge e_i$, establishing the prime-power divisibility at $p$. $\square$
 
-```math
-\boxed{b_1\mid\operatorname{lcm}(b_2,b_3,b_2 10^{m_3}+b_3).}
-```
+In particular, specializing to $i = 1$ yields
 
-右端由最后两个分母确定，因而固定这两个分母后，第一分母的候选
-可有效穷尽。对 `1<=b2,b3<=9`，粗界为 `b1<=9*9*99=8019`。
-这不是无界后缀的统一上界。`C2,C3` 还含相应分母的位数，不能
-照搬第一分母的有效有限性到全部三分母的并集。
+$$
+\boxed{b_1 \mid \operatorname{lcm}\bigl(b_2, b_3, b_2 \cdot 10^{m_3} + b_3\bigr).}
+$$
 
-对于 `p∤10`，第三项还给 tail 非十进制部分的深度界
-`v_p(b3)<=max(v_p(b1),v_p(b2),v_p(Q))`。
-这些整除均来自同一原 sphere/word，不构成额外高度预算。
+Because the right-hand side depends only on $(b_2, b_3)$, fixing the last two denominators reduces $b_1$ to an explicit finite set of divisors; for $1 \le b_2, b_3 \le 9$, the coarse bound is $b_1 \le 9 \cdot 9 \cdot 99 = 8019$. Notice that $C_2$ and $C_3$ depend on $m_2$ and $m_3$ respectively, so this finite determination of $b_1$ from $(b_2, b_3)$ does not directly give a parameter-free global bound across all three denominators simultaneously. For primes $p \nmid 10$, the $i = 3$ condition isolates the non-decimal tail depth bound
+
+$$
+v_p(b_3) \le \max\bigl(v_p(b_1), v_p(b_2), v_p(Q)\bigr).
+$$
 
 ---
 
 <a id="c05"></a>
-### C05　原 coefficient plane 的 norm 与二进分母条件
+## C05. Norm of the Denominator Plane and Dyadic Denominator Conditions
 
-**状态：已严格完成。** 任意共同 content；D-norm 和正二进最大深度必要条件。
+Dependencies: [C02](#c02).
 
-依赖：[C02](#c02)
+For any prime $p$, let $e_i = v_p(b_i)$ and $E = \max(e_1, e_2, e_3)$. The coordinate recovery relation
 
-对任意素数 \(p\)，记
+$$
+v_p\bigl(\gcd(q, y_i)\bigr) = E - e_i
+$$
 
-```math
-e_i=v_p(b_i),\qquad E=\max(e_1,e_2,e_3).
-```
+transfers the denominator valuation pattern directly onto the integer sphere.
 
-逐坐标 recovery
+For an odd prime $p \notin \lbrace 2, 5 \rbrace$, if the maximum $E$ is attained by a unique block, the complement divisibility [C04](#c04) forces relationships between $p$-adic depths of $C_i$ and the remaining blocks; when two blocks attain the maximum $E$ and $p \equiv 3 \pmod{4}$, the binary-sum-of-squares condition on the sphere restricts $E - e_k$ via parity. Any finer unique-max or pair-max closure requires the corresponding branch-specific lemma.
 
-```math
-v_p(\gcd(q,y_i))=E-e_i
-```
+For $p = 2$, write $E_2 = \max_i v_2(b_i)$, distinguishing $E_2 > 0$ from all-odd denominators ($E_2 = 0$). Whenever $E_2 > 0$, coprimality ensures $a_i$ is odd at any index achieving $E_2$, so at least one $y_i$ is odd. Reducing $y_1^2 + y_2^2 + y_3^2 = H^2$ modulo $4$ implies $H$ is odd and exactly one $y_i$ is odd, forcing the maximum dyadic depth to be attained uniquely:
 
-把 denominator exponent pattern 精确送入整数球面。
+$$
+\boxed{E_2 > 0 \Longrightarrow \max_i v_2(b_i) \text{ is attained at a unique index.}}
+$$
 
-对于奇素数 \(p\ne2,5\)，若最大赋值只在一块出现，则 complementary denominator relation 强迫另外两块的 \(p\)-进指数相等；pair-max 情形结合二平方和局部条件，会对 \(p\bmod4\) 产生严格限制。所有更细的 unique-max / pair-max 结论必须引用相应分支的已审计 lemma，不能从这张 skeleton 自动外推全局关闭。
+When $E_2 = 0$, $H$ need not be odd (an all-even triple $(y_1, y_2, y_3)$ is consistent modulo $4$); all-odd denominators in DD are closed separately in [dd.md#dd-08](dd.md#dd-08).
 
-对 \(p=2\)，必须区分 \(E_2=\max_i v_2(b_i)>0\) 与三个分母全奇。
-若 \(E_2>0\)，在达到最大值的坐标上，既约性保证 \(a_i\) 为奇数，
-故至少一个 \(y_i\) 为奇数。整数球面模 \(4\) 给出 \(H\) 为奇数，
-且三个 \(y_i\) 中恰有一个奇数。因此
+When $E_2 \ge 2$, modulo $8$ sphere arithmetic gives a denominator-only parity condition: among the other two blocks, the number of denominators of exact dyadic valuation $E_2 - 1$ must be even ($0$ or $2$). Indeed, each such denominator has positive $2$-adic depth, so its coprime numerator is odd and contributes $y_j^2 \equiv 4 \pmod{8}$, shallower denominators contribute $0 \pmod{8}$, and both the unique maximum coordinate and $H$ have odd square $1 \pmod{8}$. Having a single block at depth $E_2 - 1$ would force $1 \equiv 1 + 4 \pmod{8}$, a contradiction. When $E_2 = 1$, parities of the shallower numerators are unrestricted by the denominators alone; the DD one-digit even-tail closure uses additional numerator data in [dd.md#dd-10](dd.md#dd-10).
 
-```math
-\boxed{E_2>0\Longrightarrow\max_i v_2(b_i)\text{ 必须唯一取得}.}
-```
+The word equation $q \alpha = H \beta$ yields one further immediate dyadic rule: if $b_3$ is odd, then $\beta = Q \cdot 10^{m_3} + b_3$ is odd. Should $E_2 > 0$ hold simultaneously, the sphere forces $H$ odd while $q$ is even, making $q \alpha$ even and $H \beta$ odd, a contradiction. Hence
 
-若 \(E_2=0\)，不能直接断言 \(H\) 为奇数，也不能断言最大值唯一。
-例如全偶球面坐标不被模 \(4\) 排除。DD 的全奇分母另见 [DD 全奇分母规范排除](dd.md)。
+$$
+\boxed{b_3 \text{ odd} \Longrightarrow b_1, b_2, b_3 \text{ are all odd.}}
+$$
 
-若 `E2>=2`，模八还给出一个 denominator-only 必要条件：另外两块中
-深度恰为 `E2-1` 的分母数量必须为偶数（零或二）。这些深度为正，
-既约性使对应分子为奇数，故其 `yi²=4 mod8`；更浅分母的坐标平方
-为零，最大深度坐标与 `H` 的奇平方都为一。因此单独一块相差一层
-会给 `1=1+4 mod8`，矛盾。`E2=1` 时其他分子的奇偶自由，不能只数
-分母。DD 对一位偶尾的完整应用见
-[DD 一位偶尾闭域](dd.md)。
+---
 
-原 word equation 还给出一个更直接的接口：若 `b3` 为奇数，则完整
-`beta=Q*10^m3+b3` 为奇数。假如 `E2>0`，上面的 sphere 条件使 `H`
-为奇数，而 `q alpha` 为偶数，违反 `q alpha=H beta`。因此
-```math
-\boxed{b_3\text{ 奇}\Longrightarrow b_1,b_2,b_3\text{ 全奇}.}
-```
-这里仍不推断全奇分母下的 `H` 奇偶；它只排除奇尾分母与偶前缀分母
-同时出现的无界状态。
+### Norm Obstruction on the Original Denominator Plane
 
-#### 原始 coefficient plane 的分母 norm 阻碍
+This subsection applies uniformly for arbitrary $3$-adic valuations and shared content across the three denominators. Using the six original decimal blocks, define
 
-**状态：已严格完成（跨分支必要条件与无界剩余类排除）。** 本节不要求
-三个分母有相同三进赋值。仍使用原始六个十进制块，定义
-```math
-(t_1,t_2,t_3)
-=(b_1 10^{n_2+n_3},b_2 10^{n_3},b_3),\qquad D=\beta,
-```
-```math
-\boxed{\Delta_{\rm dec}=t_1^2+t_2^2+t_3^2-D^2.}
-```
-这里 `Delta_dec` 由三个分母和六块的位数决定，不含分子的数值。
-若 exact lift 成立，则
-```math
-\boxed{\Delta_{\rm dec}\ge0,\qquad
-\Delta_{\rm dec}\text{ 是两个有理平方之和}.}
+$$
+(t_1, t_2, t_3) = \bigl(b_1 \cdot 10^{n_2+n_3},\; b_2 \cdot 10^{n_3},\; b_3\bigr), \qquad D = \beta,
+$$
+
+and form the decimal norm discriminant
+
+$$
+\boxed{\Delta_{\mathrm{dec}} = t_1^2 + t_2^2 + t_3^2 - D^2.}
+$$
+
+Notice that $\Delta_{\mathrm{dec}}$ depends only on the denominators $b_i$ and the six block digit lengths $(n_i, m_i)$, not on the numeric values of the numerators. Whenever an exact lift exists,
+
+$$
+\boxed{\Delta_{\mathrm{dec}} \ge 0, \qquad \Delta_{\mathrm{dec}} \text{ is a sum of two rational squares.}}
 \tag{D-norm}
-```
-特别地，若 `Delta_dec!=0`，每个 `p=3 mod4` 的赋值都必须为偶数。
-这是一条原 sphere/word equation 的必然投影。
+$$
 
-#### 精确 Gaussian identity
+In particular, if $\Delta_{\mathrm{dec}} \neq 0$, then $v_p(\Delta_{\mathrm{dec}})$ is even for every prime $p \equiv 3 \pmod{4}$.
 
-由 [C02](#c02)，原线性等式可写成
-```math
-DH=t_1y_1+t_2y_2+t_3y_3.
-```
-令 `s=H+y3>0`，以及
-```math
-G_{\rm dec}=(D+t_3)(y_1+iy_2)-(t_1+it_2)s.
-```
-直接展开得到恒等式
-```math
+### Exact Gaussian Identity
+
+By [C02](#c02), $q \alpha = H \beta$ writes cleanly as
+
+$$
+D H = t_1 y_1 + t_2 y_2 + t_3 y_3.
+$$
+
+Put $s = H + y_3 > 0$ and define the Gaussian integer
+
+$$
+G_{\mathrm{dec}} = (D + t_3)(y_1 + i y_2) - (t_1 + i t_2) s.
+$$
+
+Direct algebraic expansion yields the exact identity
+
+$$
 \begin{aligned}
-N(G_{\rm dec})-\Delta_{\rm dec}s^2
-={}&-(D+t_3)^2(H^2-y_1^2-y_2^2-y_3^2)\\
-&+2(D+t_3)s(DH-t_1y_1-t_2y_2-t_3y_3).
+N(G_{\mathrm{dec}}) - \Delta_{\mathrm{dec}} s^2 ={} & -(D + t_3)^2(H^2 - y_1^2 - y_2^2 - y_3^2) \\
+& + 2(D + t_3)s(D H - t_1 y_1 - t_2 y_2 - t_3 y_3).
 \end{aligned}
 \tag{D-norm-identity}
-```
-两括号由 sphere 与原 coefficient plane 同时为零。因此
-`Delta_dec=N(G_dec/s)`，证明 (D-norm)，包括 `Delta_dec=0` 的情形。
-对 `p=3 mod4`，两个整数平方之和若被 `p` 整除，则两个整数都被 `p`
-整除；除尽共同 `p` content 后，该和的赋值为零。清除有理分母只改变
-偶数赋值，故非零有理 norm 的 `p` 赋值必为偶数。
+$$
 
-#### 任意共同三进 content 下的模九排除
+Both parentheses on the right vanish by the sphere equation and the concatenated linear identity. Hence $\Delta_{\mathrm{dec}} = N(G_{\mathrm{dec}} / s)$, proving [(D-norm)](#c05) (including the degenerate case $\Delta_{\mathrm{dec}} = 0$). For any prime $p \equiv 3 \pmod{4}$, a sum of two integer squares divisible by $p$ has both summands divisible by $p$, so clearing common $p$-content leaves valuation $0$; dividing out the rational denominator $s^2$ shifts valuations by an even integer, so $v_p(\Delta_{\mathrm{dec}})$ is necessarily even whenever $\Delta_{\mathrm{dec}} \neq 0$.
 
-令
-```math
-j=\min_i v_3(b_i),\qquad c_i=b_i/3^j.
-```
-至少一个 `ci` 为三进单位。所有十进制权重为 `1 mod9`，所以
-```math
-\frac{\Delta_{\rm dec}}{3^{2j}}
-\equiv\sum_i c_i^2-\left(\sum_i c_i\right)^2
-=-2(c_1c_2+c_1c_3+c_2c_3)\pmod9.
-```
-若 pair sum 为 `3` 或 `6 mod9`，右侧恰被三整除而不被九整除，
-故 `v3(Delta_dec)=2j+1`，与 (D-norm) 矛盾。因此得到无界排除
-```math
-\boxed{c_1c_2+c_1c_3+c_2c_3\equiv3\text{ 或 }6\pmod9
-\Longrightarrow\varnothing.}
+---
+
+### Modulo $9$ Exclusion Under Arbitrary Common $3$-Adic Content
+
+Set $j = \min_i v_3(b_i)$ and $c_i = b_i / 3^j$, so at least one $c_i$ is a $3$-adic unit. Every power of $10$ satisfies $10^k \equiv 1 \pmod{9}$, giving
+
+$$
+\frac{\Delta_{\mathrm{dec}}}{3^{2j}} \equiv \sum_{i=1}^3 c_i^2 - \left(\sum_{i=1}^3 c_i\right)^2 = -2(c_1 c_2 + c_1 c_3 + c_2 c_3) \pmod{9}.
+$$
+
+If $c_1 c_2 + c_1 c_3 + c_2 c_3 \equiv 3 \text{ or } 6 \pmod{9}$, the right-hand side is divisible by $3$ but not by $9$, giving $v_3(\Delta_{\mathrm{dec}}) = 2j + 1$, contradicting [(D-norm)](#c05). Thus we obtain the unbounded exclusion rule
+
+$$
+\boxed{c_1 c_2 + c_1 c_3 + c_2 c_3 \equiv 3 \text{ or } 6 \pmod{9} \Longrightarrow \varnothing.}
 \tag{D9-general}
-```
-这覆盖任意分子、任意位数和任意三个分母的三进赋值差。
-例如 `ci=(1,3,3) mod9` 已被排除，超出 §10.1 的共同赋值范围。
-当 `ci` 同为单位且同模三符号时，`sum ci=0 mod3`，此条件恰与
-(D9) 相同；`(1,1,4) mod9` 则属于模九允许剩余类。
+$$
 
-在 702 个至少含一个三进单位的模九系数类中，(D9-general) 排除 144 类；其余 558 类在原 sphere/plane 模九投影上存在允许点，留待分支级条件进一步筛除。
+This applies for arbitrary numerators, arbitrary digit lengths, and arbitrary $3$-adic valuation gaps among the denominators (for instance, $(c_1, c_2, c_3) \equiv (1, 3, 3) \pmod{9}$ is already impossible). When all $c_i$ are units in the same residue class modulo $3$, we have $\sum c_i \equiv 0 \pmod{3}$, reducing [(D9-general)](#c05) to [(D9)](#c06), while triples such as $(1, 1, 4) \pmod{9}$ remain admissible modulo $9$. Among the $702$ triples in $(\mathbb{Z}/9\mathbb{Z})^3$ with at least one unit, [(D9-general)](#c05) eliminates $144$ classes outright and leaves $558$ admissible modulo $9$ classes for branch-level elimination.
+
+---
 
 <a id="c06"></a>
-### C06　模九无界排除及十进制幂分母推论
+## C06. Modulo $9$ Unbounded Exclusion and Power-of-Ten Corollaries
 
-**状态：已严格完成。** 共同三进单位与一般 pair-sum 3/6 阻碍；允许类仍不是解。
+Dependencies: [C05](#c05).
 
-依赖：[C05](#c05)
+### Modulo $9$ Obstruction for Equal $3$-Adic Valuations
 
-#### 同三进赋值分母的模九阻碍
+Suppose the denominators share a common $3$-adic valuation and common sign modulo $3$:
 
-**状态：已严格完成（跨分支必要条件与无界子域排除）。** 假设
-```math
-v_3(b_1)=v_3(b_2)=v_3(b_3)=E\ge0,\qquad
-c_i:=b_i/3^E\equiv c\pmod3\quad(i=1,2,3),
-```
-其中选取 `c=1` 或 `c=-1`。若原 exact lift 成立，则必须有
-```math
-\boxed{c_1^2+c_2^2+c_3^2\equiv0\pmod9,}
-\qquad
-\boxed{c_1+c_2+c_3\equiv6c\pmod9.}
+$$
+v_3(b_1) = v_3(b_2) = v_3(b_3) = E \ge 0, \qquad c_i := \frac{b_i}{3^E} \equiv c \pmod{3} \quad (i = 1, 2, 3),
+$$
+
+with $c \in \lbrace 1, -1 \rbrace$. Every original exact lift must satisfy
+
+$$
+\boxed{c_1^2 + c_2^2 + c_3^2 \equiv 0 \pmod{9},} \qquad \boxed{c_1 + c_2 + c_3 \equiv 6c \pmod{9}.}
 \tag{D9}
-```
-两条件在上述同剩余类假设下等价。因此违反 (D9) 的分母子域在任意分子与位数下为空；其余模九允许类或不同三进赋值情形转入对应分支处理。
+$$
 
-#### 固定十进制权重上的三进正规化
+Under $c_i \equiv c \pmod{3}$, these two congruences are equivalent. Any denominator subdomain violating [(D9)](#c06) is empty across all numerators and digit lengths.
 
-使用 [C02](#c02) 的整数球面与原线性等式。令
-```math
-q=3^E q',\qquad q'=\operatorname{lcm}(c_1,c_2,c_3),
-\qquad y_i=q'a_i/c_i.
-```
-把 `q alpha=H beta` 除以 `3^E` 得到精确线性式
-```math
-\sum_i c_i X_i y_i=H\sum_i c_i Y_i,
-```
-其中 `(X_1,X_2,X_3)=(10^{n_2+n_3},10^{n_3},1)`，
-`(Y_1,Y_2,Y_3)=(10^{m_2+m_3},10^{m_3},1)`。
+### $3$-Adic Normalization at Fixed Decimal Weights
 
-取 `t=min(v3(y1),v3(y2),v3(y3),v3(H))`，令 `z_i=y_i/3^t`、`h=H/3^t`。
-球面与这条**固定权重**线性式均可在不改变权重的条件下同时除以 `3^t`。
-于是至少一个 `(z1,z2,z3,h)` 是三进单位，并有
-```math
-\sum_i z_i^2=h^2,\qquad
-\sum_i c_i z_i\equiv h\sum_i c_i\pmod9,
+Start from [C02](#c02) and write $q = 3^E q'$, where $q' = \operatorname{lcm}(c_1, c_2, c_3)$ and $y_i = q' a_i / c_i$. Dividing $q \alpha = H \beta$ by $3^E$ preserves every decimal weight:
+
+$$
+\sum_{i=1}^3 c_i X_i y_i = H \sum_{i=1}^3 c_i Y_i,
+$$
+
+with $(X_1, X_2, X_3) = (10^{n_2+n_3}, 10^{n_3}, 1)$ and $(Y_1, Y_2, Y_3) = (10^{m_2+m_3}, 10^{m_3}, 1)$.
+
+Let $t = \min\bigl(v_3(y_1), v_3(y_2), v_3(y_3), v_3(H)\bigr)$ and set $z_i = y_i / 3^t$, $h = H / 3^t$. Dividing both the sphere equation and the fixed-weight linear equation by $3^{2t}$ and $3^t$ respectively produces a $3$-adically primitive tuple $(z_1, z_2, z_3, h)$ satisfying $X_i \equiv Y_i \equiv 1 \pmod{9}$, hence
+
+$$
+\sum_{i=1}^3 z_i^2 = h^2, \qquad \sum_{i=1}^3 c_i z_i \equiv h \sum_{i=1}^3 c_i \pmod{9}.
 \tag{D9-spine}
-```
-因为所有 `X_i,Y_i` 均为 `1 mod9`。
+$$
 
-若 `3 not|h`，球面模三说明恰有一个 `z_i` 为单位；线性式模三却要求
-`sum z_i=0`，矛盾。因此 `3|h`。球面模三与三进本原性随后说明
-三个 `z_i` 都为单位；它们的和为零又强迫三者同为 `sigma mod3`，
-其中 `sigma=1` 或 `sigma=-1`。
+If $3 \nmid h$, then $\sum z_i^2 = h^2 \not\equiv 0 \pmod{3}$ implies exactly one $z_i$ is a $3$-adic unit, whereas the linear congruence modulo $3$ with $c_i \equiv c \pmod{3}$ forces $\sum z_i \equiv 0 \pmod{3}$, a contradiction. Hence $3 \mid h$. Then $\sum z_i^2 \equiv 0 \pmod{3}$ together with $3$-adic primitivity implies every $z_i$ is a $3$-adic unit, and $\sum z_i \equiv 0 \pmod{3}$ forces all three $z_i$ to share a common residue $\sigma \in \lbrace 1, -1 \rbrace \pmod{3}$.
 
-写
-```math
-z_i=\sigma+3t_i,\qquad c_i=c+3u_i.
-```
-球面模九给出
-```math
-3+6\sigma\sum_i t_i\equiv0\pmod9,
-\qquad\sum_i t_i\equiv\sigma\pmod3.
-```
-另一方面 `3|h` 且 `3|sum c_i`，所以 (D9-spine) 的右端为零模九。
-代回左端并除以三，得到
-```math
-c\sigma+c\sum_i t_i+\sigma\sum_i u_i\equiv0\pmod3,
-\qquad\sum_i u_i\equiv c\pmod3.
-```
-因此 `sum c_i=3c+3 sum u_i=6c mod9`，且
-`sum c_i^2=3+6c sum u_i=0 mod9`，证明 (D9)。
+Write $z_i = \sigma + 3 t_i$ and $c_i = c + 3 u_i$. The sphere modulo $9$ yields
 
-**推论。** 若 `c_1=c_2=c_3`，则 `sum c_i^2=3c_1^2 not=0 mod9`，
-故所有等分母候选为空。这重新在公共框架中给出了等分母排除，
-同时把它扩展到许多不相等的分母；它不借用外部 DD closure 前提。
-更一般，若 `c1,c2,c3` 具有同一模九单位剩余类，也同样为空。
-因此对任意正整数 `b` 与非负整数 `e1,e2,e3`，整个
-`(b1,b2,b3)=(b*10^e1,b*10^e2,b*10^e3)` 十进制分母射线均被排除；
-特别地三个分母都是十进制幂的状态已全部关闭，不留 equal-prefix 例外。
+$$
+3 + 6 \sigma \sum_{i=1}^3 t_i \equiv 0 \pmod{9} \implies \sum_{i=1}^3 t_i \equiv \sigma \pmod{3}.
+$$
 
-同一模九过滤共检验 54 个三进单位且同模三符号的有序分母剩余类，其中 36 类在原球面与线性方程投影上均无允许点，其余 18 类保留至分支级论证。
+Because $3 \mid h$ and $3 \mid \sum c_i$, the right-hand side of [(D9-spine)](#c06) vanishes modulo $9$. Expanding the left-hand side modulo $9$ and dividing by $3$ gives
+
+$$
+c \sigma + c \sum_{i=1}^3 t_i + \sigma \sum_{i=1}^3 u_i \equiv 0 \pmod{3} \implies \sum_{i=1}^3 u_i \equiv c \pmod{3}.
+$$
+
+Consequently $\sum c_i \equiv 3c + 3c \equiv 6c \pmod{9}$ and $\sum c_i^2 \equiv 3 + 6c \sum u_i \equiv 9 \equiv 0 \pmod{9}$, proving [(D9)](#c06).
+
+**Corollary (Denominators with equal $3$-adic residue and powers of $10$).** Whenever $c_1 \equiv c_2 \equiv c_3 \pmod{9}$ (in particular when $c_1 = c_2 = c_3$), we have $\sum c_i^2 \equiv 3 c_1^2 \not\equiv 0 \pmod{9}$. Thus every equal-denominator family $(b_1 = b_2 = b_3)$ is empty, and more generally every decimal denominator ray
+
+$$
+(b_1, b_2, b_3) = (b \cdot 10^{e_1},\; b \cdot 10^{e_2},\; b \cdot 10^{e_3}) \qquad (b \ge 1,\ e_1, e_2, e_3 \ge 0)
+$$
+
+is unconditionally excluded across all branches and numerator heights. In particular, no triple of pure powers of $10$ can admit an exact lift.
+
+Among the $54$ ordered denominator residue triples modulo $9$ having $3$-adic unit coordinates in a shared residue class modulo $3$, condition [(D9)](#c06) eliminates $36$ classes outright and leaves $18$ classes to branch-level arguments.
+
+---
 
 <a id="c07"></a>
-### C07　单位前缀与一位尾分母排除
+## C07. Complete Exclusion of Unit-Prefix, One-Digit-Tail Denominators
 
-**状态：已严格完成。** b1=b2=1，1≤b3≤9，全部正分子。
+Dependencies: [C05](#c05), [C04](#c04).
 
-依赖：[C05](#c05)、[C04](#c04)
+### Exhaustive Proof for $(b_1, b_2) = (1, 1)$ and $1 \le b_3 \le 9$
 
-#### 单位前缀分母与一位第三分母全部排除
+Suppose
 
-**状态：已严格完成（整个无界分母子域）。** 假设
-```math
-\boxed{b_1=b_2=1,\qquad1\le b_3\le9.}
-```
-对任意正整数 `a1,a2,a3` 及任意三分子位数，均不存在原 exact lift。
-本节没有限制分子的高度，也不依赖有界搜索。
+$$
+\boxed{b_1 = b_2 = 1, \qquad 1 \le b_3 \le 9.}
+$$
 
-由 §3，`q=b3`，故
-```math
-(y_1,y_2,y_3)=(b_3a_1,b_3a_2,a_3),\qquad
-H^2=y_1^2+y_2^2+y_3^2,\qquad b_3\alpha=H(110+b_3),
-```
-其中 `H` 是正整数，`gcd(a3,b3)=1`。按第三分母作穷尽分支：
+Then no triple of positive reduced numerators $(a_1, a_2, a_3)$ of any digit lengths satisfies the exact lift equation.
 
-1. `b3=1`：三个分母相等，由 §10.1 排除。
-2. `b3=3,6,9`：取 `p=3`；`b3=7`：取 `p=7`。球面模 `p` 给
-   `H²=a3²!=0 modp`，所以 `H` 是 `p`-unit；但 `110+b3` 也是
-   `p`-unit，而 `b3 alpha` 被 `p` 整除。整数 word equation 矛盾。
-3. `b3=2,4,6,8`：既约性使 `a3` 奇，球面使 `H` 奇，原分子 word
-   `alpha=A12*10^n3+a3` 也奇。若 `v2(b3)=1`，`110+b3` 被四整除；
-   若 `v2(b3)>=2`，`110+b3` 恰含一个二。两种情况都使 word equation
-   的两端二进赋值不同。与上一项重叠的 `b3=6` 不影响穷尽性。
-4. `b3=5`：word equation 给 `H=alpha/23`，故
-   `H=2a3 mod5`，因为 `alpha=a3 mod5`。球面却给 `H²=a3² mod5`。
-   于是 `4a3²=a3² mod5`，与 `5 not|a3` 矛盾。
+*Proof.* By [C02](#c02), $q = b_3$, so $(y_1, y_2, y_3) = (b_3 a_1, b_3 a_2, a_3)$, the integer sphere is $H^2 = y_1^2 + y_2^2 + y_3^2$, and the word equation becomes
 
-这些情形覆盖全部一位正分母，证明命题。DD 中 `m3=1,n3>1` 的
-单位前缀 slice 是本节的一个完整推论，见
-[dd.md](dd.md)。它不覆盖一般前缀分母，
-也不把 DD、A2 或 A1 任何完整分支提升为已关闭。
+$$
+b_3 \alpha = H(110 + b_3),
+$$
+
+with $\gcd(a_3, b_3) = 1$. Consider all nine values of $b_3$ exhaustively:
+
+1. **$b_3 = 1$.** All three denominators equal $1$, excluded by [C06](#c06).
+2. **$b_3 \in \lbrace 3, 6, 9 \rbrace$ ($p = 3$) or $b_3 = 7$ ($p = 7$).** The sphere modulo $p$ gives $H^2 \equiv a_3^2 \not\equiv 0 \pmod{p}$, so $p \nmid H$. Likewise $p \nmid (110 + b_3)$, contradicting $p \mid b_3 \alpha = H(110 + b_3)$.
+3. **$b_3 \in \lbrace 2, 4, 6, 8 \rbrace$.** Coprimality forces $a_3$ odd, so the sphere gives $H$ odd and the concatenation word $\alpha = (a_1 \cdot 10^{n_2} + a_2) \cdot 10^{n_3} + a_3$ is also odd. When $v_2(b_3) = 1$, $4 \mid (110 + b_3)$ while $v_2(b_3 \alpha) = 1$; when $v_2(b_3) \ge 2$, $v_2(110 + b_3) = 1$ while $v_2(b_3 \alpha) \ge 2$. In both cases the two sides of $b_3 \alpha = H(110 + b_3)$ have unequal $2$-adic valuations.
+4. **$b_3 = 5$.** Here $110 + 5 = 115 = 5 \cdot 23$, so the word equation simplifies to $H = \alpha / 23$. Because $23 \equiv 3 \pmod{5}$ has inverse $2 \pmod{5}$ and $\alpha \equiv a_3 \pmod{5}$, we get $H \equiv 2 a_3 \pmod{5}$, whence $H^2 \equiv 4 a_3^2 \pmod{5}$. Yet the sphere gives $H^2 \equiv a_3^2 \pmod{5}$, forcing $3 a_3^2 \equiv 0 \pmod{5}$, contradicting $5 \nmid a_3$. $\square$
+
+In particular, the unit-prefix DD slice ($m_3 = 1$, $n_3 > 1$) is an immediate corollary (see [dd.md](dd.md)).
+
+---
 
 <a id="c08"></a>
-### C08　一位尾分母的 prefix 整除
+## C08. Prefix Divisibility for One-Digit Tail Denominators
 
-**状态：已严格完成。** b3≤9；一般位数上 b3|10Q，unique-five-tail 的单位范围逐项保留。
+Dependencies: [C04](#c04).
 
-依赖：[C04](#c04)
+### Unbounded Prefix Divisibility $b_3 \mid 10 Q$
 
-#### 一位第三分母的无界 prefix 整除
+Let $Q = b_1 \cdot 10^{m_2} + b_2$. For arbitrary numerator digit lengths, arbitrary prefix denominators $(b_1, b_2)$, and any branch, every exact lift with $1 \le b_3 \le 9$ satisfies
 
-**状态：已严格完成（无界必要条件）。** 令
-`Q=b1*10^m2+b2`。不论三个分子位数及分支为何，只要 `1<=b3<=9`，
-原 exact lift 必满足
+$$
+\boxed{b_3 \mid 10 Q.}
+$$
 
-```math
-\boxed{b_3\mid10Q.}
-```
+*Proof.* Assume by way of contradiction that some prime $p$ satisfies $e_3 = v_p(b_3) > t = v_p(10 Q)$. Since $\beta = 10 Q + b_3$ and $1 \le b_3 \le 9$, we have $v_p(\beta) = v_p(Q \cdot 10 + b_3)$. Careful prime-by-prime analysis excludes all $p \mid b_3$:
 
-这里两个前缀分母可任意大。依赖 §3 的 `q alpha=beta H`、整数球面，
-以及 §10 已证明的正二进最大分母深度唯一性。证明如下。
-若结论失败，取素数 `p` 满足
-`e3=v_p(b3)>t=v_p(10Q)`。因 `beta=10Q+b3`，`v_p(beta)=t`。
-原 word equation 给 `v_p(R)=v_p(alpha)-t>=-t`。
+- **$p = 5$.** Since $1 \le b_3 \le 9$, $v_5(b_3) \le 1 \le v_5(10 Q)$, impossible.
+- **$p = 2$.** By [C05](#c05), since $E_2 = \max_i v_2(b_i) \ge e_3 > 0$, the maximum dyadic depth $E_2$ is attained by a unique block, forcing $H$ odd. Then $q \alpha = H \beta$ gives $v_2(\beta) = v_2(q) + v_2(\alpha) \ge E_2 \ge e_3 > t = v_2(10Q)$, which contradicts $\beta = 10Q + b_3$ having $v_2(\beta) = \min(v_2(10Q), e_3)$ unless $t = v_2(10Q) \ge e_3$, impossible. (Equivalently, $v_2(\mathcal{R}) = v_2(H) - v_2(q) = -E_2 \le -e_3 < -t$, whereas $v_2(\beta) = \min(v_2(10Q), e_3) \le t$ gives $v_2(\alpha/\beta) \ge -t$.)
+- **$p \in \lbrace 3, 7 \rbrace$.** Put $E = \max_i v_p(b_i) \ge e_3$. Because $v_p(Q) \le t < e_3 \le E$, it is impossible for $p^E$ to divide all three denominators simultaneously (if it did, $e_3 = E$ and both $b_1, b_2$ would be divisible by $p^E$, forcing $v_p(Q) \ge E > t$). Hence among the three coordinates $y_1, y_2, y_3$ on the integer sphere, either one or two are $p$-adic units and the rest vanish modulo $p$. Because $p \equiv 3 \pmod{4}$ is inert in $\mathbb{Z}[i]$, neither a single nonzero square nor a sum of two nonzero squares is divisible by $p$. Thus $p \nmid H$, so $v_p(\mathcal{R}) = -E \le -e_3$, while $v_p(\beta) \le v_p(10Q) = t < e_3$ forces $v_p(\alpha/\beta) \ge -t > -e_3$, again a contradiction. $\square$
 
-- `p=5` 不可能：一位 `b3` 的五进深度至多一，而 `10Q` 至少含一个五。
-- `p=2` 时，正最大深度 `E=max_i v2(bi)>=e3` 唯一取得，球面中仅一个
-  `yi` 为奇数，故 `H` 奇、`v2(R)=-E<=-e3<-t`，矛盾。
-- 其余可能只有 `p=3,7`，均为 inert prime。三个分母不能同时达到最大
-  深度 `E`：若同时达到，则 `e3=E` 且 `v_p(Q)>=E`，与 `e3>t` 矛盾。
-  因此球面最浅层至多有两个单位坐标。一个单位平方不会为零；两个
-  单位平方之和也不会在 `p=3 mod4` 上为零。所以 `H` 为单位，
-  `v_p(R)=-E<=-e3<-t`，仍矛盾。
+In DD with $m_3 = 1$, $b_3 \mid 10 Q$ is equivalent to $v = b_3 / \gcd(10 Q, b_3) = 1$; its role in canonical recovery is detailed in [dd.md#dd-06](dd.md#dd-06).
 
-穷尽一位分母的素因子即得结论。DD 中此条件等价于 gcd-normal
-`v=b3/gcd(10Q,b3)=1`，其真实恢复字典见
-[DD canonical reader](dd.md#dd-06)。
-它关闭违反该整除的全部无界前缀状态；通过整除者继续受原分子 word、球面、位数与既约性约束。
+---
 
 <a id="c09"></a>
-### C09　后两分母一位有限子域（已关闭）
+## C09. Closure of the One-Digit Last-Two-Denominator Subdomain
 
-结合 [C04](#c04)、[C05](#c05)、[C08](#c08) 与 [C11](#c11) 的一致高度界，后两分母均为一位（$1\le b_2,b_3\le 9$，包含三位一体的全部一位分母）共产生 994 组初筛三元组，经 $b_3\mid 10Q$、二进、模九与模五过滤后剩 19 组，穷尽检验 3,804,494 个二次判别式行后确认零原解。
+Combining [C04](#c04), [C05](#c05), [C08](#c08), and the uniform height bound [C11](#c11), the entire subdomain where the last two denominators are one-digit integers ($1 \le b_2, b_3 \le 9$, which includes all one-digit denominator triples) reduces via [C04](#c04) to $994$ initial denominator triples $(b_1, b_2, b_3)$. Applying $b_3 \mid 10 Q$, the dyadic parity condition, the modulo $9$ filter, and modulo $5$ arithmetic cuts these to $19$ triples, and exhaustive testing of all $3{,}804{,}494$ induced quadratic discriminant candidates verifies zero exact solutions.
+
+---
 
 <a id="c11"></a>
-### C11　固定后两分母的统一有效高度界
+## C11. Uniform Effective Height Bound for Fixed Last Two Denominators
 
-**状态：已严格完成。** 适用于全部三个异常分支和任意正既约分母。设
-\(M=\max(m_1,m_2,m_3)\)；所有原解都满足 \(n_i\le6M+4\)。进一步，
-只给定后两分母的位数，所有六块已经有显式位数界。
+Dependencies: [C01](#c01), [C02](#c02), [C04](#c04).
 
-依赖：[C01](#c01)、[C02](#c02)、[C04](#c04)。
+This bound holds unconditionally across all three anomalous branches and all positive reduced triples. Let $M = \max(m_1, m_2, m_3)$; then every original solution satisfies $n_i \le 6M + 4$. Furthermore, fixing only $(m_2, m_3)$ yields explicit bounds on all six blocks.
 
-取 \(i\) 使 \(s_i=n_i-m_i\) 最大，另外两下标为 \(j,k\)。完整拼接的
-整数位数分别为 \(n_1+n_2+n_3\) 和 \(m_1+m_2+m_3\)，故
+*Proof.* Choose $i \in \lbrace 1, 2, 3 \rbrace$ maximizing $s_i = n_i - m_i$, and let $j, k$ denote the remaining two indices. Since $\alpha$ and $\beta$ have decimal digit lengths $n_1 + n_2 + n_3$ and $m_1 + m_2 + m_3$ respectively,
 
-```math
-10^{s_1+s_2+s_3-1}<\frac{\alpha}{\beta}
-=\mathcal R<\sqrt3\,10^{s_i+1}<10^{s_i+2}.
-```
+$$
+10^{s_1 + s_2 + s_3 - 1} < \frac{\alpha}{\beta} = \mathcal{R} < \sqrt{3}\cdot 10^{s_i + 1} < 10^{s_i + 2}.
+$$
 
-于是 \(s_j+s_k\le2\)，等价于 \(n_j+n_k\le m_j+m_k+2\)。特别地，
-\(n_j,n_k\le m_j+m_k+1\)，且 \(r_j<10^{m_k+2}\)、
-\(r_k<10^{m_j+2}\)。另一方面，在 C02 的整数球面上，
-\(H-y_i\) 为正整数，所以
+Comparing exponents gives $s_j + s_k \le 2$, i.e., $n_j + n_k \le m_j + m_k + 2$. In particular, $n_j, n_k \le m_j + m_k + 1$, and $r_j < 10^{s_j+1} \le 10^{m_k+2}$, $r_k < 10^{s_k+1} \le 10^{m_j+2}$ (since $n_k \ge 1$ and $s_j + s_k \le 2$ give $s_j \le m_k + 1$, and symmetrically for $s_k$).
 
-```math
-q^2(r_j^2+r_k^2)=(H-y_i)(H+y_i)>2y_i=2q a_i/b_i.
-```
+On the integer sphere [C02](#c02), $H - y_i$ is a positive integer, so
 
-因此
+$$
+q^2(r_j^2 + r_k^2) = H^2 - y_i^2 = (H - y_i)(H + y_i) > 2 y_i = \frac{2 q a_i}{b_i}.
+$$
 
-```math
- a_i<\frac{q b_i}{2}(r_j^2+r_k^2)<10^{6M+4},
-```
+Rearranging gives
 
-其中 \(q\le b_1b_2b_3\)、\(q b_i<10^{4M}\)。这连同 \(j,k\) 的
-位数界即得结论。全程只使用正整数 gap，无需对最大分子预设上界。
+$$
+a_i < \frac{q b_i}{2}(r_j^2 + r_k^2) < \frac{10^{4M}}{2} \cdot 2 \cdot 10^{2M + 4} = 10^{6M + 4},
+$$
 
-最后，C04 给 \(b_1\mid\operatorname{lcm}(b_2,b_3,b_2 10^{m_3}+b_3)\)。
-设 \(S=m_2+m_3\)，则右侧小于 \(10^{2S}\)，因为 \(b_2b_3<10^S\)，
-且 \(b_2 10^{m_3}+b_3\) 是 \(S\) 位整数。因此
+using $q \le b_1 b_2 b_3 < 10^{3M}$ and $b_i < 10^M$. Together with $n_j, n_k \le m_j + m_k + 1 \le 2M + 1 \le 6M + 4$, this proves $n_1, n_2, n_3 \le 6M + 4$.
 
-```math
-m_1\le 2(m_2+m_3),\qquad n_i\le12(m_2+m_3)+4\quad (i=1,2,3).
-```
+Finally, [C04](#c04) gives $b_1 \mid \operatorname{lcm}(b_2, b_3, b_2 \cdot 10^{m_3} + b_3)$. Setting $S = m_2 + m_3$, we have $b_2 b_3 < 10^S$ and $b_2 \cdot 10^{m_3} + b_3 < 10^S$, so the right-hand side is strictly less than $10^{2S}$. Hence
 
-对任何指定的 \((m_2,m_3)\)，遍历后两分母、C04 的第一分母因子以及
-上述有界分子，保留位数和逐块既约性，最后用 C02 的整数等式检验，
-即得该子域全部原解。固定任意给定的 $(m_2,m_3)$ 后，该子域可在有限步内完全判定。
+$$
+m_1 \le 2(m_2 + m_3), \qquad n_i \le 12(m_2 + m_3) + 4 \quad (i = 1, 2, 3).
+$$
+
+For any fixed $(m_2, m_3)$, enumerating $b_2, b_3$, the divisors $b_1$ of $\operatorname{lcm}(b_2, b_3, b_2 \cdot 10^{m_3} + b_3)$, and the bounded numerators $a_1, a_2, a_3$, subject to digit lengths, blockwise coprimality, and the integer equations of [C02](#c02), decides that subdomain in finite time. $\square$
