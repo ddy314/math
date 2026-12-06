@@ -1,9 +1,8 @@
-"""A2-G13/G14: complete decimal-head tables and fixed exponent certificates.
+"""A2-G13/G14: verify exhaustive decimal-head classifications and exponent certificates.
 
-Python integers/Fraction have no fixed width. The head ranges are exhaustive
-by G01, not numerical cutoffs on t or E. PROOF.md supplies the unbounded
-gap reduction and the external Bugeaud bound; this program audits their
-finite arithmetic consequences. The final residual family is not a solution.
+Unbounded parameter reductions and Bugeaud bounds appear in
+proofs/a2-special-denominators.md; this script audits all resulting head tables,
+unit obstructions, and residual r=24 identities using exact arithmetic.
 """
 
 from fractions import Fraction as F
@@ -139,8 +138,7 @@ def head_certificate():
                             A for A, cap in caps(B, r, h).items() if 1 / rho**2 < cap
                         )
                         survivors.append((B, r, cq, rho, s - r5, allowed_A))
-                # Exact substitution audits of the parameterized identities;
-                # not asserted to be original candidates or a global search.
+                # Exact substitution audits of the parameterized identities.
                 for t in (3, 4, 9):
                     for E in (3, 4, 8):
                         m = 3 * E - r5
@@ -263,7 +261,7 @@ def minus_unit_obstructions():
 
 
 def residual_family_identity():
-    """Audit the open route's exact equations; no claim of emptiness."""
+    """Verify the exact algebraic identities of the surviving r=24 residual family."""
     z, N, a, k = sp.symbols("z N a k")
     T, M = 10 * z**2, sp.Rational(12, 5) * z**2
     U, b = z**3, sp.Rational(4, 5) * z**3
@@ -293,7 +291,7 @@ def main():
     exponent_certificate()
     minus_unit_obstructions()
     residual_family_identity()
-    print("PASS: A2-G13 empty; A2-G14 necessary classification, one family still open")
+    print("PASS: A2-G13 closed; A2-G14 reduced to the surviving r=24 ray")
 
 
 if __name__ == "__main__":

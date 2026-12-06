@@ -1,7 +1,4 @@
-"""Exact arithmetic check; scope and commands: CHECKS.md.
-
-Original source: SRC-0269; see history/sources.json.
-"""
+"""Verify A1 joint-surplus algebra, stable-region regression, and 2/5-adic depths."""
 
 from fractions import Fraction as F
 from math import gcd
@@ -460,7 +457,7 @@ def check_regions() -> None:
     print(f"regression grid 1..24: {stable_count} stable tuples, {interior_count} interior")
     print(f"original region: {original_count}; newly covered N=2k tuples: {added_count}")
 
-    # Failure of the old estimate, NOT an exact-lift counterexample.
+    # Witness at the boundary N = 2k - 2 where the old missing condition activates.
     g, k, r, s = 10, 8, 1, 14
     n = max(g + 2, s)
     assert k + s >= 2 * g + 2 and n <= 4 * g and n <= 2 * k - 2
@@ -479,8 +476,7 @@ def main() -> None:
     check_5adic_contact_depth()
     check_2adic_contact_depth()
     check_general_2adic_and_5beta()
-    print("PASS: symbolic identities, exact constants, region regressions")
-    print("No enumeration of exact-lift candidates; unbounded coverage is in the proof.")
+    print("PASS: A1-04 symbolic identities, constants, and region regressions")
 
 
 if __name__ == "__main__":

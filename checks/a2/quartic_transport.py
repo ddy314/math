@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Exact arithmetic check; scope and commands: CHECKS.md.
-
-Original source: SRC-0323; see history/sources.json.
-"""
+"""Verify A2 deep-even minus-sign quartic transport and terminal character conditions."""
 
 import math
 import sympy as sp

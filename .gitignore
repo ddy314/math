@@ -1,26 +1,7 @@
-# Reproducible source only
-.venv/
+.DS_Store
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ruff_cache/
-.ipynb_checkpoints/
-build/
-dist/
-*.egg-info/
-outputs/
-results/
-artifacts/
-
-# Existing local reference documents and compiler outputs
+.venv/
+*.tmp
 *.pdf
-*.log
-*.aux
-*.bbl
-*.blg
-*.out
-*.synctex.gz
-.mypy_cache/
-.coverage
-htmlcov/
-wheels/
+checks/ray24/lattice_scan

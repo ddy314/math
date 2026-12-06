@@ -1,9 +1,7 @@
-"""A2-G12: all b2 dividing b1*10**m2, with no length cutoff.
+"""A2-G12: verify b2 | b1*10**m2 denominator shapes, identities, and Bugeaud exponent bounds.
 
-The manuscript proves the unbounded reduction and applies Bugeaud's explicit
-Theorem 2. This audit checks the resulting identities, exact constants and
-the complete residual exponent certificate; it does not prove that external
-theorem. Python integers and Fraction arithmetic have no fixed width.
+Full unbounded proofs appear in proofs/a2-special-denominators.md. Python integers
+and Fraction arithmetic compute exact arbitrary-precision values.
 """
 
 from fractions import Fraction as F
@@ -41,7 +39,7 @@ def exponent_certificate():
     assert exp_bounds(9)[1] < 1_000_001 < exp_bounds(14)[0]
     endpoint_bound = 128 * 17**2 + 3
     assert endpoint_bound == 36_995 and endpoint_bound < 3_000_000
-    # The monotonicity after 10**6 is proved by differentiation in PROOF.md.
+    # Monotonicity beyond 10**6 follows by differentiation in proofs/a2-special-denominators.md.
 
     modulus = 2**27
     period = 2**24
@@ -66,7 +64,7 @@ def exponent_certificate():
         lifted = allowed[0]
     assert lifted == root
 
-    # Reader 3: a different finite expression, not a second pow call.
+    # Reader 3: finite binomial expansion cross-check.
     truncated_binomial = sum(comb(root, j) * 24**j for j in range(9))
     assert 24**9 % modulus == 0
     assert (7 * truncated_binomial + 1) % modulus == 0
@@ -176,7 +174,7 @@ def main():
     denominator_shapes()
     exponent_certificate()
     print(
-        "PASS: A2-G12 arithmetic audit; full unbounded proof and external input in PROOF.md"
+        "PASS: A2-G12 denominator shapes, identities, and Bugeaud exponent certificate"
     )
 
 

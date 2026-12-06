@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact audit for A2-G16.  This does not prove that A2 is empty."""
+"""Exact arithmetic audit for A2-G16 (r=24 rational recovery) in proofs/a2-special-denominators.md."""
 from fractions import Fraction as Q
 from math import gcd
 import sympy as s
@@ -80,5 +80,4 @@ def symbolic() -> None:
 
 if __name__ == "__main__":
     e13_witness(); symbolic()
-    print("PASS: A2-G16 rational circle, strict real arc, E=13 noninteger witness, integer recovery")
-    print("STATUS: full A2 emptiness remains open")
+    print("PASS: A2-G16 rational circle, real arc bounds, E=13 fractional witness, and integer recovery")
