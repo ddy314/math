@@ -36,7 +36,7 @@ $$
 g = v_2(b) = f + D, \qquad J = v_5(b) = F + E.
 $$
 
-Modulo $8$ arithmetic in [C05](common.md#c05) forces $D \ge 2$, and [A2-G05](a2-reduction.md#a2-g05) forces $E \ge 1$. Because $M$ is $\lbrace 2, 5 \rbrace$-smooth, $M \mid b$, yielding $q = \operatorname{lcm}(B, M, b) = b$ and $m \ge n \ge 5$, while [C04](common.md#c04) restricts the non-decimal factor of $b$ to divide the non-decimal part $W$ of $Q = B T + M = M(K + 1)$:
+Modulo $8$ arithmetic in [C05](common.md#c05) forces $D \ge 2$, and [A2-G05](a2-reduction.md#a2-g05) forces $E \ge 1$. Because $M$ is $\lbrace 2, 5 \rbrace$-smooth, $M \mid b$, yielding $q = \mathrm{lcm}(B, M, b) = b$ and $m \ge n \ge 5$, while [C04](common.md#c04) restricts the non-decimal factor of $b$ to divide the non-decimal part $W$ of $Q = B T + M = M(K + 1)$:
 
 $$
 b = M \cdot 2^D 5^E C, \qquad C \mid W.
@@ -46,8 +46,9 @@ On [C02](common.md#c02), the sphere radius is $H = b \mathcal{R}$ and $y_3 = a$.
 
 $$
 0 < H + a < 11 b < 11 \cdot 10^m.
-\tag{A2-divisor-radius}
 $$
+
+**(A2-divisor-radius)**
 
 ---
 
@@ -71,8 +72,9 @@ If $v_5(H - a) = 0$, then $E = m + r_5 \ge m$ and $5^{2m} \mid (H + a)$, contrad
 
 $$
 m = 3 E - r_5.
-\tag{A2-divisor-five}
 $$
+
+**(A2-divisor-five)**
 
 At $p = 2$, the two regimes are:
 
@@ -93,15 +95,17 @@ Set $d = W / C$. Substituting $D = m + r_2 - 1$ and [(A2-divisor-five)](#a2-g12)
 
 $$
 L := \frac{\beta}{b} = 1 + 2 d \cdot 25^E, \qquad L(H + a) = C_0 U + 2(1 + d \cdot 25^E)a.
-\tag{A2-divisor-plus-word}
 $$
+
+**(A2-divisor-plus-word)**
 
 Here $L$ is odd, $v_2(C_0 U) = m + 1$, and for $m \ge 5$ we have $v_2(H + a) = 2D - 1 = 2m + 2 r_2 - 3 > m + 1$. Exact cancellation on the right-hand side forces
 
 $$
 \boxed{v_2(1 + d \cdot 25^E) = m.}
-\tag{A2-divisor-exponent-lock}
 $$
+
+**(A2-divisor-exponent-lock)**
 
 Every possible $d = W / C$ lies in $\lbrace 1, 3, 7, 9, 11, 17, 21 \rbrace$. Since $25^E \equiv 1 \pmod{8}$, we have $v_2(1 + d \cdot 25^E) = 1$ for $d \in \lbrace 1, 9, 17, 21 \rbrace$ and $v_2(1 + d \cdot 25^E) = 2$ for $d \in \lbrace 3, 11 \rbrace$, all contradicting $m \ge 5$. Only $(B, K, C, d) = (2, 20, 3, 7)$ remains, where $r_5 = 0$, $m = 3 E$ with $E \ge 2$, requiring $v_2(7 \cdot 25^E + 1) = 3 E$.
 
@@ -113,19 +117,20 @@ We prove that for every integer $E \ge 2$,
 
 $$
 \boxed{v_2(7 \cdot 25^E + 1) < 3 E.}
-\tag{A2-divisor-exponent-lemma}
 $$
+
+**(A2-divisor-exponent-lemma)**
 
 *Proof.* Apply [Bugeaud (2002), Theorem 2, p. 140](https://doi.org/10.1023/A:1015825809661) with parameters $m_{\mathrm{thm}} = 8$, $g = 1$, $\mu = 4$, $(x_1 / y_1, x_2 / y_2) = (25, -1/7)$, $(b_1, b_2) = (E, 1)$, and $(A_1, A_2) = (25, 8)$. Both numbers are $2$-adic units satisfying $v_2(25 - 1) = v_2(-1/7 - 1) = 3$, $\gcd(8, E, 1) = 1$, and $\Lambda = 25^E + 1/7 \neq 0$. Using the constant $c_1(4) = 66.8$ (which requires no multiplicative independence), Bugeaud's theorem gives
 
 $$
-v_8(\Lambda) \le \frac{66.8 \log 25 \log 8}{(\log 8)^4} \left(\max\left\lbrace \log\left(\frac{E}{\log 8} + \frac{1}{\log 25}\right) + \log\log 8 + 0.64,\; 4 \log 8 \right\rbrace\right)^2.
+v_8(\Lambda) \le \frac{66.8 \log 25 \log 8}{(\log 8)^4} \left(\max\left\lbrace \log\left(\frac{E}{\log 8} + \frac{1}{\log 25}\right) + \log\log 8 + 0.64,\quad  4 \log 8 \right\rbrace\right)^2.
 $$
 
 Since $v_8(\Lambda) = \lfloor v_2(7 \cdot 25^E + 1)/3 \rfloor$ and $2 < \log 8 < 3$, $1 < \log 25 < 4$, $\log\log 8 < 2$, this simplifies conservatively to
 
 $$
-v_2(7 \cdot 25^E + 1) < 128 \max\lbrace \log(E + 1) + 3,\; 12 \rbrace^2 + 3.
+v_2(7 \cdot 25^E + 1) < 128 \max\lbrace \log(E + 1) + 3,\quad  12 \rbrace^2 + 3.
 $$
 
 If $v_2(7 \cdot 25^E + 1) \ge 3 E$, then $E < 10^6$: at $E = 10^6$, $9 < \log(E + 1) < 14$ keeps the right-hand side below $128 \cdot 17^2 + 3 = 36995 < 3 \cdot 10^6$, and for $E > 10^6$ the ratio of the upper bound to $E$ decreases strictly.
@@ -204,15 +209,17 @@ With $V = r_0 / C_M$, $\gcd(r_0, W) = 1$ gives $q = V b$, $H = q \mathcal{R}$, a
 
 $$
 b \ge 20 \cdot 10^t, \qquad m \ge t + 2 \ge 5, \qquad 0 < H + y_3 < 11 V b < 429 \cdot 10^m.
-\tag{A2-rays-height}
 $$
+
+**(A2-rays-height)**
 
 Since $v_2(C_0) = v_5(C_0) = 1$ and $E + 1 > R_5$, $\beta(H - y_3) = V U(b C_0 - Q a)$ yields $v_5(H - y_3) = m + R_5 - E$ while $v_5(y_1^2 + y_2^2) = 2 E$. A $5$-adic plus-gap forces $E = m + R_5 \ge m$ and $25^m \mid (H + y_3)$; for $m \ge 7$ this contradicts [(A2-rays-height)](#a2-g14) since $(5/2)^7 > 429$, while for $m \le 6$ the bound $4 \cdot 10^t 5^m \le b < 10^m$ forces $2^m > 4 \cdot 10^t \ge 4000$, impossible. Hence
 
 $$
 m = 3 E - R_5.
-\tag{A2-rays-five}
 $$
+
+**(A2-rays-five)**
 
 At $p = 2$, $D + 1 \le R_2$ can occur only at $(B, r) = (1, 28)$ ($D \le 4$, $f = n$), where [A2-G04](a2-reduction.md#a2-g04) gives $m \le 5$, excluded by the $m_3 \in \lbrace 3, 4, 5, 6 \rbrace$ even-tail bounded dyadic certificate. Otherwise $D + 1 > R_2$, giving $v_2(H - y_3) = m + R_2 - D$ and $v_2(y_1^2 + y_2^2) = 2 D$. The dyadic minus-gap satisfies $m = 3 D - R_2 - 1$, and the dyadic plus-gap satisfies $D = m + R_2 - 1$ and $v_2(H + y_3) = 2 D - 1$.
 
@@ -246,15 +253,17 @@ Now examine the dyadic plus-gap across all $35$ heads. Put $d = W / C_Q$. Using 
 
 $$
 L(H + V a) = r_0 C_0 U + 2 V(C_M + d \cdot 25^E) a.
-\tag{A2-rays-plus}
 $$
+
+**(A2-rays-plus)**
 
 When $m \ge 7$, $v_2(r_0 C_0 U) = m + 1$ while $v_2\bigl(L(H + V a)\bigr) = 2 m + 2 R_2 - 3$. Unless $C_M + d \equiv 0 \pmod{8}$, the second term on the right has valuation at most $3 < m + 1$, contradiction. Across the entire $35$-head divisor table, exactly $16$ pairs $(C_M, d)$ satisfy $C_M + d \equiv 0 \pmod{8}$, and all $16$ have $R_5 = 0$ and $R_2 \ge -1$, so $2m + 2 R_2 - 3 > m + 1$ forces exact cancellation:
 
 $$
 v_2(C_M + d \cdot 25^E) = m = 3 E, \qquad E \ge 3.
-\tag{A2-rays-exponent-lock}
 $$
+
+**(A2-rays-exponent-lock)**
 
 Here are the $16$ pairs together with the unique modulo $2^{24}$ congruence roots $R$ solving $C_M + d \cdot 25^R \equiv 0 \pmod{2^{27}}$:
 
@@ -272,7 +281,7 @@ Here are the $16$ pairs together with the unique modulo $2^{24}$ congruence root
 Applying [Bugeaud (2002), Theorem 2](https://doi.org/10.1023/A:1015825809661) as in [A2-G12](#a2-g12) with $(\alpha_1, \alpha_2) = (25, -C_M / d)$, $(b_1, b_2) = (E, 1)$, $A_1 = 25$, $A_2 = \max\lbrace 8, C_M, d \rbrace < 148$ ($\log A_2 < 5$), $m_{\mathrm{thm}} = 8$, $g = 1$, $\mu = 4$ gives
 
 $$
-v_2(C_M + d \cdot 25^E) < 256 \max\lbrace \log(E + 1) + 3,\; 12 \rbrace^2 + 3.
+v_2(C_M + d \cdot 25^E) < 256 \max\lbrace \log(E + 1) + 3,\quad  12 \rbrace^2 + 3.
 $$
 
 Requiring $v_2(C_M + d \cdot 25^E) \ge 3 E$ forces $E < 10^6$ (since $256 \cdot 17^2 + 3 = 73987 < 3 \cdot 10^6$). Yet all $16$ representatives $R$ exceed $10^6$ (so no $E \ge 9$ lies below $10^6$), and all small cases $3 \le E \le 8$ yield valuation strictly below $3 E$.
@@ -308,13 +317,15 @@ Substituting into the word and sphere equations gives
 
 $$
 \left(1 + \frac{31}{2} z^2\right) k = 120 z^3 + 60 N z - 93 a,
-\tag{A2-ray24-word}
 $$
+
+**(A2-ray24-word)**
 
 $$
 k\left(3 a + \frac{z^2}{4} k\right) = \frac{576}{25} z^4 + N^2.
-\tag{A2-ray24-sphere}
 $$
+
+**(A2-ray24-sphere)**
 
 Conversely, any integers $(N, a, k)$ in the original digit and coprimality ranges satisfying both equations reconstruct $H = 3 a + z^2 k / 2$ solving the exact lift. Setting $s = N / z^2$, [A2-G01](a2-reduction.md#a2-g01) gives
 
@@ -326,8 +337,9 @@ with $F'(s) = 2500/961 + (65975/69192) s > 0$ and $F(24/25) = 36956/24025 < 25/1
 
 $$
 \boxed{\frac{24}{25} z^2 < N < z^2, \qquad z^3 \le a < \frac{21}{20} z^3, \qquad 5 z < k < \frac{174}{31} z.}
-\tag{A2-ray24-window}
 $$
+
+**(A2-ray24-window)**
 
 Because $N^2 + (24 z^2 / 5)^2$ in [(A2-ray24-sphere)](#a2-g15) has coprime summands ($\gcd(N, 2M) = 1$), no prime $p \equiv 3 \pmod{4}$ can divide $k$; hence every prime divisor of $k$ satisfies $p \equiv 1 \pmod{4}$, and in particular $k \equiv 1 \pmod{4}$.
 
@@ -351,8 +363,9 @@ Completing the square yields $Y^2 - 4 \Delta X^2 = V^2 S$, and substituting $\De
 
 $$
 \boxed{Y^2 + (50 z X)^2 = S \bigl(V^2 + (4 X)^2\bigr).}
-\tag{A2-ray24-norm}
 $$
+
+**(A2-ray24-norm)**
 
 Since $V > 0$, $S = \left\lvert \frac{Y + 50 z X i}{V + 4 X i} \right\rvert^2$ is a sum of two rational squares. Because any nonzero sum of two integer squares has even $p$-adic valuation at every $p \equiv 3 \pmod{4}$, taking $p$-adic valuations across [(A2-ray24-norm)](#a2-g15) forces $v_p(S)$ to be even.
 
@@ -386,15 +399,17 @@ Fix rational coefficients $(t_1, t_2, t_3, \beta)$ with $C := \beta + t_3 > 0$, 
 
 $$
 R^2 = r_1^2 + r_2^2 + r_3^2, \qquad \beta R = t_1 r_1 + t_2 r_2 + t_3 r_3.
-\tag{A2-rat-plane}
 $$
+
+**(A2-rat-plane)**
 
 Any nonzero solution has $R + r_3 \neq 0$ (otherwise $r_1 = r_2 = 0$, and $C > 0$ forces all variables to vanish). Setting $x = r_1 / (R + r_3)$ and $y = r_2 / (R + r_3)$, the sphere gives $(R - r_3)/(R + r_3) = x^2 + y^2$, and the linear plane transforms identically into the circle
 
 $$
 \boxed{(C x - t_1)^2 + (C y - t_2)^2 = \Delta.}
-\tag{A2-rat-circle}
 $$
+
+**(A2-rat-circle)**
 
 Conversely, any rational solution $(\rho, \sigma)$ to $\rho^2 + \sigma^2 = \Delta$ produces $x = (t_1 + \rho)/C$, $y = (t_2 + \sigma)/C$, and the exact rational solution $r_{1,0} = x$, $r_{2,0} = y$, $r_{3,0} = (1 - x^2 - y^2)/2$, $R_0 = (1 + x^2 + y^2)/2$ (rescaled by $A / (B x)$ when $r_1 = A / B$ is prescribed on $x > 0$). Once a single rational point $(\rho_0, \sigma_0)$ exists, rational stereographic parametrization
 
@@ -414,8 +429,9 @@ For $E \ge 3$ and $z = 10^E$ on the $r = 24$ ray, [C05](common.md#c05) gives
 
 $$
 \boxed{\Delta_{\mathrm{dec}} = \frac{16}{25} z^8 (816 z^2 - 31) = \left(\frac{4}{5} z^4\right)^2 S_z, \qquad S_z = 816 z^2 - 31,}
-\tag{A2-ray24-den-norm}
 $$
+
+**(A2-ray24-den-norm)**
 
 showing direct equivalence with the sum-of-squares condition of [A2-G15](#a2-g15).
 
@@ -429,8 +445,9 @@ with $F_z'(v) = -\frac{5 z^2(4805 v z^2 + 620 v - 596)}{8(31 z^2 + 2)^2} < 0$ fo
 
 $$
 \boxed{816 \cdot 100^E - 31 \text{ is a sum of two rational squares.}}
-\tag{A2-ray24-rational-iff}
 $$
+
+**(A2-ray24-rational-iff)**
 
 ---
 
@@ -461,10 +478,11 @@ P(N, k, z) = 0, \qquad \gcd(N, 30) = 1, \qquad \gcd(k, 310) = 1, \\
 \frac{24}{25} z^2 < N < z^2, \qquad 5 z < k < \frac{174}{31} z, \qquad 93 z^3 \le L < \frac{1953}{20} z^3.
 \end{gathered}
 }
-\tag{A2-ray24-integer-iff}
 $$
 
-*Proof.* Necessity follows directly from [A2-G15](#a2-g15), $\gcd(N, M) = 1 \iff \gcd(N, 30) = 1$, and $31 \nmid k$ (since $p = 31 \equiv 3 \pmod{4}$ cannot divide the primitive sum of squares $N^2 + (24 z^2 / 5)^2$). For sufficiency, $z \equiv 1 \pmod{3}$ gives $1 + 31 z^2 / 2 \equiv 0 \pmod{3}$ so $3 \mid L$; clearing fixed denominators modulo $31$ gives $P \equiv k(k + 2 z N + 4 z^3) \pmod{31}$ and $L \equiv -(k + 2 z N + 4 z^3) \pmod{31}$, so $P = 0$ and $31 \nmid k$ force $31 \mid L$. Thus $93 \mid L$ and $a = L / 93 \in \mathbb{Z}$. Modulo $2$ and $5$, $L \equiv -k$ makes $\gcd(a, 10) = 1$, whence $\gcd(a, b) = 1$, while $\gcd(N, 30) = 1$ gives $\gcd(N, M) = 1$. The box constraints ensure $\operatorname{digits}(N) = 2E$, $\operatorname{digits}(M) = 2E + 1$, $\operatorname{digits}(a) = 3E + 1$, $\operatorname{digits}(b) = 3E$. Finally, the identity
+**(A2-ray24-integer-iff)**
+
+*Proof.* Necessity follows directly from [A2-G15](#a2-g15), $\gcd(N, M) = 1 \iff \gcd(N, 30) = 1$, and $31 \nmid k$ (since $p = 31 \equiv 3 \pmod{4}$ cannot divide the primitive sum of squares $N^2 + (24 z^2 / 5)^2$). For sufficiency, $z \equiv 1 \pmod{3}$ gives $1 + 31 z^2 / 2 \equiv 0 \pmod{3}$ so $3 \mid L$; clearing fixed denominators modulo $31$ gives $P \equiv k(k + 2 z N + 4 z^3) \pmod{31}$ and $L \equiv -(k + 2 z N + 4 z^3) \pmod{31}$, so $P = 0$ and $31 \nmid k$ force $31 \mid L$. Thus $93 \mid L$ and $a = L / 93 \in \mathbb{Z}$. Modulo $2$ and $5$, $L \equiv -k$ makes $\gcd(a, 10) = 1$, whence $\gcd(a, b) = 1$, while $\gcd(N, 30) = 1$ gives $\gcd(N, M) = 1$. The box constraints ensure $\mathrm{digits}(N) = 2E$, $\mathrm{digits}(M) = 2E + 1$, $\mathrm{digits}(a) = 3E + 1$, $\mathrm{digits}(b) = 3E$. Finally, the identity
 
 $$
 k\left(3 \frac{L}{93} + \frac{z^2}{4} k\right) - \frac{576}{25} z^4 - N^2 = -\frac{P(N, k, z)}{31}
@@ -479,7 +497,7 @@ recovers the sphere equation and $H = 3 a + z^2 k / 2 > 0$, restoring the full e
 
 Dependencies: [A2-G01](a2-reduction.md#a2-g01), [A2-G04](a2-reduction.md#a2-g04), [A2-G05](a2-reduction.md#a2-g05), [A2-G11](a2-reduction.md#a2-g11), [A2-G12](#a2-g12), [C02](common.md#c02), [C03](common.md#c03), [C05](common.md#c05), and [Bugeaud (2002), Theorem 2](https://doi.org/10.1023/A:1015825809661).
 
-Write any second denominator as $M = r \cdot 10^t$ with $10 \nmid r$, and set $l = 1 + \operatorname{digits}(r)$. Whenever $\max(t, m_3) > 2 \cdot 10^8 l^2$, both the $2$-adic and $5$-adic minus-gaps must dominate simultaneously, forcing single-exponent parametrizations and explicit congruence unit-square constraints.
+Write any second denominator as $M = r \cdot 10^t$ with $10 \nmid r$, and set $l = 1 + \mathrm{digits}(r)$. Whenever $\max(t, m_3) > 2 \cdot 10^8 l^2$, both the $2$-adic and $5$-adic minus-gaps must dominate simultaneously, forcing single-exponent parametrizations and explicit congruence unit-square constraints.
 
 ### Valuations and Support Induced by a Fixed Head
 
@@ -487,7 +505,7 @@ Retain $(A, B, N, M, a, b) = (a_1, b_1, a_2, b_2, a_3, b_3)$, $T = 10^{m_2}$, $U
 
 $$
 \begin{aligned}
-s &= \operatorname{digits}(r), & m_2 &= s + t, & Q_{\ast} &= B \cdot 10^s + r, \\
+s &= \mathrm{digits}(r), & m_2 &= s + t, & Q_{\ast} &= B \cdot 10^s + r, \\
 u &= v_2(r), & v &= v_5(r), & r_0 &= \frac{r}{2^u 5^v}, \\
 R_2 &= v_2(Q_{\ast}) - u, & R_5 &= v_5(Q_{\ast}) - v, & W &= \frac{Q_{\ast}}{2^{v_2(Q_{\ast})} 5^{v_5(Q_{\ast})}}.
 \end{aligned}
@@ -524,7 +542,7 @@ $$
 For $m > \max(2, 4 - 2 R_2)$, $v_2\bigl(J(H + V a)\bigr) = 2 m + 2 R_2 - 3 > m + 1 = v_2(r_0 U C_0)$, forcing $v_2(C_M + d \cdot 25^E) = m$ and hence $C_M + d \equiv 0 \pmod{8}$. Applying [Bugeaud (2002), Theorem 2](https://doi.org/10.1023/A:1015825809661) to $(25, -C_M / d)$ and $(E, 1)$ with $m_{\mathrm{thm}} = 8$, $g = 1$, $\mu = 4$, $A_1 = 25$, and $A_2 = \max(8, C_M, d) < 10^l$ gives
 
 $$
-m < 51 \log(A_2) \max\lbrace \log(E + 1) + 3,\; 12 \rbrace^2 + 3.
+m < 51 \log(A_2) \max\lbrace \log(E + 1) + 3,\quad  12 \rbrace^2 + 3.
 $$
 
 Using $A_2 < 10^l$ and $\log(E + 1) + 3 \le 12 E^{1/4}$ ($E \ge 1$) yields $m < 22032 l \sqrt{E} + 3$; combining with $3 E = m + R_5$ and $\lvert R_5 \rvert < 2 l$ forces $\sqrt{E} < 8000 l$ and $m < 2 \cdot 10^8 l^2$ (whence $t \le m - 2 < 2 \cdot 10^8 l^2$).
@@ -584,8 +602,9 @@ Eliminating $a$ and completing the square via $X = C_Q^2 N - (V L_2 / (2 L_3)) z
 
 $$
 X^2 = c_0 k^2 + c_2 z^2 k^2 + c_3 z^3 k + c_4 z^4, \qquad c_0 = -\frac{C_Q^2 V}{L_3} < 0, \qquad c_4 = -\frac{C_Q^4 M_{\ast}^2 A^2}{B^2} < 0,
-\tag{A2-fixed-head-quadric}
 $$
+
+**(A2-fixed-head-quadric)**
 
 where $c_2 = (V L_2 / L_3)^2 / 4 - C_Q^2 \lambda / 2$ and $c_3 = C_Q^2 V L_1 / L_3$. From $H - V a = \lambda z^2 k$, $\mathcal{R} < 9$, and $b \asymp z^3$ we have $k = O(z)$ and $X = O(z^2)$; moreover $\gcd(k, 10) = 1$ and $X$ has bounded denominator.
 
@@ -597,8 +616,9 @@ Put $(u, v, w, t) = (X, k, z^2 k, z^3)$, so [(A2-fixed-head-quadric)](#a2-g19) b
 
 $$
 F = w u^2 - c_0 w v^2 - c_2 v w^2 - c_3 v w t - c_4 v t^2 = 0.
-\tag{A2-fixed-head-cubic}
 $$
+
+**(A2-fixed-head-cubic)**
 
 On the affine chart $v = 1$, $w \neq 0$, the equation $u^2 = c_0 + c_2 w + c_3 t + c_4 t^2 / w$ has a simple pole at $w = 0$ and is therefore not a square in $\overline{\mathbb{Q}}(w, t)$; since $F$ has no $v$ or $w$ factor, $F = 0$ is geometrically irreducible, so the $20$ cubic monomials satisfy only the single linear relation $F = 0$.
 
@@ -636,7 +656,7 @@ $$
 X^2 = d k^2 + J k - c, \qquad X = 31 N - 30 z k.
 $$
 
-- **Primes $p \notin \lbrace 2, 3, 5, 31 \rbrace$.** Coprimality is vacuous and $N \leftrightarrow X$ is invertible in $\mathbb{Z}\sb p$. If $p \mid d$, then $p \nmid J$; choosing any $X \in \mathbb{Z}\sb p$ leaves a linear Hensel lift in $k$. If $p \nmid d$, completing the square again gives $Y^2 - d Z^2 = 4 c S$ with $Y = 2 d k + J$ and $Z = 2 X$. If $d$ is a square in $\mathbb{Z}\sb p$, factoring $(Y - \sqrt{d} Z)(Y + \sqrt{d} Z) = 4 c S$ admits an immediate unit lift $(1, 4 c S)$. If $d$ is a non-square unit, $Y^2 - d Z^2$ is the norm form of the unramified quadratic extension $\mathbb{Z}\sb{p^2} / \mathbb{Z}\sb p$, taking all nonzero values of even $p$-adic valuation via Hensel lifting from $\mathbb{F}\sb{p^2}^* \to \mathbb{F}\sb p^*$. Since $4 d = 4 S - 625 z^2$, any $p \mid S$ has $p \nmid d$, and $d$ is non-square modulo $p$ precisely when $p \equiv 3 \pmod{4}$. Thus $\mathbb{Z}\sb p$-solvability holds if and only if $v_p(S)$ is even for every $p \equiv 3 \pmod{4}$.
+- **Primes $p \notin \lbrace 2, 3, 5, 31 \rbrace$.** Coprimality is vacuous and $N \leftrightarrow X$ is invertible in $`\mathbb{Z}_p`$. If $p \mid d$, then $p \nmid J$; choosing any $`X \in \mathbb{Z}_p`$ leaves a linear Hensel lift in $k$. If $p \nmid d$, completing the square again gives $Y^2 - d Z^2 = 4 c S$ with $Y = 2 d k + J$ and $Z = 2 X$. If $d$ is a square in $`\mathbb{Z}_p`$, factoring $(Y - \sqrt{d} Z)(Y + \sqrt{d} Z) = 4 c S$ admits an immediate unit lift $(1, 4 c S)$. If $d$ is a non-square unit, $Y^2 - d Z^2$ is the norm form of the unramified quadratic extension $`\mathbb{Z}_{p^2} / \mathbb{Z}_p`$, taking all nonzero values of even $p$-adic valuation via Hensel lifting from $`\mathbb{F}_{p^2}^* \to \mathbb{F}_p^*`$. Since $4 d = 4 S - 625 z^2$, any $p \mid S$ has $p \nmid d$, and $d$ is non-square modulo $p$ precisely when $p \equiv 3 \pmod{4}$. Thus $`\mathbb{Z}_p`$-solvability holds if and only if $v_p(S)$ is even for every $p \equiv 3 \pmod{4}$.
 - **Primes $p \in \lbrace 2, 3, 5, 31 \rbrace$.** Taking $k = 1$ gives $d + J - c \equiv 1 \pmod{8}$ and $\equiv 4 \pmod{5}$, supplying unit square Hensel lifts for $X$ (hence unit $N$) at $p = 2, 5$. At $p = 3$, $z \equiv 1 \pmod{3}$ gives $P \equiv N^2 + 2 k^2 \pmod{3}$, lifting $(k, N) = (1, 1)$ with unit $N$. At $p = 31$, taking $k = 1$ in $P \equiv k(k + 2 z N + 4 z^3) \pmod{31}$ yields a unique non-degenerate root $N \pmod{31}$ that lifts to $\mathbb{Z}_{31}$. $\square$
 
 For example, $E = 13$ satisfies every local $\mathbb{Z}_p$ constraint as well as the strict real arc of [A2-G16](#a2-g16); global exclusion of $3 \le E \le 200000$ uses growing moduli coupled with the integer boxes in [a2-ray24.md#a2-f13](a2-ray24.md#a2-f13).

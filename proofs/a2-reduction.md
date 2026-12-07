@@ -43,14 +43,15 @@ Because $\mathcal{R} > w$, a strict margin remains:
 
 $$
 \boxed{(B + x)\mathcal{R} = A + 10 x z - \varepsilon(\mathcal{R} - w) < A + 10 x z.}
-\tag{A2-prefix-strict}
 $$
+
+**(A2-prefix-strict)**
 
 ---
 
 ### First Denominator Restricted to $1$ or $2$
 
-Applying Cauchy–Schwarz to the pairs $\bigl(A/B,\; \sqrt{z^2 + w^2}\bigr)$ and $\bigl(B,\; \sqrt{x(2B + x)}\bigr)$ gives
+Applying Cauchy–Schwarz to the pairs $\bigl(A/B,\quad  \sqrt{z^2 + w^2}\bigr)$ and $\bigl(B,\quad  \sqrt{x(2B + x)}\bigr)$ gives
 
 $$
 A + \sqrt{x(2B + x)}\sqrt{z^2 + w^2} \le (B + x)\mathcal{R} < A + 10 x z.
@@ -72,8 +73,9 @@ Rearranging [(A2-prefix-strict)](#a2-g01) gives $B\mathcal{R} - A < x(10 z - \ma
 
 $$
 \left(B + \frac{1}{10 z}\right)\sqrt{\frac{A^2}{B^2} + 1 + z^2} < \left(B + \frac{1}{10 z}\right)\mathcal{R} < A + 1.
-\tag{A2-numerator-cap}
 $$
+
+**(A2-numerator-cap)**
 
 Let $c_0 = A^2/B^2 + 1$. Differentiating the left-hand side with respect to $z$ gives
 
@@ -116,8 +118,9 @@ $$
 \boxed{
 (b_1, a_1) \in \lbrace (1, 1), (1, 2), \dots, (1, 8) \rbrace \cup \lbrace (2, 5), (2, 7), (2, 9), (2, 11), (2, 13) \rbrace.
 }
-\tag{A2-first-block}
 $$
+
+**(A2-first-block)**
 
 ---
 
@@ -161,13 +164,13 @@ $$
 \boxed{w^2 < F(A, x, 1) = \frac{(A + 1)^2}{(B + x)^2} - \frac{A^2}{B^2} - \frac{1}{100 x^2}.}
 $$
 
-The derivative with respect to $x > 0$ vanishes at the single point $x\sb* = B / \bigl((100(A + 1)^2)^{1/3} - 1\bigr)$, being positive for $x < x\sb*$ and negative for $x > x\sb*$. The unconstrained maximum over $x > 0$ is therefore
+The derivative with respect to $x > 0$ vanishes at the single point $`x_{\ast} = B / \bigl((100(A + 1)^2)^{1/3} - 1\bigr)`$, being positive for $`x < x_{\ast}`$ and negative for $`x > x_{\ast}`$. The unconstrained maximum over $x > 0$ is therefore
 
 $$
 \frac{\bigl((A + 1)^{2/3} - 100^{-1/3}\bigr)^3 - A^2}{B^2}.
 $$
 
-Whenever $100(A + 1)^2 > (10 B + 1)^3$, we have $x\sb* < 1/10$, so $F(A, x, 1)$ decreases strictly throughout $x \ge 1/10$. This applies to $B = 1, A \ge 3$ and $B = 2, A \ge 9$. Evaluating the four even first numerators for $B = 1$ (noting $9^{1/3} < 2081/1000$, $100^{-1/3} > 215/1000$, hence their difference is below $933/500$ whose cube is below $13/2$, while $A = 4, 6, 8$ evaluate at $x = 1/10$) yields
+Whenever $100(A + 1)^2 > (10 B + 1)^3$, we have $`x_{\ast} < 1/10`$, so $F(A, x, 1)$ decreases strictly throughout $x \ge 1/10$. This applies to $B = 1, A \ge 3$ and $B = 2, A \ge 9$. Evaluating the four even first numerators for $B = 1$ (noting $9^{1/3} < 2081/1000$, $100^{-1/3} > 215/1000$, hence their difference is below $933/500$ whose cube is below $13/2$, while $A = 4, 6, 8$ evaluate at $x = 1/10$) yields
 
 $$
 \boxed{A = 2: \quad w^2 < \frac{5}{2}; \qquad A = 4: \quad w^2 < \frac{443}{121}; \qquad A = 6: \quad w^2 < \frac{423}{121}; \qquad A = 8: \quad w^2 < \frac{235}{121}.}
@@ -179,7 +182,7 @@ $$
 \boxed{(B, A) = (1, 1): \quad w^2 < \frac{8}{5}; \qquad (B, A) = (2, 5): \quad w^2 < \frac{9}{8}; \qquad (B, A) = (2, 7): \quad w^2 < \frac{4}{3}.}
 $$
 
-For fixed tail tags parametrizing $x(T) = x_0 + \rho / T$ with $x_0, \rho > 0$, one has $w^2 < F(A, L, 1)$ with $L = \max(1/10, x_0)$ whenever $B = 1, A \ge 3$; for $(B, A) = (1, 2)$ and $x_0 \ge 3/25$, $(28/3)^3 < 900$ places $x\sb* < 3/25$ so $w^2 < F(2, x_0, 1)$ (while smaller $x_0$ keep $w^2 < 5/2$); for $(B, A) = (1, 1)$ and $x_0 \ge 1/5$, $6^3 < 400$ gives $w^2 < F(1, x_0, 1)$ (while smaller $x_0$ keep $w^2 < 8/5$). Tags violating these windows have zero solutions for all $m_2$.
+For fixed tail tags parametrizing $x(T) = x_0 + \rho / T$ with $x_0, \rho > 0$, one has $w^2 < F(A, L, 1)$ with $L = \max(1/10, x_0)$ whenever $B = 1, A \ge 3$; for $(B, A) = (1, 2)$ and $x_0 \ge 3/25$, $(28/3)^3 < 900$ places $`x_{\ast} < 3/25`$ so $w^2 < F(2, x_0, 1)$ (while smaller $x_0$ keep $w^2 < 5/2$); for $(B, A) = (1, 1)$ and $x_0 \ge 1/5$, $6^3 < 400$ gives $w^2 < F(1, x_0, 1)$ (while smaller $x_0$ keep $w^2 < 8/5$). Tags violating these windows have zero solutions for all $m_2$.
 
 ---
 
@@ -190,7 +193,7 @@ Dependencies: [A2-G01](#a2-g01), [C02](common.md#c02), [C04](common.md#c04), [C0
 
 ### Odd Tails Force Even Prefix Numerators and $m_3 \le 6$
 
-By [C05](common.md#c05), an odd tail denominator $b_3$ forces all three denominators odd. By [A2-G01](#a2-g01), $b_1 = 1$ and $1 \le A = a_1 \le 8$. Hence $q = \operatorname{lcm}(1, b_2, b_3)$ is odd, and $(y_1, y_2, y_3) = (q A, q a_2/b_2, q a_3/b_3)$. Modulo $2$, the word equation $q \alpha = H \beta$ gives $H \equiv y_3 \pmod{2}$, so on the integer sphere
+By [C05](common.md#c05), an odd tail denominator $b_3$ forces all three denominators odd. By [A2-G01](#a2-g01), $b_1 = 1$ and $1 \le A = a_1 \le 8$. Hence $q = \mathrm{lcm}(1, b_2, b_3)$ is odd, and $(y_1, y_2, y_3) = (q A, q a_2/b_2, q a_3/b_3)$. Modulo $2$, the word equation $q \alpha = H \beta$ gives $H \equiv y_3 \pmod{2}$, so on the integer sphere
 
 $$
 y_1^2 + y_2^2 = H^2 - y_3^2 \equiv 0 \pmod{4}.
@@ -225,7 +228,7 @@ Specifically, $m_3 \le 2$ when $A \in \lbrace 2, 6 \rbrace$, $m_3 \le 4$ when $A
 
 ### Finite Tagging of All Tail Blocks and Denominator Series
 
-Since $U \le 10^6$, $U/2 < b_3 < U$, $U \le a_3 < 2 b_3$, and $\gcd(a_3, b_3) = 1$, there are only finitely many tuples $(A, m_3, b_3, a_3)$. Set $c = \gcd(b_2, b_3)$. By [C04](common.md#c04), $b_2 \mid \operatorname{lcm}(b_3, T U + b_3)$, so prime-by-prime $b_2 / c \mid T U + b_3$. Define the positive integer
+Since $U \le 10^6$, $U/2 < b_3 < U$, $U \le a_3 < 2 b_3$, and $\gcd(a_3, b_3) = 1$, there are only finitely many tuples $(A, m_3, b_3, a_3)$. Set $c = \gcd(b_2, b_3)$. By [C04](common.md#c04), $b_2 \mid \mathrm{lcm}(b_3, T U + b_3)$, so prime-by-prime $b_2 / c \mid T U + b_3$. Define the positive integer
 
 $$
 k = \frac{c(T U + b_3)}{b_2}, \qquad \boxed{b_2 = \frac{c(U T + b_3)}{k}.}
@@ -249,8 +252,9 @@ $$
 \boxed{
 \Lambda^2 \left(\left(A^2 + \frac{a_3^2}{b_3^2}\right) B(T)^2 + a_2^2\right) = \bigl(A k B(T) + 10 c U a_2 + c(a_3 - A b_3)\bigr)^2.
 }
-\tag{A2-odd-tail-recovery}
 $$
+
+**(A2-odd-tail-recovery)**
 
 An exact candidate retains all block integrality, digit-length, and coprimality conditions: $B(T)$ must be an odd integer in $[T/10, T)$ with $\gcd(B(T), b_3) = c$, $a_2$ must be an even integer in $[T/100, T/10)$ with $\gcd(a_2, B(T)) = 1$, and the tail tag must satisfy $m_3 \le 2 v_2(A)$. Under these conditions, positive roots recover the exact original $\alpha/\beta$. Clearing fixed denominators turns [(A2-odd-tail-recovery)](#a2-g02) into a quadratic in $a_2$ whose leading coefficient $\Lambda^2 - 100 c^2 U^2$ is odd, hence nonzero, allowing at most two roots $a_2$ for each tag and each $m_2$.
 
@@ -300,10 +304,10 @@ $$
 Its discriminant in $N$ is
 
 $$
-\operatorname{disc}_N F = 4 \Lambda^2 P(B), \qquad P(B) = (A k B + j)^2 - h C B^2,
+\mathrm{disc}_N F = 4 \Lambda^2 P(B), \qquad P(B) = (A k B + j)^2 - h C B^2,
 $$
 
-and $P(B)$ has discriminant $\operatorname{disc}_B P = 4 h C j^2 \neq 0$. A rational root $N$ forces $P(B)$ to be a rational square. Since $B(T) = c(U T + b_3)/k$ has nonzero slope, if $P$ is genuinely quadratic then $P(B(T))$ has nonzero discriminant; choosing a fixed integer $D > 0$ clearing denominators makes $D^2 P(B(T)) \in \mathbb{Z}[T]$ take integer square values on any exact candidate. If its leading coefficient is positive, the lemma gives finitely many exponents $m_2$; if negative, $P(B(T)) \ge 0$ holds only for finitely many $T$. Finally, if the quadratic term of $P$ vanishes, then $P(B) = j(2 A k B + j) < 0$ because $j < 0$ while $A k B + j = c(A U T + a_3) > 0$ and $A k B > 0$, leaving no solutions.
+and $P(B)$ has discriminant $\mathrm{disc}_B P = 4 h C j^2 \neq 0$. A rational root $N$ forces $P(B)$ to be a rational square. Since $B(T) = c(U T + b_3)/k$ has nonzero slope, if $P$ is genuinely quadratic then $P(B(T))$ has nonzero discriminant; choosing a fixed integer $D > 0$ clearing denominators makes $D^2 P(B(T)) \in \mathbb{Z}[T]$ take integer square values on any exact candidate. If its leading coefficient is positive, the lemma gives finitely many exponents $m_2$; if negative, $P(B(T)) \ge 0$ holds only for finitely many $T$. Finally, if the quadratic term of $P$ vanishes, then $P(B) = j(2 A k B + j) < 0$ because $j < 0$ while $A k B + j = c(A U T + a_3) > 0$ and $A k B > 0$, leaving no solutions.
 
 Because the tag set is finite and each tag admits finitely many exponents $m_2$ and at most two roots $N$ per exponent, the entire odd-tail $A_2$ branch contains only finitely many original candidates. Effective exponent bounds follow independently in [A2-G17](#a2-g17).
 
@@ -589,7 +593,7 @@ $$
 **2. Tail dominance with $f \ge e + m_2$.** Here $f \ge 2$ and $e \le 1 < f$. By [C05](common.md#c05) modulo $8$, $g = f + 1$ is impossible because a single block would lie at depth $g - 1$. Hence $g \ge f + 2$, and $2^g \le b_3 \le 10^m - 1$ gives $g \le G(m)$, so
 
 $$
-\boxed{g > \max(e, f),\; f \ge e + m_2 \implies m_2 \le G(m) - e - 2.}
+\boxed{g > \max(e, f),\quad  f \ge e + m_2 \implies m_2 \le G(m) - e - 2.}
 $$
 
 Thus at fixed tail length $m$, both bounded classes satisfy explicit prefix bounds leaving finite verification via [A2-G01](#a2-g01).
@@ -630,7 +634,7 @@ Assume $0 < F = v_5(b_2) < m_2$. By [A2-G05](#a2-g05), $J = v_5(b_3) > F$, so $y
 **Case $J < m + F$.** Reducing $q \alpha = H \beta$ modulo $5^{J+1}$ gives $H \equiv y_3 \pmod{5}$, so $5 \nmid (H + y_3)$. Meanwhile $v_5(y_2) = J - F < v_5(y_1) = J$ gives $v_5(H - y_3) = v_5(y_1^2 + y_2^2) = 2(J - F)$. On the other hand, the bracket $q(A T + 10 a_2) - Q y_3$ has exact valuation $F$ (the first term has valuation $\ge J + 1 > F$ since $5 \nmid a_2$, the second has valuation $F$), so $v_5(H - y_3) = m + F - J$. Equating both expressions yields
 
 $$
-\boxed{0 < F < m_2,\; J < m + F \implies m = 3(J - F).}
+\boxed{0 < F < m_2,\quad  J < m + F \implies m = 3(J - F).}
 $$
 
 **Case $J = m + F$.** The minus-gap has $v_5(H - y_3) = 0$ and the sphere forces the deep $5$-adic plus-gap:
@@ -642,7 +646,7 @@ $$
 Combining $m = 3(J - F)$ with the $f > e$ dyadic minus-gap law $m = 3 D - 1$ yields the immediate contradiction $m \equiv 0 \pmod{3}$ and $m \equiv 2 \pmod{3}$, ruling out the entire unbounded subclass
 
 $$
-\boxed{f > e,\; f < e + m_2,\; 0 < F < m_2,\; J < m + F,\; \delta \ge 2 \implies \varnothing.}
+\boxed{f > e,\quad  f < e + m_2,\quad  0 < F < m_2,\quad  J < m + F,\quad  \delta \ge 2 \implies \varnothing.}
 $$
 
 ---
@@ -652,7 +656,7 @@ $$
 If $F = 0$ and $J > 0$, then $Q$ is a $5$-adic unit, $H, y_3, \alpha$ are units, and $v_5(\beta) = J \le m$. When $J < m$, the bracket has valuation $0$, so $v_5(H - y_3) = m - J > 0$, forcing $5 \nmid (H + y_3)$, whereas $5^J \mid y_1, y_2$ gives $v_5(y_1^2 + y_2^2) \ge 2J$, yielding
 
 $$
-\boxed{F = 0,\; 0 < J < m \implies m \ge 3 J,}
+\boxed{F = 0,\quad  0 < J < m \implies m \ge 3 J,}
 $$
 
 and more precisely $v_5(A^2 b_2^2 + B^2 a_2^2) = m - 3 J \ge 0$. (When $J = m$, $5 \mid (H + y_3)$ keeps the deep plus-gap active.) Combined with [A2-G04](#a2-g04), three-digit tails ($m = 3$) with $F = 0$ allow only $J \in \lbrace 0, 1, 3 \rbrace$, excluding $J \in \lbrace 2, 4 \rbrace$.
@@ -666,7 +670,7 @@ Dependencies: [A2-G01](#a2-g01), [A2-G02](#a2-g02), [A2-G03](#a2-g03), [C04](com
 
 For every fixed positive integer $m_3$, and hence for every bounded tail length $m_3 \le M$, the set of original $A_2$ candidates is finite.
 
-*Proof.* Fix $m = m_3$ and $U = 10^m$. By [A2-G01](#a2-g01), there are $13$ first blocks $(A, B)$ and finitely many $(b, a) = (b_3, a_3)$ with $U/2 < b < U$ and $U \le a < 2 b$. Since [A2-G02](#a2-g02) eliminates odd tails when $B = 2$, we always have $B \mid b$. By [C04](common.md#c04), $b_2 \mid \operatorname{lcm}(b, B \cdot 10^{m_2} U + b)$. Setting $c = \gcd(b_2, b)$ and $T = 10^{m_2}$,
+*Proof.* Fix $m = m_3$ and $U = 10^m$. By [A2-G01](#a2-g01), there are $13$ first blocks $(A, B)$ and finitely many $(b, a) = (b_3, a_3)$ with $U/2 < b < U$ and $U \le a < 2 b$. Since [A2-G02](#a2-g02) eliminates odd tails when $B = 2$, we always have $B \mid b$. By [C04](common.md#c04), $b_2 \mid \mathrm{lcm}(b, B \cdot 10^{m_2} U + b)$. Setting $c = \gcd(b_2, b)$ and $T = 10^{m_2}$,
 
 $$
 k = \frac{c(B U T + b)}{b_2} \in \mathbb{Z}_{>0}, \qquad M(T) = b_2 = \frac{c(B U T + b)}{k}, \qquad B c U < k < \left(10 B + \frac{1}{10}\right) c U.
@@ -682,7 +686,7 @@ Two degeneracies are excluded without odd-tail parity:
 1. **$h \neq 0$.** Since $\Lambda, u > 0$, $h = 0$ gives $k = 9 c U$, forcing $9 U b_2 = B T U + b$, whence $U \mid b$, impossible since $0 < b < U$.
 2. **$j \neq 0$.** When $(B, A) = (1, 1)$, $a/b > 1 = A/B$ gives $j > 0$; when $B = 1, A \ge 2$, $a/b < 2 \le A/B$ gives $j < 0$; when $B = 2$, $a/b < 6/5 < A/B$ gives $j < 0$.
 
-Thus the quadratic coefficient $h B^2$ in $N$ is nonzero, yielding at most two roots $N$ per $m_2$. Existence of a rational root forces $P(M) = (A k M + j)^2 - h C M^2$ to be a rational square, where $\operatorname{disc}_M P = 4 h C j^2 \neq 0$.
+Thus the quadratic coefficient $h B^2$ in $N$ is nonzero, yielding at most two roots $N$ per $m_2$. Existence of a rational root forces $P(M) = (A k M + j)^2 - h C M^2$ to be a rational square, where $\mathrm{disc}_M P = 4 h C j^2 \neq 0$.
 
 - If $P(M)$ has nonzero quadratic term, substituting $M(T)$ and clearing fixed denominators by an integer square $D^2$ gives an integer quadratic $\widetilde{P}(T)$ of nonzero discriminant taking integer square values. Negative leading coefficient leaves finitely many positive $T$; positive leading coefficient leaves finitely many $m_2$ by the lemma of [A2-G03](#a2-g03).
 - If the quadratic term vanishes, $P(M) = j(2 A k M + j)$ with $A k M + j = c B(A U T + a) > 0$ and $A k M > 0$. If $j < 0$, then $P(M) < 0$ (impossible). If $j > 0$, substituting $M(T)$ gives a linear polynomial of positive slope with constant term $P(M(0)) = j(2 A c b + j) = c^2\bigl((B a)^2 - (A b)^2\bigr) > 0$. Clearing denominators turns this into $\ell T + d = Y^2$ with $\ell, d \in \mathbb{Z}_{>0}$. Splitting $m_2 = 2n + \varepsilon$ ($\varepsilon \in \lbrace 0, 1 \rbrace$) produces $\ell \cdot 10^{\varepsilon} (10^n)^2 + d = Y^2$, which has positive leading term and nonzero discriminant $-4 \ell 10^{\varepsilon} d \neq 0$, again leaving finitely many exponents by the [A2-G03](#a2-g03) lemma. $\square$
@@ -706,7 +710,7 @@ $$
 e = v_2(B), \qquad f = v_2(M), \qquad F = v_5(M), \qquad d_p = v_p(Q), \qquad c_p = v_p(C_0), \qquad \kappa_p = v_p(S) - v_p(D_0) \quad (p \in \lbrace 2, 5 \rbrace).
 $$
 
-Note $c_2, c_5 \ge 1$. Let $L$ be the $\lbrace 2, 5 \rbrace$-free part of $\operatorname{lcm}(B, M, Q)$. By [C04](common.md#c04), any tail denominator takes the form
+Note $c_2, c_5 \ge 1$. Let $L$ be the $\lbrace 2, 5 \rbrace$-free part of $\mathrm{lcm}(B, M, Q)$. By [C04](common.md#c04), any tail denominator takes the form
 
 $$
 b_3 = 2^g 5^J C, \qquad C \mid L, \qquad U = 10^m,\quad m = m_3, \qquad \frac{1}{2} < \frac{b_3}{U} < 1.
@@ -779,7 +783,7 @@ Defining $E(b, t, X) = \max\lbrace m \ge 0 : b^{tm} < X \rbrace$ ($\max \varnoth
 
 $$
 \boxed{
-m_3 \le \max\bigl\lbrace 6,\; f - d_2 - 2,\; 2 d_2 + \kappa_2 - 3 c_2 - 1,\; 2 d_5 + \kappa_5 - 3 c_5,\; E(2, 2, L^3 2^{d_2+4-\kappa_2} 5^{3 d_5}),\; E(5, 2, L^3 2^{3 d_2} 5^{d_5-\kappa_5}),\; E(5, 1, L 2^{d_2}) \bigr\rbrace.
+m_3 \le \max\bigl\lbrace 6,\quad  f - d_2 - 2,\quad  2 d_2 + \kappa_2 - 3 c_2 - 1,\quad  2 d_5 + \kappa_5 - 3 c_5,\quad  E(2, 2, L^3 2^{d_2+4-\kappa_2} 5^{3 d_5}),\quad  E(5, 2, L^3 2^{3 d_2} 5^{d_5-\kappa_5}),\quad  E(5, 1, L 2^{d_2}) \bigr\rbrace.
 }
 $$
 
@@ -820,7 +824,7 @@ Now suppose $m \ge 10 n + 1$. With $\rho = 2^{20} / 10^6 > 1$, we get $2^{2m} \g
 
 ### Stronger Relative Bound When $5 \nmid b_2 b_3$
 
-When $F = J = 0$, every parameter $M, b_3, B, \beta, q = \operatorname{lcm}(B, M, b_3)$ is a $5$-adic unit, and $H = q \alpha / \beta$, $y_3 = q a_3 / b_3$ are $5$-adic integers. The gap equation
+When $F = J = 0$, every parameter $M, b_3, B, \beta, q = \mathrm{lcm}(B, M, b_3)$ is a $5$-adic unit, and $H = q \alpha / \beta$, $y_3 = q a_3 / b_3$ are $5$-adic integers. The gap equation
 
 $$
 H - y_3 = \frac{q U (b_3 C_0 - Q a_3)}{\beta b_3}
@@ -862,10 +866,10 @@ $$
 Then $\beta = (B T + M)U + b$ is also a $p$-adic unit, $v_p(q) = f_p = g_p$, $p \mid H$ and $p \mid y_1$, while $y_2, y_3$ are $p$-adic units. Reducing the integer sphere modulo $p$ gives $y_2^2 + y_3^2 \equiv 0 \pmod{p}$, forcing
 
 $$
-\boxed{p \mid \gcd(M, b),\; p \notin \lbrace 2, 5 \rbrace \implies p \equiv 1 \pmod{4}.}
+\boxed{p \mid \gcd(M, b),\quad  p \notin \lbrace 2, 5 \rbrace \implies p \equiv 1 \pmod{4}.}
 $$
 
-Put $c = \gcd(M, b)$, and let $c\sb*$ and $b\sb*$ denote the $\lbrace 2, 5 \rbrace$-free parts of $c$ and $b$. Then $c\sb*$ is a unitary divisor of $b\sb*$ composed entirely of primes $p \equiv 1 \pmod{4}$:
+Put $c = \gcd(M, b)$, and let $`c_{\ast}`$ and $`b_{\ast}`$ denote the $\lbrace 2, 5 \rbrace$-free parts of $c$ and $b$. Then $`c_{\ast}`$ is a unitary divisor of $`b_{\ast}`$ composed entirely of primes $p \equiv 1 \pmod{4}$:
 
 $$
 \boxed{c_{\ast} \mid b_{\ast}, \qquad \gcd(c_{\ast}, b_{\ast} / c_{\ast}) = 1, \qquad p \mid c_{\ast} \implies p \equiv 1 \pmod{4}.}

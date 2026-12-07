@@ -1,6 +1,6 @@
 # Three-Block Decimal Concatenation Exact Lift
 
-Given three positive reduced fractions $r_i = a_i / b_i$ with $\gcd(a_i,b_i)=1$, $n_i = \operatorname{digits}(a_i)$, and $m_i = \operatorname{digits}(b_i)$, let $\alpha$ and $\beta$ be the base-10 concatenations of their numerators and denominators. We study the Exact Lift equation:
+Given three positive reduced fractions $r_i = a_i / b_i$ with $\gcd(a_i,b_i)=1$, $n_i = \mathrm{digits}(a_i)$, and $m_i = \mathrm{digits}(b_i)$, let $\alpha$ and $\beta$ be the base-10 concatenations of their numerators and denominators. We study the Exact Lift equation:
 
 $$
 \frac{\alpha}{\beta} = \frac{a_1 10^{n_2+n_3} + a_2 10^{n_3} + a_3}{b_1 10^{m_2+m_3} + b_2 10^{m_3} + b_3} = \sqrt{\left(\frac{a_1}{b_1}\right)^2 + \left(\frac{a_2}{b_2}\right)^2 + \left(\frac{a_3}{b_3}\right)^2} =: \mathcal{R}.

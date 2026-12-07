@@ -20,7 +20,7 @@ $$
 where $a_i, b_i \in \mathbb{Z}_{>0}$ have no leading zeros in base $10$. Write
 
 $$
-n_i = \operatorname{digits}(a_i), \qquad m_i = \operatorname{digits}(b_i),
+n_i = \mathrm{digits}(a_i), \qquad m_i = \mathrm{digits}(b_i),
 $$
 
 for their decimal digit lengths, and define the digit-length excesses
@@ -130,7 +130,7 @@ Dependencies: [C01](#c01).
 For three reduced positive rationals $r_i = a_i / b_i$ with $\gcd(a_i, b_i) = 1$, set
 
 $$
-\boxed{q = \operatorname{lcm}(b_1, b_2, b_3),} \qquad \boxed{y_i = \frac{q a_i}{b_i}.}
+\boxed{q = \mathrm{lcm}(b_1, b_2, b_3),} \qquad \boxed{y_i = \frac{q a_i}{b_i}.}
 $$
 
 If an exact lift holds, there exists a positive integer $H$ such that
@@ -161,7 +161,7 @@ $$
 
 Once this spine is fixed, $H$, all six reduced blocks $(a_i, b_i)$, their digit lengths, their valuations, and all subsequent exact-lift coefficient data are deterministic projections of the spine.
 
-Note that $q = \operatorname{lcm}(b_i)$ does not automatically ensure that $(y_1, y_2, y_3, H)$ is globally primitive; whenever a primitive sphere tuple is needed, one explicitly divides by $\gcd(y_1, y_2, y_3, H)$.
+Note that $q = \mathrm{lcm}(b_i)$ does not automatically ensure that $(y_1, y_2, y_3, H)$ is globally primitive; whenever a primitive sphere tuple is needed, one explicitly divides by $\gcd(y_1, y_2, y_3, H)$.
 
 ---
 
@@ -185,9 +185,9 @@ All three anomalous branches share a unified coefficient pair $(C, D)$:
 $$
 (C, D) =
 \begin{cases}
-\left(a_1 \cdot 10^{m_2} + 10 a_2,\; Q\right), & A_2, \\
-\left(10^{m_2+k_{12}} a_1 + 10^{d_3} a_2,\; Q\right), & \mathrm{DD}, \\
-\left(10^{g+k_{12}+m_2} a_1 + a_2,\; 10^g Q\right), & A_1,
+\left(a_1 \cdot 10^{m_2} + 10 a_2,\quad  Q\right), & A_2, \\
+\left(10^{m_2+k_{12}} a_1 + 10^{d_3} a_2,\quad  Q\right), & \mathrm{DD}, \\
+\left(10^{g+k_{12}+m_2} a_1 + a_2,\quad  10^g Q\right), & A_1,
 \end{cases}
 $$
 
@@ -206,7 +206,7 @@ Define the effective tail length
 $$
 \ell =
 \begin{cases}
-m_3, & A_2,\;\mathrm{DD}, \\
+m_3, & A_2,\quad \mathrm{DD}, \\
 m_3 - g, & A_1,
 \end{cases}
 $$
@@ -235,10 +235,10 @@ $$
 \boxed{\kappa = \frac{10^{m_3} Q G}{b_3} \in \mathbb{Z}_{>0}.}
 $$
 
-By [C04](#c04), $b_3 \mid \operatorname{lcm}(b_1, b_2, Q \cdot 10^{m_3})$, hence $b_3 \mid Q G \cdot 10^{m_3}$. Substituting the chamber formulas ($L/\tau = 10^{m_3}/b_3$ in $A_2/\mathrm{DD}$ since $\ell = m_3$, and $10^g L/\tau = 10^{m_3}/b_3$ in $A_1$ since $\ell = m_3 - g$) shows that the chamber-specific expressions
+By [C04](#c04), $b_3 \mid \mathrm{lcm}(b_1, b_2, Q \cdot 10^{m_3})$, hence $b_3 \mid Q G \cdot 10^{m_3}$. Substituting the chamber formulas ($L/\tau = 10^{m_3}/b_3$ in $A_2/\mathrm{DD}$ since $\ell = m_3$, and $10^g L/\tau = 10^{m_3}/b_3$ in $A_1$ since $\ell = m_3 - g$) shows that the chamber-specific expressions
 
 $$
-\kappa = \frac{L Q G}{\tau} \quad (A_2,\;\mathrm{DD}), \qquad \kappa = \frac{10^g L Q G}{\tau} \quad (A_1)
+\kappa = \frac{L Q G}{\tau} \quad (A_2,\quad \mathrm{DD}), \qquad \kappa = \frac{10^g L Q G}{\tau} \quad (A_1)
 $$
 
 are specializations of the same quantity. Across all branches, $b_3 \in [10^{m_3-1}, 10^{m_3})$ yields the uniform window
@@ -299,7 +299,7 @@ $$
 G_0 = \gcd(\mathcal{N}_{12} \nu^2 - \mu^2, 2 G \mu \nu).
 $$
 
-Since $\gcd(\mathcal{N}\sb{12}\nu^2 - \mu^2, \mu\nu) = \gcd(\mathcal{N}\sb{12}, \mu)$, scaling the second argument by $2G$ gives
+Since $`\gcd(\mathcal{N}_{12}\nu^2 - \mu^2, \mu\nu) = \gcd(\mathcal{N}_{12}, \mu)`$, scaling the second argument by $2G$ gives
 
 $$
 \boxed{G_0 \mid 2 G \mathcal{N}_{12}.}
@@ -365,7 +365,7 @@ Every original exact lift satisfies the full prime-power divisibility constraint
 
 $$
 \boxed{
-b_i \mid \operatorname{lcm}(b_j, b_k, C_i) \qquad (\lbrace i, j, k \rbrace = \lbrace 1, 2, 3 \rbrace).
+b_i \mid \mathrm{lcm}(b_j, b_k, C_i) \qquad (\lbrace i, j, k \rbrace = \lbrace 1, 2, 3 \rbrace).
 }
 $$
 
@@ -380,7 +380,7 @@ On the other hand, $\beta - C_i$ equals $b_i$ multiplied by a decimal integer we
 In particular, specializing to $i = 1$ yields
 
 $$
-\boxed{b_1 \mid \operatorname{lcm}\bigl(b_2, b_3, b_2 \cdot 10^{m_3} + b_3\bigr).}
+\boxed{b_1 \mid \mathrm{lcm}\bigl(b_2, b_3, b_2 \cdot 10^{m_3} + b_3\bigr).}
 $$
 
 Because the right-hand side depends only on $(b_2, b_3)$, fixing the last two denominators reduces $b_1$ to an explicit finite set of divisors; for $1 \le b_2, b_3 \le 9$, the coarse bound is $b_1 \le 9 \cdot 9 \cdot 99 = 8019$. Notice that $C_2$ and $C_3$ depend on $m_2$ and $m_3$ respectively, so this finite determination of $b_1$ from $(b_2, b_3)$ does not directly give a parameter-free global bound across all three denominators simultaneously. For primes $p \nmid 10$, the $i = 3$ condition isolates the non-decimal tail depth bound
@@ -429,7 +429,7 @@ $$
 This subsection applies uniformly for arbitrary $3$-adic valuations and shared content across the three denominators. Using the six original decimal blocks, define
 
 $$
-(t_1, t_2, t_3) = \bigl(b_1 \cdot 10^{n_2+n_3},\; b_2 \cdot 10^{n_3},\; b_3\bigr), \qquad D = \beta,
+(t_1, t_2, t_3) = \bigl(b_1 \cdot 10^{n_2+n_3},\quad  b_2 \cdot 10^{n_3},\quad  b_3\bigr), \qquad D = \beta,
 $$
 
 and form the decimal norm discriminant
@@ -442,8 +442,9 @@ Notice that $\Delta_{\mathrm{dec}}$ depends only on the denominators $b_i$ and t
 
 $$
 \boxed{\Delta_{\mathrm{dec}} \ge 0, \qquad \Delta_{\mathrm{dec}} \text{ is a sum of two rational squares.}}
-\tag{D-norm}
 $$
+
+**(D-norm)**
 
 In particular, if $\Delta_{\mathrm{dec}} \neq 0$, then $v_p(\Delta_{\mathrm{dec}})$ is even for every prime $p \equiv 3 \pmod{4}$.
 
@@ -468,8 +469,9 @@ $$
 N(G_{\mathrm{dec}}) - \Delta_{\mathrm{dec}} s^2 ={} & -(D + t_3)^2(H^2 - y_1^2 - y_2^2 - y_3^2) \\
 & + 2(D + t_3)s(D H - t_1 y_1 - t_2 y_2 - t_3 y_3).
 \end{aligned}
-\tag{D-norm-identity}
 $$
+
+**(D-norm-identity)**
 
 Both parentheses on the right vanish by the sphere equation and the concatenated linear identity. Hence $\Delta_{\mathrm{dec}} = N(G_{\mathrm{dec}} / s)$, proving [(D-norm)](#c05) (including the degenerate case $\Delta_{\mathrm{dec}} = 0$). For any prime $p \equiv 3 \pmod{4}$, a sum of two integer squares divisible by $p$ has both summands divisible by $p$, so clearing common $p$-content leaves valuation $0$; dividing out the rational denominator $s^2$ shifts valuations by an even integer, so $v_p(\Delta_{\mathrm{dec}})$ is necessarily even whenever $\Delta_{\mathrm{dec}} \neq 0$.
 
@@ -487,8 +489,9 @@ If $c_1 c_2 + c_1 c_3 + c_2 c_3 \equiv 3 \text{ or } 6 \pmod{9}$, the right-hand
 
 $$
 \boxed{c_1 c_2 + c_1 c_3 + c_2 c_3 \equiv 3 \text{ or } 6 \pmod{9} \Longrightarrow \varnothing.}
-\tag{D9-general}
 $$
+
+**(D9-general)**
 
 This applies for arbitrary numerators, arbitrary digit lengths, and arbitrary $3$-adic valuation gaps among the denominators (for instance, $(c_1, c_2, c_3) \equiv (1, 3, 3) \pmod{9}$ is already impossible). When all $c_i$ are units in the same residue class modulo $3$, we have $\sum c_i \equiv 0 \pmod{3}$, reducing [(D9-general)](#c05) to [(D9)](#c06), while triples such as $(1, 1, 4) \pmod{9}$ remain admissible modulo $9$. Among the $702$ triples in $(\mathbb{Z}/9\mathbb{Z})^3$ with at least one unit, [(D9-general)](#c05) eliminates $144$ classes outright and leaves $558$ admissible modulo $9$ classes for branch-level elimination.
 
@@ -511,14 +514,15 @@ with $c \in \lbrace 1, -1 \rbrace$. Every original exact lift must satisfy
 
 $$
 \boxed{c_1^2 + c_2^2 + c_3^2 \equiv 0 \pmod{9},} \qquad \boxed{c_1 + c_2 + c_3 \equiv 6c \pmod{9}.}
-\tag{D9}
 $$
+
+**(D9)**
 
 Under $c_i \equiv c \pmod{3}$, these two congruences are equivalent. Any denominator subdomain violating [(D9)](#c06) is empty across all numerators and digit lengths.
 
 ### $3$-Adic Normalization at Fixed Decimal Weights
 
-Start from [C02](#c02) and write $q = 3^E q'$, where $q' = \operatorname{lcm}(c_1, c_2, c_3)$ and $y_i = q' a_i / c_i$. Dividing $q \alpha = H \beta$ by $3^E$ preserves every decimal weight:
+Start from [C02](#c02) and write $q = 3^E q'$, where $q' = \mathrm{lcm}(c_1, c_2, c_3)$ and $y_i = q' a_i / c_i$. Dividing $q \alpha = H \beta$ by $3^E$ preserves every decimal weight:
 
 $$
 \sum_{i=1}^3 c_i X_i y_i = H \sum_{i=1}^3 c_i Y_i,
@@ -530,8 +534,9 @@ Let $t = \min\bigl(v_3(y_1), v_3(y_2), v_3(y_3), v_3(H)\bigr)$ and set $z_i = y_
 
 $$
 \sum_{i=1}^3 z_i^2 = h^2, \qquad \sum_{i=1}^3 c_i z_i \equiv h \sum_{i=1}^3 c_i \pmod{9}.
-\tag{D9-spine}
 $$
+
+**(D9-spine)**
 
 If $3 \nmid h$, then $\sum z_i^2 = h^2 \not\equiv 0 \pmod{3}$ implies exactly one $z_i$ is a $3$-adic unit, whereas the linear congruence modulo $3$ with $c_i \equiv c \pmod{3}$ forces $\sum z_i \equiv 0 \pmod{3}$, a contradiction. Hence $3 \mid h$. Then $\sum z_i^2 \equiv 0 \pmod{3}$ together with $3$-adic primitivity implies every $z_i$ is a $3$-adic unit, and $\sum z_i \equiv 0 \pmod{3}$ forces all three $z_i$ to share a common residue $\sigma \in \lbrace 1, -1 \rbrace \pmod{3}$.
 
@@ -552,7 +557,7 @@ Consequently $\sum c_i \equiv 3c + 3c \equiv 6c \pmod{9}$ and $\sum c_i^2 \equiv
 **Corollary (Denominators with equal $3$-adic residue and powers of $10$).** Whenever $c_1 \equiv c_2 \equiv c_3 \pmod{9}$ (in particular when $c_1 = c_2 = c_3$), we have $\sum c_i^2 \equiv 3 c_1^2 \not\equiv 0 \pmod{9}$. Thus every equal-denominator family $(b_1 = b_2 = b_3)$ is empty, and more generally every decimal denominator ray
 
 $$
-(b_1, b_2, b_3) = (b \cdot 10^{e_1},\; b \cdot 10^{e_2},\; b \cdot 10^{e_3}) \qquad (b \ge 1,\ e_1, e_2, e_3 \ge 0)
+(b_1, b_2, b_3) = (b \cdot 10^{e_1},\quad  b \cdot 10^{e_2},\quad  b \cdot 10^{e_3}) \qquad (b \ge 1,\ e_1, e_2, e_3 \ge 0)
 $$
 
 is unconditionally excluded across all branches and numerator heights. In particular, no triple of pure powers of $10$ can admit an exact lift.
@@ -652,10 +657,10 @@ $$
 
 using $q \le b_1 b_2 b_3 < 10^{3M}$ and $b_i < 10^M$. Together with $n_j, n_k \le m_j + m_k + 1 \le 2M + 1 \le 6M + 4$, this proves $n_1, n_2, n_3 \le 6M + 4$.
 
-Finally, [C04](#c04) gives $b_1 \mid \operatorname{lcm}(b_2, b_3, b_2 \cdot 10^{m_3} + b_3)$. Setting $S = m_2 + m_3$, we have $b_2 b_3 < 10^S$ and $b_2 \cdot 10^{m_3} + b_3 < 10^S$, so the right-hand side is strictly less than $10^{2S}$. Hence
+Finally, [C04](#c04) gives $b_1 \mid \mathrm{lcm}(b_2, b_3, b_2 \cdot 10^{m_3} + b_3)$. Setting $S = m_2 + m_3$, we have $b_2 b_3 < 10^S$ and $b_2 \cdot 10^{m_3} + b_3 < 10^S$, so the right-hand side is strictly less than $10^{2S}$. Hence
 
 $$
 m_1 \le 2(m_2 + m_3), \qquad n_i \le 12(m_2 + m_3) + 4 \quad (i = 1, 2, 3).
 $$
 
-For any fixed $(m_2, m_3)$, enumerating $b_2, b_3$, the divisors $b_1$ of $\operatorname{lcm}(b_2, b_3, b_2 \cdot 10^{m_3} + b_3)$, and the bounded numerators $a_1, a_2, a_3$, subject to digit lengths, blockwise coprimality, and the integer equations of [C02](#c02), decides that subdomain in finite time. $\square$
+For any fixed $(m_2, m_3)$, enumerating $b_2, b_3$, the divisors $b_1$ of $\mathrm{lcm}(b_2, b_3, b_2 \cdot 10^{m_3} + b_3)$, and the bounded numerators $a_1, a_2, a_3$, subject to digit lengths, blockwise coprimality, and the integer equations of [C02](#c02), decides that subdomain in finite time. $\square$
